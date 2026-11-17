@@ -73,6 +73,12 @@ class GameBarFpsMeter private constructor(context: Context) {
     }
 
     private val consumers = mutableSetOf<String>()
+    private val methodListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == "game_bar_fps_method" && consumers.isNotEmpty()) start()
+    }
+
+    init { prefs.registerOnSharedPreferenceChangeListener(methodListener) }
+
 
     fun acquire(consumer: String) {
         val first = consumers.isEmpty()
@@ -86,10 +92,9 @@ class GameBarFpsMeter private constructor(context: Context) {
     }
 
     private fun start() {
+        stop()
         val method = prefs.getString("game_bar_fps_method", "new")
         if (method != "new") return
-
-        stop()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val taskId = getFocusedTaskId()
@@ -111,8 +116,7 @@ class GameBarFpsMeter private constructor(context: Context) {
     }
 
     private fun stop() {
-        val method = prefs.getString("game_bar_fps_method", "new")
-        if (method == "new" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (callbackRegistered) {
                 try {
                     taskFpsCallback?.let {
