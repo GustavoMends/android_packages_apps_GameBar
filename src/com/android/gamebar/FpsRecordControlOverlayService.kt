@@ -240,7 +240,7 @@ class FpsRecordControlOverlayService : Service() {
             dataExport.startCapture()
         }
 
-        GameBarFpsMeter.getInstance(this).start()
+        GameBarFpsMeter.getInstance(this).acquire("recording")
         perAppLogManager.startManualLoggingForApp(currentPackage)
 
         if (!perAppLogManager.isAppLoggingActive(currentPackage)) {
@@ -271,9 +271,7 @@ class FpsRecordControlOverlayService : Service() {
         if (perAppLogManager.getCurrentlyLoggingApps().isEmpty()) {
             GameDataExport.getInstance().stopCapture()
         }
-        if (!GameBar.isShowing()) {
-            GameBarFpsMeter.getInstance(this).stop()
-        }
+        GameBarFpsMeter.getInstance(this).release("recording")
 
         if (autoStop) {
             Toast.makeText(this, "Recording stopped (app minimized/switched)", Toast.LENGTH_SHORT).show()

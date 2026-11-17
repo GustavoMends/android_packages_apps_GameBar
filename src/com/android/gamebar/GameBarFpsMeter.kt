@@ -72,7 +72,20 @@ class GameBarFpsMeter private constructor(context: Context) {
         }
     }
 
-    fun start() {
+    private val consumers = mutableSetOf<String>()
+
+    fun acquire(consumer: String) {
+        val first = consumers.isEmpty()
+        consumers.add(consumer)
+        if (first) start()
+    }
+
+    fun release(consumer: String) {
+        consumers.remove(consumer)
+        if (consumers.isEmpty()) stop()
+    }
+
+    private fun start() {
         val method = prefs.getString("game_bar_fps_method", "new")
         if (method != "new") return
 
@@ -97,7 +110,7 @@ class GameBarFpsMeter private constructor(context: Context) {
         }
     }
 
-    fun stop() {
+    private fun stop() {
         val method = prefs.getString("game_bar_fps_method", "new")
         if (method == "new" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (callbackRegistered) {

@@ -532,7 +532,7 @@ class GameBar private constructor(context: Context) {
 
         // Start the FPS meter if using the new API method
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            GameBarFpsMeter.getInstance(context).start()
+            GameBarFpsMeter.getInstance(context).acquire("overlay")
         }
     }
 
@@ -545,7 +545,7 @@ class GameBar private constructor(context: Context) {
         
         // Stop FPS meter first
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            GameBarFpsMeter.getInstance(context).stop()
+            GameBarFpsMeter.getInstance(context).release("overlay")
         }
         
         // Remove overlay view
