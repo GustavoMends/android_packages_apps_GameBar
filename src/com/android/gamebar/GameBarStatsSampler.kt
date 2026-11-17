@@ -35,15 +35,15 @@ object GameBarStatsSampler {
 
     fun capture(context: Context, packageName: String): Snapshot {
         val fpsValue = GameBarFpsMeter.getInstance(context).getFps()
-        val fps = if (fpsValue >= 0f) String.format(Locale.getDefault(), "%.0f", fpsValue) else "N/A"
+        val fps = if (fpsValue >= 0f) String.format(Locale.US, "%.0f", fpsValue) else "N/A"
         val frameTime = if (fpsValue > 0f) {
-            String.format(Locale.getDefault(), "%.2f", 1000.0 / fpsValue)
+            String.format(Locale.US, "%.2f", 1000.0 / fpsValue)
         } else {
             "N/A"
         }
 
         val cpuClock = GameBarCpuInfo.getCpuFrequencies().joinToString("; ").ifBlank { "N/A" }
-        val dateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+        val dateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
 
         return Snapshot(
             dateTime = dateTime,

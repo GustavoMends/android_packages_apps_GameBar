@@ -67,9 +67,9 @@ object GameBarMemInfo {
                         val khz = line.trim().toInt()
                         val mhz = khz / 1000f
                         return if (mhz >= 1000) {
-                            String.format("%.3f GHz", mhz / 1000f)
+                            String.format(Locale.US, "%.3f GHz", mhz / 1000f)
                         } else {
-                            String.format("%.0f MHz", mhz)
+                            String.format(Locale.US, "%.0f MHz", mhz)
                         }
                     } catch (ignored: NumberFormatException) {
                     }
@@ -89,7 +89,7 @@ object GameBarMemInfo {
                     try {
                         val raw = line.trim().toInt()
                         val celsius = raw / GameBarConfig.ramTempDivider.toFloat()
-                        return String.format("%.1f°C", celsius)
+                        return String.format(Locale.US, "%.1f°C", celsius)
                     } catch (ignored: NumberFormatException) {
                     }
                 }

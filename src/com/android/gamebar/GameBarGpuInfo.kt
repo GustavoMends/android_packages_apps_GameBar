@@ -43,7 +43,7 @@ object GameBarGpuInfo {
         try {
             val raw = line.trim().toInt()
             val celsius = raw / GameBarConfig.gpuTempDivider.toFloat()
-            return String.format(Locale.getDefault(), "%.1f", celsius)
+            return String.format(Locale.US, "%.1f", celsius)
         } catch (e: NumberFormatException) {
             return "N/A"
         }

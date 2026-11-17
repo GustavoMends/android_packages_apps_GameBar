@@ -152,7 +152,7 @@ class PerAppLogReader {
                 
                 // Skip header
                 if (line != null && line.contains("DateTime")) {
-                    val headers = line.split(",")
+                    val headers = CsvCodec.decode(line)
                     powerColumnIndex = headers.indexOfFirst { header ->
                         val normalized = header.trim().lowercase()
                         normalized == "power" ||
@@ -173,7 +173,7 @@ class PerAppLogReader {
                 // Read data lines
                 while (line != null) {
                     lineCount++
-                    val columns = line.split(",")
+                    val columns = CsvCodec.decode(line)
                     
                     if (columns.size >= COL_FPS + 1) {
                         try {
@@ -183,7 +183,7 @@ class PerAppLogReader {
                             // Extract FPS
                             val fpsStr = columns[COL_FPS].trim()
                             if (fpsStr.isNotEmpty() && fpsStr != "N/A" && fpsStr != "-") {
-                                val fps = fpsStr.toDoubleOrNull()
+                                val fps = parseNumericValue(fpsStr)
                                 if (fps != null && fps > 0) {
                                     fpsValues.add(fps)
                                     
@@ -210,7 +210,7 @@ class PerAppLogReader {
                             if (columns.size > COL_FRAME_TIME) {
                                 val frameTimeStr = columns[COL_FRAME_TIME].trim()
                                 if (frameTimeStr.isNotEmpty() && frameTimeStr != "N/A" && frameTimeStr != "-") {
-                                    val frameTime = frameTimeStr.toDoubleOrNull()
+                                    val frameTime = parseNumericValue(frameTimeStr)
                                     if (frameTime != null && frameTime > 0) {
                                         frameTimeValues.add(frameTime)
                                         val relativeTime = if (sessionStartTimeMs > 0) {

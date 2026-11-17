@@ -286,7 +286,7 @@ class PerAppLogManager private constructor() {
     }
 
     private fun toCsvLine(columns: Array<String>): String {
-        return columns.joinToString(",")
+        return CsvCodec.encode(columns.asList())
     }
 
     fun getPerAppLogFiles(packageName: String): List<File> {
