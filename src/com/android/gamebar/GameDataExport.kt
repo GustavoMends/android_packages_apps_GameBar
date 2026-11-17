@@ -142,7 +142,12 @@ class GameDataExport private constructor() {
                     powerWatt,
                     appRamUsage
                 )
-                recording?.append(row.asList())
+                try {
+                    recording?.append(row.asList())
+                } catch (e: Exception) {
+                    capturing = false
+                    android.util.Log.e("GameDataExport", "Recording retained for retry", e)
+                }
             }
             LoggingMode.PER_APP -> {
                 // Add data to per-app logging system
@@ -183,8 +188,12 @@ class GameDataExport private constructor() {
         val app = android.app.ActivityThread.currentApplication() ?: return
         val target = File(app.getExternalFilesDir(null) ?: app.filesDir,
             "GameBar_log_${UUID.randomUUID()}.csv")
-        current.finish(target)
-        recording = null
+        try {
+            current.finish(target)
+            recording = null
+        } catch (e: Exception) {
+            android.util.Log.e("GameDataExport", "Recording retained for retry", e)
+        }
     }
 
     fun setLoggingMode(mode: LoggingMode) {

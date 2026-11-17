@@ -68,6 +68,8 @@ class PerAppLogManager private constructor() {
     private var listener: PerAppStateListener? = null
     private var currentForegroundApp: String? = null
 
+    init { CsvRecording.recover(getLogsDirectory()) }
+
     fun setPerAppStateListener(listener: PerAppStateListener?) {
         this.listener = listener
     }
@@ -171,10 +173,16 @@ class PerAppLogManager private constructor() {
     }
 
     private fun stopLoggingForApp(packageName: String) {
-        val logData = activeLogSessions.remove(packageName)
-        if (logData != null && logData.rowCount > 0) {
+        val logData = activeLogSessions[packageName]
+        if (logData != null) {
             Log.d(TAG, "Stopping logging for app: $packageName")
-            exportPerAppDataToCsv(packageName, logData)
+            try {
+                exportPerAppDataToCsv(packageName, logData)
+            } catch (e: Exception) {
+                reportSaveFailure(packageName, e)
+                return
+            }
+            activeLogSessions.remove(packageName, logData)
             listener?.onAppLoggingStopped(packageName)
             
             // Show toast notification
@@ -242,7 +250,23 @@ class PerAppLogManager private constructor() {
             powerWatt,
             appRamUsage
         )
-        logData.append(row.asList())
+        try {
+            logData.append(row.asList())
+        } catch (e: Exception) {
+            reportSaveFailure(packageName, e)
+            GameDataExport.getInstance().stopCapture()
+        }
+    }
+
+    private fun reportSaveFailure(packageName: String, error: Exception) {
+        Log.e(TAG, "Recording retained for retry: $packageName", error)
+        handler.post {
+            android.app.ActivityThread.currentApplication()?.let {
+                android.widget.Toast.makeText(it,
+                    "Could not save recording. Data retained; free space and retry stopping.",
+                    android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun newRecording(packageName: String): CsvRecording {
@@ -253,10 +277,11 @@ class PerAppLogManager private constructor() {
     }
 
     private fun exportPerAppDataToCsv(packageName: String, logData: CsvRecording) {
-        val resolution = activeLogResolutions.remove(packageName) ?: "Unknown"
+        val resolution = activeLogResolutions[packageName] ?: "Unknown"
         val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         val name = "${packageName}_GameBar_log_${resolution}_${UUID.randomUUID()}_$stamp.csv"
         logData.finish(File(getLogsDirectory(), name))
+        activeLogResolutions.remove(packageName)
     }
 
     fun getPerAppLogFiles(packageName: String): List<File> {

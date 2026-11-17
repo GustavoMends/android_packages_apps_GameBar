@@ -17,3 +17,27 @@ fun testLongRecording() {
         dir.deleteRecursively()
     }
 }
+
+fun testRecordingRecovery() {
+    val dir = Files.createTempDirectory("gamebar-recovery").toFile()
+    try {
+        var fail = false
+        val partial = java.io.File(dir, "session.csv.partial")
+        val recording = CsvRecording(partial, listOf("value")) { file, bytes ->
+            if (fail) throw java.io.IOException("injected storage failure")
+            file.appendBytes(bytes)
+        }
+        fail = true
+        check(runCatching { recording.append(listOf("37.5")) }.isFailure)
+        val output = java.io.File(dir, "session.csv")
+        check(runCatching { recording.finish(output) }.isFailure)
+        check(partial.exists())
+        fail = false
+        recording.finish(output)
+        check(output.readLines() == listOf("value", "37.5"))
+        val interrupted = CsvRecording(java.io.File(dir, "interrupted.csv.partial"), listOf("value"))
+        interrupted.append(listOf("60"))
+        CsvRecording.recover(dir)
+        check(java.io.File(dir, "interrupted.csv").readLines() == listOf("value", "60"))
+    } finally { dir.deleteRecursively() }
+}
