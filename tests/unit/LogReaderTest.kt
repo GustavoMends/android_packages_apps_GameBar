@@ -1,0 +1,31 @@
+package com.android.gamebar
+
+import java.nio.file.Files
+import java.util.Locale
+
+fun testLogReaderTimestamps() {
+    val directory = Files.createTempDirectory("gamebar-reader").toFile()
+    val previous = Locale.getDefault()
+    try {
+        Locale.setDefault(Locale.forLanguageTag("pt-BR"))
+        val file = java.io.File(directory, "com.game_GameBar_log_1080x2400_20261117_120000.csv")
+        val header = listOf("DateTime", "PackageName", "FPS", "Frame_Time", "Battery_Temp",
+            "CPU_Usage", "CPU_Clock", "CPU_Temp", "RAM_Usage", "RAM_Speed", "RAM_Temp",
+            "GPU_Usage", "GPU_Clock", "GPU_Temp", "Battery_Level", "Power_W", "App_RAM_Usage")
+        fun row(time: String, fps: String, usage: String) = CsvCodec.encode(listOf(
+            time, "com.game", fps, "16.67", "37.5", usage, "cpu0: 1800 MHz",
+            "60.0", "2048", "3.200 GHz", "40.0°C", "30", "500", "50.0", "90", "4.5", "512"))
+        file.writeText(listOf(CsvCodec.encode(header),
+            row("2026-11-17 12:00:00.000", "60", "20"),
+            row("2026-11-17 12:00:00.500", "N/A", "30"),
+            row("2026-11-17 12:00:02.000", "0", "40")).joinToString("\n") + "\n")
+        val analytics = PerAppLogReader().analyzeLogFile(file.absolutePath)!!
+        check(analytics.fpsStats.avgFps == 30.0)
+        check(analytics.cpuUsageTimeData.map { it.first } == listOf(0L, 500L, 2000L))
+        check(analytics.powerTimeData.map { it.first } == listOf(0L, 500L, 2000L))
+        check(analytics.ramSpeedTimeData.first().second == 3200.0)
+    } finally {
+        Locale.setDefault(previous)
+        directory.deleteRecursively()
+    }
+}

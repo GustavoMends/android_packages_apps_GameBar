@@ -50,6 +50,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -120,11 +121,12 @@ fun FpsRecordScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
+    val recordingRevision by PerAppLogManager.getInstance().revision.collectAsState()
 
     suspend fun refreshSessions() {
         sessions = withContext(Dispatchers.IO) { loadSessions(context.packageManager) }
     }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(recordingRevision) {
         refreshSessions()
     }
     DisposableEffect(lifecycleOwner) {
@@ -524,14 +526,14 @@ private fun FpsRecordDetailScreen(
                                 text = { Text("Share Graphics Charts (PNG)") },
                                 onClick = {
                                     showShareMenu = false
-                                    FpsRecordImageGenerator.generateAndShareChartsImage(context, session.appName, analytics)
+                                    coroutineScope.launch { FpsRecordImageGenerator.generateAndShareChartsImage(context, session.appName, analytics) }
                                 }
                             )
                             DropdownMenuItem(
                                 text = { Text("Share Graphics Stats (PNG)") },
                                 onClick = {
                                     showShareMenu = false
-                                    FpsRecordImageGenerator.generateAndShareStatsImage(context, session.appName, analytics)
+                                    coroutineScope.launch { FpsRecordImageGenerator.generateAndShareStatsImage(context, session.appName, analytics) }
                                 }
                             )
                         }
@@ -559,24 +561,28 @@ private fun FpsRecordDetailScreen(
                                 text = { Text("Save Graphics Charts (PNG)") },
                                 onClick = {
                                     showSaveMenu = false
+                                    coroutineScope.launch {
                                     val ok = FpsRecordImageGenerator.saveChartsGraphics(context, session.appName, analytics)
                                     Toast.makeText(
                                         context,
                                         if (ok) "Graphics saved to Downloads" else "Failed to save graphics",
                                         Toast.LENGTH_SHORT
                                     ).show()
+                                    }
                                 }
                             )
                             DropdownMenuItem(
                                 text = { Text("Save Graphics Stats (PNG)") },
                                 onClick = {
                                     showSaveMenu = false
+                                    coroutineScope.launch {
                                     val ok = FpsRecordImageGenerator.saveStatsGraphics(context, session.appName, analytics)
                                     Toast.makeText(
                                         context,
                                         if (ok) "Graphics saved to Downloads" else "Failed to save graphics",
                                         Toast.LENGTH_SHORT
                                     ).show()
+                                    }
                                 }
                             )
                         }

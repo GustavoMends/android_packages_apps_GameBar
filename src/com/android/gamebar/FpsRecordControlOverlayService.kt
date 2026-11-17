@@ -53,6 +53,10 @@ class FpsRecordControlOverlayService : Service() {
     @Volatile
     private var isRecording = false
     private var recordingPackage = ""
+    private val captureListener = object : GameDataExport.CaptureStateListener {
+        override fun onCaptureStarted() = Unit
+        override fun onCaptureStopped() { handler.post { if (isRecording) stopRecording(false) } }
+    }
 
     private val monitorRunnable = object : Runnable {
         override fun run() {
@@ -68,6 +72,7 @@ class FpsRecordControlOverlayService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        GameDataExport.getInstance().setCaptureStateListener(captureListener)
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
     }
 
@@ -245,6 +250,9 @@ class FpsRecordControlOverlayService : Service() {
         perAppLogManager.startManualLoggingForApp(currentPackage)
 
         if (!perAppLogManager.isAppLoggingActive(currentPackage)) {
+            GameBarFpsMeter.getInstance(this).release("recording")
+            if (perAppLogManager.getCurrentlyLoggingApps().isEmpty()) dataExport.stopCapture()
+            Toast.makeText(this, "Previous recording is still being saved", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -309,6 +317,7 @@ class FpsRecordControlOverlayService : Service() {
     }
 
     override fun onDestroy() {
+        GameDataExport.getInstance().setCaptureStateListener(null)
         handler.removeCallbacksAndMessages(null)
         removeBubble()
         stopRecording(autoStop = false)

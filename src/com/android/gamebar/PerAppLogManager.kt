@@ -68,7 +68,11 @@ class PerAppLogManager private constructor() {
     private var listener: PerAppStateListener? = null
     private var currentForegroundApp: String? = null
 
-    init { CsvRecording.recover(getLogsDirectory()) }
+    private val closing = ConcurrentHashMap.newKeySet<String>()
+    private val _revision = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val revision: kotlinx.coroutines.flow.StateFlow<Long> = _revision
+
+    init { GameBarWorker.executor.execute { CsvRecording.recover(getLogsDirectory()) } }
 
     fun setPerAppStateListener(listener: PerAppStateListener?) {
         this.listener = listener
@@ -141,12 +145,12 @@ class PerAppLogManager private constructor() {
                 val context = android.app.ActivityThread.currentApplication()
                 if (context != null) {
                     val res = GameResolutionDetector.detectGameRenderResolution(context, packageName)
-                    activeLogResolutions[packageName] = res
+                    if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = res
                 } else {
-                    activeLogResolutions[packageName] = "Unknown"
+                    if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = "Unknown"
                 }
             } catch (e: Exception) {
-                activeLogResolutions[packageName] = "Unknown"
+                if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = "Unknown"
             }
         }.start()
         
@@ -173,41 +177,47 @@ class PerAppLogManager private constructor() {
     }
 
     private fun stopLoggingForApp(packageName: String) {
-        val logData = activeLogSessions[packageName]
-        if (logData != null) {
-            Log.d(TAG, "Stopping logging for app: $packageName")
-            try {
-                exportPerAppDataToCsv(packageName, logData)
-            } catch (e: Exception) {
-                reportSaveFailure(packageName, e)
-                return
-            }
-            activeLogSessions.remove(packageName, logData)
-            listener?.onAppLoggingStopped(packageName)
-            
-            // Show toast notification
-            handler.post {
+        if (!closing.add(packageName)) return
+        GameBarWorker.executor.execute {
+            val logData = activeLogSessions[packageName]
+            if (logData != null) {
+                Log.d(TAG, "Stopping logging for app: $packageName")
                 try {
-                    val context = android.app.ActivityThread.currentApplication()
-                    context?.let {
-                        val pm = it.packageManager
-                        try {
-                            val appInfo = pm.getApplicationInfo(packageName, 0)
-                            val appName = pm.getApplicationLabel(appInfo).toString()
-                            android.widget.Toast.makeText(it, "$appName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
-                        } catch (e: Exception) {
-                            android.widget.Toast.makeText(it, "$packageName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
-                        }
-                    }
+                    exportPerAppDataToCsv(packageName, logData)
                 } catch (e: Exception) {
-                    Log.w(TAG, "Failed to show stop toast for $packageName", e)
+                    reportSaveFailure(packageName, e)
+                    closing.remove(packageName)
+                    return@execute
+                }
+                activeLogSessions.remove(packageName, logData)
+                _revision.value++
+                handler.post { listener?.onAppLoggingStopped(packageName) }
+
+                // Show toast notification
+                handler.post {
+                    try {
+                        val context = android.app.ActivityThread.currentApplication()
+                        context?.let {
+                            val pm = it.packageManager
+                            try {
+                                val appInfo = pm.getApplicationInfo(packageName, 0)
+                                val appName = pm.getApplicationLabel(appInfo).toString()
+                                android.widget.Toast.makeText(it, "$appName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
+                            } catch (e: Exception) {
+                                android.widget.Toast.makeText(it, "$packageName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Failed to show stop toast for $packageName", e)
+                    }
                 }
             }
+            closing.remove(packageName)
         }
     }
 
     fun isAppLoggingActive(packageName: String): Boolean {
-        return activeLogSessions.containsKey(packageName)
+        return activeLogSessions.containsKey(packageName) && packageName !in closing
     }
 
     fun addPerAppData(
@@ -254,7 +264,7 @@ class PerAppLogManager private constructor() {
             logData.append(row.asList())
         } catch (e: Exception) {
             reportSaveFailure(packageName, e)
-            GameDataExport.getInstance().stopCapture()
+            handler.post { GameDataExport.getInstance().stopCapture() }
         }
     }
 
@@ -309,7 +319,7 @@ class PerAppLogManager private constructor() {
     }
 
     fun getCurrentlyLoggingApps(): Set<String> {
-        return activeLogSessions.keys.toSet()
+        return activeLogSessions.keys.filter { it !in closing }.toSet()
     }
 
     private fun getLogsDirectory(): File {
@@ -340,12 +350,12 @@ class PerAppLogManager private constructor() {
                 val context = android.app.ActivityThread.currentApplication()
                 if (context != null) {
                     val res = GameResolutionDetector.detectGameRenderResolution(context, packageName)
-                    activeLogResolutions[packageName] = res
+                    if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = res
                 } else {
-                    activeLogResolutions[packageName] = "Unknown"
+                    if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = "Unknown"
                 }
             } catch (e: Exception) {
-                activeLogResolutions[packageName] = "Unknown"
+                if (activeLogSessions[packageName] === logData) activeLogResolutions[packageName] = "Unknown"
             }
         }.start()
         

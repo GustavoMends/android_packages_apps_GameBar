@@ -45,26 +45,22 @@ class GameBarFpsMeter private constructor(context: Context) {
     private var taskFpsCallback: TaskFpsCallback? = null
     private var callbackRegistered = false
     private var currentTaskId = -1
-    private var lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
+    @Volatile private var lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
     private val handler = Handler(android.os.Looper.getMainLooper())
-    private var running = false
+    @Volatile private var running = false
+    @Volatile private var generation = 0L
     private val restartRunnable = Runnable { if (consumers.isNotEmpty()) start() }
     
     // FPS history for percentile calculations
     private val fpsHistory = mutableListOf<Float>()
     private val maxHistorySize = 10000
 
-    init {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            taskFpsCallback = object : TaskFpsCallback() {
-                override fun onFpsReported(fps: Float) {
-                    if (fps.isFinite() && fps >= 0f) {
-                        reading.report(fps, android.os.SystemClock.elapsedRealtime())
-                        lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
-                        
-
-                    }
-                }
+    private fun newCallback(expectedGeneration: Long) = object : TaskFpsCallback() {
+        override fun onFpsReported(fps: Float) = synchronized(reading) {
+            if (!running || generation != expectedGeneration) return@synchronized
+            if (fps.isFinite() && fps >= 0f) {
+                reading.report(fps, android.os.SystemClock.elapsedRealtime())
+                lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
             }
         }
     }
@@ -106,6 +102,7 @@ class GameBarFpsMeter private constructor(context: Context) {
             }
             if (currentTaskId != taskId) clearHistory()
             currentTaskId = taskId
+            taskFpsCallback = newCallback(generation)
             try {
                 taskFpsCallback?.let {
                     windowManager.registerTaskFpsCallback(currentTaskId, Runnable::run, it)
@@ -120,8 +117,11 @@ class GameBarFpsMeter private constructor(context: Context) {
     }
 
     private fun stop() {
-        running = false
-        reading.invalidate()
+        synchronized(reading) {
+            running = false
+            generation++
+            reading.invalidate()
+        }
         handler.removeCallbacks(restartRunnable)
         handler.removeCallbacks(taskCheckRunnable)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

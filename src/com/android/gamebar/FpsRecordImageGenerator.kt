@@ -17,6 +17,10 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -61,98 +65,92 @@ object FpsRecordImageGenerator {
         val values: List<Float?>,
     )
 
-    fun generateAndShareImage(context: Context, appName: String, analytics: LogAnalytics) {
+    private val renderMutex = Mutex()
+
+    suspend fun generateAndShareImage(context: Context, appName: String, analytics: LogAnalytics) =
         generateAndShareChartsImage(context, appName, analytics)
-    }
 
-    fun generateAndShareChartsImage(context: Context, appName: String, analytics: LogAnalytics) {
-        val bitmap = generateChartsImage(context, appName, analytics)
-        val file = File(context.externalCacheDir ?: context.cacheDir, "fps_record_${System.currentTimeMillis()}.png")
-        runCatching {
-            FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "image/png"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "FPS Record: $appName")
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    suspend fun generateAndShareChartsImage(context: Context, appName: String, analytics: LogAnalytics) =
+        shareGraphics(context, appName, analytics, false)
+
+    suspend fun generateAndShareStatsImage(context: Context, appName: String, analytics: LogAnalytics) =
+        shareGraphics(context, appName, analytics, true)
+
+    private suspend fun shareGraphics(
+        context: Context, appName: String, analytics: LogAnalytics, stats: Boolean
+    ) = renderMutex.withLock {
+        val uri = withContext(Dispatchers.IO) {
+            runCatching {
+                val bitmap = if (stats) generateStatsImage(context, appName, analytics)
+                    else generateChartsImage(context, appName, analytics)
+                try {
+                    val file = File(context.externalCacheDir ?: context.cacheDir,
+                        "fps_record_${System.nanoTime()}.png")
+                    FileOutputStream(file).use { out ->
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out))
+                    }
+                    FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                } finally { bitmap.recycle() }
+            }.getOrNull()
+        }
+        withContext(Dispatchers.Main) {
+            if (uri == null) {
+                android.widget.Toast.makeText(context, "Could not generate graphics",
+                    android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                    type = "image/png"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    putExtra(Intent.EXTRA_SUBJECT, "FPS Record: $appName")
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                context.startActivity(Intent.createChooser(intent, "Share FPS graphics"))
             }
-            context.startActivity(Intent.createChooser(shareIntent, "Share FPS graphics"))
         }
     }
 
-    fun generateAndShareStatsImage(context: Context, appName: String, analytics: LogAnalytics) {
-        val bitmap = generateStatsImage(context, appName, analytics)
-        val file = File(context.externalCacheDir ?: context.cacheDir, "fps_record_stats_${System.currentTimeMillis()}.png")
-        runCatching {
-            FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "image/png"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "FPS Record Stats: $appName")
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    suspend fun saveGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean =
+        saveChartsGraphics(context, appName, analytics)
+
+    suspend fun saveChartsGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean =
+        saveGraphicsFile(context, appName, analytics, false)
+
+    suspend fun saveStatsGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean =
+        saveGraphicsFile(context, appName, analytics, true)
+
+    private suspend fun saveGraphicsFile(
+        context: Context, appName: String, analytics: LogAnalytics, stats: Boolean
+    ): Boolean = renderMutex.withLock {
+        withContext(Dispatchers.IO) {
+            val resolver = context.contentResolver
+            var pendingUri: android.net.Uri? = null
+            runCatching {
+                val bitmap = if (stats) generateStatsImage(context, appName, analytics)
+                    else generateChartsImage(context, appName, analytics)
+                try {
+                    val values = ContentValues().apply {
+                        put(MediaStore.Downloads.DISPLAY_NAME, buildImageName(if (stats) "${appName}_stats" else appName))
+                        put(MediaStore.Downloads.MIME_TYPE, "image/png")
+                        put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                        put(MediaStore.Downloads.IS_PENDING, 1)
+                    }
+                    val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                        ?: error("Unable to create image")
+                    pendingUri = uri
+                    resolver.openOutputStream(uri)?.use { out ->
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out))
+                    } ?: error("Unable to open image")
+                    resolver.update(uri, ContentValues().apply {
+                        put(MediaStore.Downloads.IS_PENDING, 0)
+                    }, null, null)
+                    pendingUri = null
+                    true
+                } finally { bitmap.recycle() }
+            }.getOrElse {
+                pendingUri?.let { uri -> runCatching { resolver.delete(uri, null, null) } }
+                false
             }
-            context.startActivity(Intent.createChooser(shareIntent, "Share FPS stats graphics"))
         }
-    }
-
-    fun saveGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean {
-        return saveChartsGraphics(context, appName, analytics)
-    }
-
-    fun saveChartsGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean {
-        val bitmap = generateChartsImage(context, appName, analytics)
-        val fileName = buildImageName(appName)
-
-        return runCatching {
-            val resolver = context.contentResolver
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                put(MediaStore.Downloads.MIME_TYPE, "image/png")
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                    put(MediaStore.Downloads.IS_PENDING, 1)
-                }
-            }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
-            resolver.openOutputStream(uri)?.use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-            } ?: return false
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val done = ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }
-                resolver.update(uri, done, null, null)
-            }
-            true
-        }.getOrElse { false }
-    }
-
-    fun saveStatsGraphics(context: Context, appName: String, analytics: LogAnalytics): Boolean {
-        val bitmap = generateStatsImage(context, appName, analytics)
-        val fileName = buildImageName("${appName}_stats")
-
-        return runCatching {
-            val resolver = context.contentResolver
-            val values = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                put(MediaStore.Downloads.MIME_TYPE, "image/png")
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                    put(MediaStore.Downloads.IS_PENDING, 1)
-                }
-            }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
-            resolver.openOutputStream(uri)?.use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-            } ?: return false
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val done = ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }
-                resolver.update(uri, done, null, null)
-            }
-            true
-        }.getOrElse { false }
     }
 
     private fun generateChartsImage(context: Context, appName: String, analytics: LogAnalytics): Bitmap {

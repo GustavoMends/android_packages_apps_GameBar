@@ -563,6 +563,9 @@ class GameBar private constructor(context: Context) {
         // Clear all references
         overlayView = null
         rootLayout = null
+        renderedMetrics = emptyList()
+        renderedSignature = ""
+        renderedSnapshot = null
         layoutParams = null
         layoutChanged = true // Mark layout as changed
         
@@ -597,189 +600,87 @@ class GameBar private constructor(context: Context) {
         handler.post(updateRunnable)
     }
 
+    private data class MetricSpec(val kind: String, val title: String, val values: List<String>)
+    private var renderedMetrics = emptyList<View>()
+    private var renderedSignature = ""
+    private var renderedSnapshot: GameBarStatsSampler.Snapshot? = null
+
     private fun updateStats() {
-        // Early return if not showing or no layout
         if (!isShowing) return
         val layout = rootLayout ?: return
         val snapshot = GameBarStatsSampler.getSnapshot()
-        
-        try {
-            // Always clear views to prevent duplication
+        val specs = mutableListOf<MetricSpec>()
+        fun line(enabled: Boolean, title: String, value: String?, suffix: String = "") {
+            if (enabled) specs.add(MetricSpec("line", title,
+                listOf(if (value == null || value == "N/A") "N/A" else value + suffix)))
+        }
+        val meter = GameBarFpsMeter.getInstance(context)
+        if (showFps && fpsDisplayMode == "advanced") {
+            fun low(value: Float): String =
+                if (value < 0f) "Collecting..." else String.format(Locale.getDefault(), "%.0f", value)
+            specs.add(MetricSpec("fps", "", listOf(
+                "FPS: ${snapshot?.fps ?: "N/A"}",
+                "Sample 1% Low: ${low(meter.get1PercentLowFps())}",
+                "Sample 0.1% Low: ${low(meter.get01PercentLowFps())}")))
+        } else line(showFps, "FPS", snapshot?.fps)
+        line(showFrameTime, "Est. Interval", snapshot?.frameTime, "ms")
+        line(showBatteryTemp, "Temp", snapshot?.batteryTemp, "°C")
+        line(showCpuUsage, "CPU", snapshot?.cpuUsage, "%")
+        if (showCpuClock) specs.add(MetricSpec("cpu", "",
+            snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: listOf("N/A")))
+        line(showCpuTemp, "CPU Temp", snapshot?.cpuTemp, "°C")
+        line(showRam, "RAM", snapshot?.ramUsage, " MB")
+        line(showRamSpeed, "RAM Freq", snapshot?.ramSpeed)
+        line(showRamTemp, "RAM Temp", snapshot?.ramTemp)
+        line(showGpuUsage, "GPU", snapshot?.gpuUsage, "%")
+        line(showGpuClock, "GPU Freq", snapshot?.gpuClock, "MHz")
+        line(showGpuTemp, "GPU Temp", snapshot?.gpuTemp, "°C")
+        val signature = listOf(overlayFormat, splitMode, textSizeSp, itemSpacingDp,
+            titleColorHex, valueColorHex, customTypeface,
+            specs.map { Triple(it.kind, it.title, it.values.size) }).toString()
+        if (renderedSnapshot === snapshot && renderedSignature == signature &&
+            layout.childCount > 0) return
+        if (renderedSignature != signature || renderedMetrics.size != specs.size ||
+            layout.childCount == 0) {
             layout.removeAllViews()
-            layoutChanged = false
-
-        // Create fresh views each time
-        val statViews = mutableListOf<View>()
-
-        // 1) FPS - Always collect for logging
-        val fpsMeter = GameBarFpsMeter.getInstance(context)
-        val fpsVal = snapshot?.fps?.toFloatOrNull() ?: -1f
-        val fpsStr = if (fpsVal >= 0) String.format(Locale.getDefault(), "%.0f", fpsVal) else "N/A"
-        
-        if (showFps) {
-            if (fpsDisplayMode == "advanced") {
-                // Advanced mode
-                val fps1PercentLow = fpsMeter.get1PercentLowFps()
-                val fps01PercentLow = fpsMeter.get01PercentLowFps()
-                
-                val fpsStats = mutableListOf<String>()
-                fpsStats.add("FPS: $fpsStr")
-                
-                if (fps1PercentLow >= 0) {
-                    fpsStats.add("Sample 1% Low: ${String.format(Locale.getDefault(), "%.0f", fps1PercentLow)}")
-                } else {
-                    fpsStats.add("Sample 1% Low: Collecting...")
-                }
-                
-                if (fps01PercentLow >= 0) {
-                    fpsStats.add("Sample 0.1% Low: ${String.format(Locale.getDefault(), "%.0f", fps01PercentLow)}")
-                } else {
-                    fpsStats.add("Sample 0.1% Low: Collecting...")
-                }
-                
-                statViews.add(buildFpsView(fpsStats))
-            } else {
-                // Basic mode
-                statViews.add(createStatLine("FPS", fpsStr))
-            }
-        }
-
-        // 1.1) Frame Time - Calculate from FPS
-        var frameTimeStr = "N/A"
-        if (fpsVal > 0) {
-            val frameTime = 1000.0 / fpsVal
-            frameTimeStr = String.format(Locale.getDefault(), "%.2f", frameTime)
-        }
-        if (showFrameTime) {
-            statViews.add(createStatLine("Est. Interval", if (frameTimeStr == "N/A") "N/A" else "${frameTimeStr}ms"))
-        }
-
-        // 2) Battery temperature
-        var batteryTempStr = (snapshot?.batteryTemp ?: "N/A")
-        if (showBatteryTemp) {
-            statViews.add(createStatLine("Temp", "${batteryTempStr}°C"))
-        }
-
-        // 3) CPU usage - Always collect for logging
-        var cpuUsageStr = "N/A"
-        cpuUsageStr = (snapshot?.cpuUsage ?: "N/A")
-        if (showCpuUsage) {
-            val display = if (cpuUsageStr == "N/A") "N/A" else "${cpuUsageStr}%"
-            statViews.add(createStatLine("CPU", display))
-        }
-
-        // 4) CPU freq - Always collect for logging
-        var cpuClockStr = "N/A"
-        if (showCpuClock) {
-            val freqs = (snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: emptyList())
-            if (freqs.isNotEmpty()) {
-                statViews.add(buildCpuFreqView(freqs))
-                cpuClockStr = freqs.joinToString("; ")
-            }
-        } else {
-            // Still collect even if not shown, for potential logging
-            val freqs = (snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: emptyList())
-            if (freqs.isNotEmpty()) {
-                cpuClockStr = freqs.joinToString("; ")
-            }
-        }
-
-        // 5) CPU temp
-        var cpuTempStr = "N/A"
-        if (showCpuTemp) {
-            cpuTempStr = (snapshot?.cpuTemp ?: "N/A")
-            statViews.add(createStatLine("CPU Temp", if (cpuTempStr == "N/A") "N/A" else "${cpuTempStr}°C"))
-        } else {
-            // Still collect even if not shown
-            cpuTempStr = (snapshot?.cpuTemp ?: "N/A")
-        }
-
-        // 6) RAM usage
-        var ramStr = "N/A"
-        if (showRam) {
-            ramStr = (snapshot?.ramUsage ?: "N/A")
-            statViews.add(createStatLine("RAM", if (ramStr == "N/A") "N/A" else "$ramStr MB"))
-        } else {
-            // Still collect even if not shown
-            ramStr = (snapshot?.ramUsage ?: "N/A")
-        }
-
-        // 6.1) RAM speed
-        var ramSpeedStr = "N/A"
-        if (showRamSpeed) {
-            ramSpeedStr = (snapshot?.ramSpeed ?: "N/A")
-            statViews.add(createStatLine("RAM Freq", ramSpeedStr))
-        } else {
-            // Still collect even if not shown
-            ramSpeedStr = (snapshot?.ramSpeed ?: "N/A")
-        }
-
-        // 6.2) RAM temp
-        var ramTempStr = "N/A"
-        if (showRamTemp) {
-            ramTempStr = (snapshot?.ramTemp ?: "N/A")
-            statViews.add(createStatLine("RAM Temp", ramTempStr))
-        } else {
-            // Still collect even if not shown
-            ramTempStr = (snapshot?.ramTemp ?: "N/A")
-        }
-
-        // 7) GPU usage - Always collect for logging
-        var gpuUsageStr = "N/A"
-        gpuUsageStr = (snapshot?.gpuUsage ?: "N/A")
-        if (showGpuUsage) {
-            statViews.add(createStatLine("GPU", if (gpuUsageStr == "N/A") "N/A" else "${gpuUsageStr}%"))
-        }
-
-        // 8) GPU clock - Always collect for logging
-        var gpuClockStr = "N/A"
-        gpuClockStr = (snapshot?.gpuClock ?: "N/A")
-        if (showGpuClock) {
-            statViews.add(createStatLine("GPU Freq", if (gpuClockStr == "N/A") "N/A" else "${gpuClockStr}MHz"))
-        }
-
-        // 9) GPU temp - Always collect for logging
-        var gpuTempStr = "N/A"
-        gpuTempStr = (snapshot?.gpuTemp ?: "N/A")
-        if (showGpuTemp) {
-            statViews.add(createStatLine("GPU Temp", if (gpuTempStr == "N/A") "N/A" else "${gpuTempStr}°C"))
-        }
-
-        if (splitMode == "side_by_side") {
-            layout.orientation = LinearLayout.HORIZONTAL
-            if (overlayFormat == "minimal") {
-                for (i in statViews.indices) {
-                    layout.addView(statViews[i])
-                    if (i < statViews.size - 1) {
-                        layout.addView(createDotView())
-                    }
-                }
-            } else {
-                for (view in statViews) {
-                    layout.addView(view)
+            layout.orientation = if (splitMode == "side_by_side") LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+            renderedMetrics = specs.map { spec ->
+                when (spec.kind) {
+                    "cpu" -> buildCpuFreqView(spec.values)
+                    "fps" -> buildFpsView(spec.values)
+                    else -> createStatLine(spec.title, spec.values.first())
                 }
             }
-        } else {
-            layout.orientation = LinearLayout.VERTICAL
-            for (view in statViews) {
+            renderedMetrics.forEachIndexed { index, view ->
                 layout.addView(view)
+                if (splitMode == "side_by_side" && overlayFormat == "minimal" && index < specs.lastIndex)
+                    layout.addView(createDotView())
             }
-        }
-
-            layoutParams?.let { lp ->
-                overlayView?.let { view ->
-                    try {
-                        applyAdaptiveOverlayWidth(lp, layout)
-                        clampToScreenBounds(lp, view)
-                        windowManager.updateViewLayout(view, lp)
-                    } catch (e: Exception) {
-                        // View might be in invalid state, ignore
-                    }
+        } else {
+            fun labels(view: View): List<TextView> = when (view) {
+                is TextView -> listOf(view)
+                is ViewGroup -> (0 until view.childCount).flatMap { labels(view.getChildAt(it)) }
+                else -> emptyList()
+            }
+            specs.zip(renderedMetrics).forEach { (spec, view) ->
+                val prefix = if (overlayFormat != "full") emptyList() else listOf(when (spec.kind) {
+                    "cpu" -> "CPU Freq "
+                    "fps" -> "FPS Stats "
+                    else -> "${spec.title} "
+                })
+                labels(view).zip(prefix + spec.values).forEach { (label, value) ->
+                    if (label.text.toString() != value) label.text = value
                 }
             }
-        } catch (e: Exception) {
-            // Log error but continue operation to prevent crashes
-            android.util.Log.e("GameBar", "Error updating overlay stats: ${e.message}")
+        }
+        renderedSignature = signature
+        renderedSnapshot = snapshot
+        layoutParams?.let { lp ->
+            overlayView?.let { view ->
+                applyAdaptiveOverlayWidth(lp, layout)
+                clampToScreenBounds(lp, view)
+                windowManager.updateViewLayout(view, lp)
+            }
         }
     }
 
