@@ -21,7 +21,6 @@ class GameBarMonitorService : Service() {
     private var isRunning = false
 
     private var lastForegroundApp = ""
-    private var lastGameBarState = false
     private val perAppLogManager = PerAppLogManager.getInstance()
 
     companion object {
@@ -56,66 +55,32 @@ class GameBarMonitorService : Service() {
     }
     
     private fun monitorForegroundApp() {
+        if (!isRunning) return
         try {
-            if (!isRunning) return
-            
             val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-            val masterEnabled = prefs.getBoolean("game_bar_enable", false)
-            
-            if (masterEnabled) {
-                if (!lastGameBarState) {
-                    val gameBar = GameBar.getInstance(this)
-                    gameBar.applyPreferences()
-                    gameBar.show()
-                    lastGameBarState = true
-                }
-                return
-            }
-            
-            val autoEnabled = prefs.getBoolean("game_bar_auto_enable", false)
-            if (!autoEnabled) {
-                if (lastGameBarState) {
-                    GameBar.getInstance(this).hide()
-                    lastGameBarState = false
-                }
-                return
-            }
-            
+            val master = prefs.getBoolean("game_bar_enable", false)
+            val automatic = prefs.getBoolean("game_bar_auto_enable", false)
             val foreground = ForegroundAppDetector.getForegroundPackageName(this)
-            
-            // Only update if foreground app changed
+            val selected = prefs.getStringSet(
+                GameBarPerAppConfigFragment.PREF_AUTO_APPS, emptySet()).orEmpty()
+            val shouldShow = master || (automatic && foreground in selected)
+            if (shouldShow && !GameBar.isShowing()) {
+                GameBar.getInstance(this).show()
+            } else if (!shouldShow && GameBar.isShowing()) {
+                GameBar.getInstance(this).hide()
+            }
+
             if (foreground != lastForegroundApp) {
-                val autoApps = prefs.getStringSet(
-                    GameBarPerAppConfigFragment.PREF_AUTO_APPS, 
-                    emptySet()
-                ) ?: emptySet()
-                    
-                val shouldShow = autoApps.contains(foreground)
-                
-                if (shouldShow && !lastGameBarState) {
-                    val gameBar = GameBar.getInstance(this)
-                    gameBar.applyPreferences()
-                    gameBar.show()
-                    lastGameBarState = true
-                } else if (!shouldShow && lastGameBarState) {
-                    GameBar.getInstance(this).hide()
-                    lastGameBarState = false
-                }
-                
-                // Handle per-app logging state changes
                 if (lastForegroundApp.isNotEmpty() && lastForegroundApp != "Unknown") {
                     perAppLogManager.onAppWentToBackground(this, lastForegroundApp)
                 }
-                
                 if (foreground.isNotEmpty() && foreground != "Unknown") {
                     perAppLogManager.onAppBecameForeground(this, foreground)
                 }
-                
                 lastForegroundApp = foreground
             }
         } catch (e: Exception) {
-            // Prevent crashes from propagating
-            android.util.Log.e("GameBarMonitorService", "Error in monitorForegroundApp", e)
+            android.util.Log.e("GameBarMonitorService", "Error reconciling overlay", e)
         }
     }
 
@@ -143,7 +108,6 @@ class GameBarMonitorService : Service() {
         
         // Clear state variables to prevent lingering references
         lastForegroundApp = ""
-        lastGameBarState = false
         handler = null
         monitorRunnable = null
     }
