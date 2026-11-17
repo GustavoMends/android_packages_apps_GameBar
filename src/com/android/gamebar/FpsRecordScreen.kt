@@ -1236,7 +1236,7 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
         "GPU METRICS" to listOf(
             MetricRow("GPU Usage (%)", formatRangeTriple(gpuUsage), scoreCpu(avgOrNull(gpuUsage) ?: 0f)),
             MetricRow("GPU Frequency (MHz)", formatRangeTriple(gpuClock), MetricTone.NEUTRAL),
-            MetricRow("GPU Max Frequency Hit", "${formatValue(gpuMaxHit)}%", if (gpuMaxHit > 40f) MetricTone.GOOD else if (gpuMaxHit > 15f) MetricTone.WARN else MetricTone.BAD),
+            MetricRow("Samples at Session Peak", "${formatValue(gpuMaxHit)}%", MetricTone.NEUTRAL),
             MetricRow("GPU Temperature (°C)", formatRangeTriple(gpuTemp), scoreTemp(avgOrNull(gpuTemp) ?: 0f)),
         ),
         "RAM / MEMORY METRICS" to listOf(
@@ -1331,11 +1331,10 @@ private fun buildClusterRows(cpuClockTimeData: Map<Int, List<Pair<Long, Double>>
         } else {
             val avg = avgOrNull(merged) ?: 0f
             val max = merged.maxOrNull() ?: 0f
-            val estUsage = if (max > 0f) ((avg / max) * 100f).coerceIn(0f, 100f) else 0f
             MetricRow(
-                "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Est. Usage / Avg Freq / Max Freq)",
-                "${formatValue(estUsage)}% / ${formatValue(avg)} MHz / ${formatValue(max)} MHz",
-                scoreCpu(estUsage)
+                "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Avg / Observed Peak Freq)",
+                "${formatValue(avg)} MHz / ${formatValue(max)} MHz",
+                MetricTone.NEUTRAL
             )
         }
     }

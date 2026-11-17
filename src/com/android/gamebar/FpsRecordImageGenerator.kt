@@ -396,7 +396,7 @@ object FpsRecordImageGenerator {
                 listOf(
                     StatEntry("GPU Usage (%)", rangeTriple(gpuUsage), toneCpu(avg(gpuUsage))),
                     StatEntry("GPU Frequency (MHz)", rangeTriple(gpuFreq), p.blue),
-                    StatEntry("GPU Max Frequency Hit", "${formatValue(gpuMaxHit)}%", if (gpuMaxHit > 40f) Color.parseColor("#3FB950") else if (gpuMaxHit > 15f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry("Samples at Session Peak", "${formatValue(gpuMaxHit)}%", p.blue),
                     StatEntry("GPU Temperature (°C)", rangeTriple(gpuTemp), toneTemp(avg(gpuTemp))),
                 )
             ),
@@ -1017,11 +1017,10 @@ object FpsRecordImageGenerator {
             } else {
                 val avg = avg(merged)
                 val max = merged.maxOrNull() ?: 0f
-                val est = if (max > 0f) ((avg / max) * 100f).coerceIn(0f, 100f) else 0f
                 StatEntry(
-                    "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Est / Avg / Max)",
-                    "${formatValue(est)}% / ${formatValue(avg)} MHz / ${formatValue(max)} MHz",
-                    toneCpu(est)
+                    "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Avg / Observed Peak)",
+                    "${formatValue(avg)} MHz / ${formatValue(max)} MHz",
+                    Color.parseColor("#58A6FF")
                 )
             }
         }
