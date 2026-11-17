@@ -369,8 +369,8 @@ object FpsRecordImageGenerator {
                     StatEntry("Avg FPS", formatValue(analytics.fpsStats.avgFps.toFloat()), toneFps(analytics.fpsStats.avgFps.toFloat())),
                     StatEntry("Min FPS", formatValue(analytics.fpsStats.minFps.toFloat()), toneFps(analytics.fpsStats.minFps.toFloat())),
                     StatEntry("Max FPS", formatValue(analytics.fpsStats.maxFps.toFloat()), p.blue),
-                    StatEntry("1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
-                    StatEntry("0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
+                    StatEntry("Sample 1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
+                    StatEntry("Sample 0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
                     StatEntry("5% Low FPS", formatValue(low5), toneFps(low5)),
                     StatEntry("FPS Variance", formatValue(analytics.fpsStats.variance.toFloat()), p.blue),
                     StatEntry("FPS Std Deviation", formatValue(analytics.fpsStats.standardDeviation.toFloat()), p.blue),
@@ -460,8 +460,8 @@ object FpsRecordImageGenerator {
             Triple("MAX", formatValue(analytics.fpsStats.maxFps.toFloat()), "FPS"),
             Triple("MIN", formatValue(analytics.fpsStats.minFps.toFloat()), "FPS"),
             Triple("AVERAGE", formatValue(analytics.fpsStats.avgFps.toFloat()), "FPS"),
-            Triple("1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
-            Triple("0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
+            Triple("SAMPLE 1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
+            Triple("SAMPLE 0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
             Triple("5% LOW", formatValue(low5), "FPS"),
             Triple("MAX", formatValue(maxTemp), "Temperature"),
             Triple("AVERAGE", formatValue(analytics.powerStats.avgPower.toFloat()), "Power(Watt)"),
@@ -1082,7 +1082,7 @@ object FpsRecordImageGenerator {
         if (usage < 55f) Color.parseColor("#3FB950") else if (usage < 80f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
 
     private fun formatValue(value: Float): String =
-        if (value <= 0f) "0.0" else String.format(Locale.getDefault(), "%.1f", value)
+        if (!value.isFinite()) "N/A" else if (value <= 0f) "0.0" else String.format(Locale.getDefault(), "%.1f", value)
 
     private fun formatAxis(value: Float): String =
         if (value >= 1000f) String.format(Locale.getDefault(), "%.0f", value)

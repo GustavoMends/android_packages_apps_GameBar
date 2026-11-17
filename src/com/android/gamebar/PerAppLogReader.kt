@@ -47,8 +47,8 @@ data class FpsStatistics(
     val avgFps: Double,
     val variance: Double,
     val standardDeviation: Double,
-    val fps1PercentLow: Double,  // 1% low - worst 1% of frames
-    val fps0_1PercentLow: Double, // 0.1% low - worst 0.1% of frames
+    val fps1PercentLow: Double,  // 1% low - lowest 1% of FPS samples
+    val fps0_1PercentLow: Double, // 0.1% low - lowest 0.1% of FPS samples
     val smoothnessPercentage: Double  // Percentage of frames >= 45 FPS
 ) : Serializable
 
@@ -662,19 +662,10 @@ class PerAppLogReader {
     }
     
     /**
-     * Calculate percentile low (e.g., 1% low = average of worst 1% of frames)
+     * Calculate percentile low (e.g., 1% low = average of lowest 1% of FPS samples)
      */
     private fun calculatePercentileLow(sortedFps: List<Double>, percentile: Double): Double {
-        if (sortedFps.isEmpty()) return 0.0
-        
-        val count = (sortedFps.size * percentile).toInt().coerceAtLeast(1)
-        val worstFrames = sortedFps.take(count)
-        
-        return if (worstFrames.isNotEmpty()) {
-            worstFrames.average()
-        } else {
-            sortedFps.first()
-        }
+        return SampleStatistics.low(sortedFps, percentile)
     }
 
     /**
@@ -774,8 +765,8 @@ class PerAppLogReader {
             appendLine(String.format("Avg FPS:     %.1f", stats.avgFps))
             appendLine(String.format("Variance:    %.2f", stats.variance))
             appendLine(String.format("Std Dev:     %.2f", stats.standardDeviation))
-            appendLine(String.format("1%% Low:      %.1f", stats.fps1PercentLow))
-            appendLine(String.format("0.1%% Low:    %.1f", stats.fps0_1PercentLow))
+            appendLine("Sample 1% Low: " + (stats.fps1PercentLow.takeIf { it.isFinite() }?.let { String.format("%.1f", it) } ?: "N/A"))
+            appendLine("Sample 0.1% Low: " + (stats.fps0_1PercentLow.takeIf { it.isFinite() }?.let { String.format("%.1f", it) } ?: "N/A"))
         }
     }
 }

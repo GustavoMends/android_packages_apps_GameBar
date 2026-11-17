@@ -68,7 +68,9 @@ object GameBarStatsSampler {
     )
 
     fun capture(context: Context, packageName: String): Snapshot {
-        val fpsValue = GameBarFpsMeter.getInstance(context).getFps()
+        val meter = GameBarFpsMeter.getInstance(context)
+        val fpsValue = meter.getFps()
+        meter.recordSample(fpsValue)
         val fps = if (fpsValue >= 0f) String.format(Locale.US, "%.0f", fpsValue) else "N/A"
         val frameTime = if (fpsValue > 0f) {
             String.format(Locale.US, "%.2f", 1000.0 / fpsValue)

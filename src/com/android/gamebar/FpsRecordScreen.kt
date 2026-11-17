@@ -1066,8 +1066,8 @@ private fun StatsGrid(analytics: LogAnalytics) {
             SummaryStat("MAX", formatValue(analytics.fpsStats.maxFps.toFloat()), "FPS"),
             SummaryStat("MIN", formatValue(analytics.fpsStats.minFps.toFloat()), "FPS"),
             SummaryStat("AVERAGE", formatValue(analytics.fpsStats.avgFps.toFloat()), "FPS"),
-            SummaryStat("1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
-            SummaryStat("0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
+            SummaryStat("SAMPLE 1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
+            SummaryStat("SAMPLE 0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
             SummaryStat("5% LOW", formatValue(low5), "FPS"),
             SummaryStat("MAX", formatValue(maxTemp), "Temperature"),
             SummaryStat("AVERAGE", formatValue(analytics.powerStats.avgPower.toFloat()), "Power(Watt)"),
@@ -1198,8 +1198,8 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
             MetricRow("Avg FPS", formatValue(analytics.fpsStats.avgFps.toFloat()), scoreFps(analytics.fpsStats.avgFps.toFloat())),
             MetricRow("Min FPS", formatValue(analytics.fpsStats.minFps.toFloat()), scoreFps(analytics.fpsStats.minFps.toFloat())),
             MetricRow("Max FPS", formatValue(analytics.fpsStats.maxFps.toFloat()), MetricTone.NEUTRAL),
-            MetricRow("1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps1PercentLow.toFloat())),
-            MetricRow("0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
+            MetricRow("Sample 1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps1PercentLow.toFloat())),
+            MetricRow("Sample 0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
             MetricRow("5% Low FPS", formatValue(low5), scoreFps(low5)),
             MetricRow("FPS Variance", formatValue(analytics.fpsStats.variance.toFloat()), MetricTone.NEUTRAL),
             MetricRow("FPS Standard Deviation", formatValue(analytics.fpsStats.standardDeviation.toFloat()), MetricTone.NEUTRAL),
@@ -1597,7 +1597,7 @@ private fun ChartFooterRow(stats: ChartFooter) {
 }
 
 private fun formatValue(value: Float): String {
-    return if (value <= 0f) "0.0" else String.format(Locale.getDefault(), "%.1f", value)
+    return if (!value.isFinite()) "N/A" else if (value <= 0f) "0.0" else String.format(Locale.getDefault(), "%.1f", value)
 }
 
 private fun buildCpuClusterSeries(

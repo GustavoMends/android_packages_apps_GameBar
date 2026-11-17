@@ -52,7 +52,7 @@ class GameBarFpsMeter private constructor(context: Context) {
     
     // FPS history for percentile calculations
     private val fpsHistory = mutableListOf<Float>()
-    private val maxHistorySize = 100
+    private val maxHistorySize = 10000
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -62,12 +62,7 @@ class GameBarFpsMeter private constructor(context: Context) {
                         reading.report(fps, android.os.SystemClock.elapsedRealtime())
                         lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
                         
-                        synchronized(fpsHistory) {
-                            fpsHistory.add(fps)
-                            if (fpsHistory.size > maxHistorySize) {
-                                fpsHistory.removeAt(0)
-                            }
-                        }
+
                     }
                 }
             }
@@ -85,7 +80,10 @@ class GameBarFpsMeter private constructor(context: Context) {
     fun acquire(consumer: String) {
         val first = consumers.isEmpty()
         consumers.add(consumer)
-        if (first) start()
+        if (first) {
+            clearHistory()
+            start()
+        }
     }
 
     fun release(consumer: String) {
@@ -106,6 +104,7 @@ class GameBarFpsMeter private constructor(context: Context) {
                 handler.postDelayed(taskCheckRunnable, TASK_CHECK_INTERVAL_MS)
                 return
             }
+            if (currentTaskId != taskId) clearHistory()
             currentTaskId = taskId
             try {
                 taskFpsCallback?.let {
@@ -148,45 +147,25 @@ class GameBarFpsMeter private constructor(context: Context) {
             reading.read(android.os.SystemClock.elapsedRealtime())
         }
         
-        // Add to history for legacy method
-        if (method == "legacy" && fps > 0) {
-            synchronized(fpsHistory) {
-                fpsHistory.add(fps)
-                if (fpsHistory.size > maxHistorySize) {
-                    fpsHistory.removeAt(0)
-                }
-            }
-        }
-        
         return fps
     }
     
-    /**
-     * Updates dynamically every frame after initial 100 samples
-     */
-    fun get1PercentLowFps(): Float {
+    fun recordSample(fps: Float) {
+        if (!fps.isFinite() || fps < 0f) return
         synchronized(fpsHistory) {
-            if (fpsHistory.size < 100) return -1f
-            
-            val sorted = fpsHistory.sorted()
-            val index = (sorted.size * 0.01).toInt().coerceAtLeast(0)
-            return sorted[index]
+            fpsHistory.add(fps)
+            if (fpsHistory.size > maxHistorySize) fpsHistory.removeAt(0)
         }
     }
-    
-    /**
-     * Updates dynamically every frame after initial 100 samples
-     */
-    fun get01PercentLowFps(): Float {
-        synchronized(fpsHistory) {
-            if (fpsHistory.size < 100) return -1f
-            
-            val sorted = fpsHistory.sorted()
-            val index = (sorted.size * 0.001).toInt().coerceAtLeast(0)
-            return sorted[index]
-        }
+
+    fun get1PercentLowFps(): Float = sampleLow(0.01)
+    fun get01PercentLowFps(): Float = sampleLow(0.001)
+
+    private fun sampleLow(fraction: Double): Float = synchronized(fpsHistory) {
+        SampleStatistics.low(fpsHistory.map { it.toDouble() }, fraction)
+            .takeIf { it.isFinite() }?.toFloat() ?: -1f
     }
-    
+
     /**
      * Clear FPS history
      */

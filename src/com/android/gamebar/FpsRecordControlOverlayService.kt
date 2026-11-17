@@ -240,6 +240,7 @@ class FpsRecordControlOverlayService : Service() {
             dataExport.startCapture()
         }
 
+        GameBarFpsMeter.getInstance(this).clearHistory()
         GameBarFpsMeter.getInstance(this).acquire("recording")
         perAppLogManager.startManualLoggingForApp(currentPackage)
 

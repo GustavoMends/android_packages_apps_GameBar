@@ -626,15 +626,15 @@ class GameBar private constructor(context: Context) {
                 fpsStats.add("FPS: $fpsStr")
                 
                 if (fps1PercentLow >= 0) {
-                    fpsStats.add("1% Low: ${String.format(Locale.getDefault(), "%.0f", fps1PercentLow)}")
+                    fpsStats.add("Sample 1% Low: ${String.format(Locale.getDefault(), "%.0f", fps1PercentLow)}")
                 } else {
-                    fpsStats.add("1% Low: Collecting...")
+                    fpsStats.add("Sample 1% Low: Collecting...")
                 }
                 
                 if (fps01PercentLow >= 0) {
-                    fpsStats.add("0.1% Low: ${String.format(Locale.getDefault(), "%.0f", fps01PercentLow)}")
+                    fpsStats.add("Sample 0.1% Low: ${String.format(Locale.getDefault(), "%.0f", fps01PercentLow)}")
                 } else {
-                    fpsStats.add("0.1% Low: Collecting...")
+                    fpsStats.add("Sample 0.1% Low: Collecting...")
                 }
                 
                 statViews.add(buildFpsView(fpsStats))

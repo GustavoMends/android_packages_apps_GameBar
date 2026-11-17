@@ -5,7 +5,7 @@ import java.nio.file.Files
 fun testLongRecording() {
     val dir = Files.createTempDirectory("gamebar-recording").toFile()
     try {
-        val recording = CsvRecording(java.io.File(dir, "session.partial"), listOf("index", "value"))
+        val recording = CsvRecording(java.io.File(dir, "session.partial"), listOf("index", "value")) { file, bytes -> file.appendBytes(bytes) }
         repeat(12000) { recording.append(listOf(it.toString(), "16.67")) }
         val saved = java.io.File(dir, "session.csv")
         recording.finish(saved)
