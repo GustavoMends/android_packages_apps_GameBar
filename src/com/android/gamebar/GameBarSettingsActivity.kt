@@ -17,7 +17,7 @@ import androidx.fragment.app.FragmentActivity
 import com.android.gamebar.R
 import com.android.gamebar.ui.theme.GameBarComposeTheme
 
-class GameBarSettingsActivity : FragmentActivity() {
+class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpicker.ColorPickerDialogListener {
 
     companion object {
         private const val OVERLAY_PERMISSION_REQUEST_CODE = 1234
@@ -70,6 +70,20 @@ class GameBarSettingsActivity : FragmentActivity() {
             }
         }
     }
+
+    override fun onColorSelected(dialogId: Int, color: Int) {
+        val key = when (dialogId) {
+            1001 -> "game_bar_background_color"
+            1002 -> "game_bar_title_color"
+            1003 -> "game_bar_value_color"
+            else -> return
+        }
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+            .edit().putInt(key, color).apply()
+        if (GameBar.isInstanceCreated()) GameBar.getInstance(this).applyPreferences()
+    }
+
+    override fun onDialogDismissed(dialogId: Int) = Unit
 
     private fun setLauncherIconEnabled(enabled: Boolean) {
         val componentName = ComponentName(this, LAUNCHER_ALIAS_NAME)

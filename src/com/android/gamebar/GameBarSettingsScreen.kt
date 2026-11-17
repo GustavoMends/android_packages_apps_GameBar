@@ -231,7 +231,7 @@ fun GameBarSettingsScreen(
         SelectOption("3000", "3 seconds"),
     )
     fun colorLabel(color: Int): String = String.format("#%08X", color)
-    fun openColorPicker(dialogId: Int, currentColor: Int, showAlpha: Boolean, onColor: (Int) -> Unit) {
+    fun openColorPicker(dialogId: Int, currentColor: Int, showAlpha: Boolean) {
         val activity = context as? FragmentActivity ?: return
         val picker = ColorPickerDialog.newBuilder()
             .setDialogId(dialogId)
@@ -244,12 +244,6 @@ fun GameBarSettingsScreen(
             .setShowColorShades(true)
             .setColor(currentColor)
             .create()
-        picker.setColorPickerDialogListener(object : ColorPickerDialogListener {
-            override fun onColorSelected(dialogId: Int, color: Int) {
-                onColor(color)
-            }
-            override fun onDialogDismissed(dialogId: Int) {}
-        })
         picker.show(activity.supportFragmentManager, "gamebar-color-$dialogId")
     }
 
@@ -409,11 +403,7 @@ fun GameBarSettingsScreen(
                                 SettingsCustomSliderRow("Text Size", textSize, 5, 50, defaultValue = 15) { textSize = it; putInt("game_bar_text_size", it); applyPrefs() }
                                 SettingsCustomSliderRow("Background Transparency", bgAlpha, 0, 255, defaultValue = 255) { bgAlpha = it; putInt("game_bar_background_alpha", it); applyPrefs() }
                                 SettingsActionRow("Overlay Background Color", colorLabel(bgColor)) {
-                                    openColorPicker(dialogId = 1001, currentColor = bgColor, showAlpha = true) { picked ->
-                                        bgColor = picked
-                                        putInt("game_bar_background_color", picked)
-                                        applyPrefs()
-                                    }
+                                    openColorPicker(dialogId = 1001, currentColor = bgColor, showAlpha = true)
                                 }
                                 SettingsCustomSliderRow("Overlay Corner Radius", cornerRadius, 0, 100, defaultValue = 30) { cornerRadius = it; putInt("game_bar_corner_radius", it); applyPrefs() }
                                 SettingsCustomSliderRow("Overlay Padding", paddingValue, 0, 64, defaultValue = 4) { paddingValue = it; putInt("game_bar_padding", it); applyPrefs() }
@@ -425,18 +415,10 @@ fun GameBarSettingsScreen(
                                 }
                                 SettingsSelectRow("Update Interval", updateInterval, intervalOptions) { updateInterval = it; putString("game_bar_update_interval", it); applyPrefs() }
                                 SettingsActionRow("Stat Title Color", colorLabel(titleColor)) {
-                                    openColorPicker(dialogId = 1002, currentColor = titleColor, showAlpha = false) { picked ->
-                                        titleColor = picked
-                                        putInt("game_bar_title_color", picked)
-                                        applyPrefs()
-                                    }
+                                    openColorPicker(dialogId = 1002, currentColor = titleColor, showAlpha = false)
                                 }
                                 SettingsActionRow("Stat Value Color", colorLabel(valueColor)) {
-                                    openColorPicker(dialogId = 1003, currentColor = valueColor, showAlpha = false) { picked ->
-                                        valueColor = picked
-                                        putInt("game_bar_value_color", picked)
-                                        applyPrefs()
-                                    }
+                                    openColorPicker(dialogId = 1003, currentColor = valueColor, showAlpha = false)
                                 }
                                 SettingsActionRow("Overlay Font Style", "Choose custom font for overlay text", onOpenFontSelector)
                                 SettingsSelectRow("Overlay Format", overlayFormat, overlayFormatOptions) { overlayFormat = it; putString("game_bar_format", it); applyPrefs() }
