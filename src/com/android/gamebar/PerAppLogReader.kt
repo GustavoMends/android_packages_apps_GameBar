@@ -705,3 +705,10 @@ class PerAppLogReader {
         }
     }
 }
+
+fun LogAnalytics.durationMs(): Long = sequenceOf(
+    fpsTimeData, frameTimeData, batteryTempTimeData, batteryLevelTimeData,
+    cpuUsageTimeData, cpuTempTimeData, ramUsageTimeData, ramSpeedTimeData,
+    ramTempTimeData, appRamUsageTimeData, gpuUsageTimeData, gpuTempTimeData,
+    gpuClockTimeData, powerTimeData
+).plus(cpuClockTimeData.values.asSequence()).flatten().maxOfOrNull { it.first } ?: 0L

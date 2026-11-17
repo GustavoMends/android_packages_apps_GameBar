@@ -172,20 +172,20 @@ object FpsRecordImageGenerator {
         drawSummary(canvas, analytics, y, p)
         y += summaryHeight + CARD_SPACING
 
-        val fpsValues = analytics.fpsTimeData.map { it.second.toFloat() }
-        val batteryTemp = analytics.batteryTempTimeData.map { it.second.toFloat() }
-        val frameTime = analytics.frameTimeData.map { it.second.toFloat() }
-        val cpuUsage = analytics.cpuUsageTimeData.map { it.second.toFloat() }
-        val cpuTemp = analytics.cpuTempTimeData.map { it.second.toFloat() }
-        val gpuFreq = analytics.gpuClockTimeData.map { it.second.toFloat() }
-        val gpuUsage = analytics.gpuUsageTimeData.map { it.second.toFloat() }
-        val gpuTemp = analytics.gpuTempTimeData.map { it.second.toFloat() }
-        val ramUsage = analytics.ramUsageTimeData.map { it.second.toFloat() }
-        val ramFreq = analytics.ramSpeedTimeData.map { it.second.toFloat() }
-        val ramTemp = analytics.ramTempTimeData.map { it.second.toFloat() }
-        val power = analytics.powerTimeData.map { it.second.toFloat() }
-        val capacity = analytics.batteryLevelTimeData.map { it.second.toFloat() }
-        val cpuFreqSeries = buildCpuClusterSeries(analytics.cpuClockTimeData, dark)
+        val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val batteryTemp = analytics.batteryTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val frameTime = analytics.frameTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val cpuUsage = analytics.cpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val cpuTemp = analytics.cpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuFreq = analytics.gpuClockTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuUsage = analytics.gpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuTemp = analytics.gpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val ramUsage = analytics.ramUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val ramFreq = analytics.ramSpeedTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val ramTemp = analytics.ramTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val power = analytics.powerTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val capacity = analytics.batteryLevelTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val cpuFreqSeries = buildCpuClusterSeries(analytics.cpuClockTimeData, dark, analytics.durationMs())
 
         drawFixedAxisLineChartCard(
             canvas, "FPS", listOf(Series("FPS", p.fpsGreen, fpsValues)),
@@ -333,23 +333,23 @@ object FpsRecordImageGenerator {
     }
 
     private fun buildDetailedStatsSections(analytics: LogAnalytics, p: Palette): List<StatSection> {
-        val fps = analytics.fpsTimeData.map { it.second.toFloat() }
+        val fps = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
         val fpsSorted = fps.sorted()
         val low5 = averageSlowestPercent(fpsSorted, 0.05f)
-        val frame = analytics.frameTimeData.map { it.second.toFloat() }
+        val frame = analytics.frameTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
         val frameSortedDesc = frame.sortedDescending()
         val frameVariance = variance(frame)
         val frameStd = sqrt(frameVariance.toDouble()).toFloat()
 
-        val cpuUsage = analytics.cpuUsageTimeData.map { it.second.toFloat() }
-        val cpuTemp = analytics.cpuTempTimeData.map { it.second.toFloat() }
-        val batteryTemp = analytics.batteryTempTimeData.map { it.second.toFloat() }
-        val gpuUsage = analytics.gpuUsageTimeData.map { it.second.toFloat() }
-        val gpuFreq = analytics.gpuClockTimeData.map { it.second.toFloat() }
-        val gpuTemp = analytics.gpuTempTimeData.map { it.second.toFloat() }
-        val ram = analytics.ramUsageTimeData.map { it.second.toFloat() }
-        val power = analytics.powerTimeData.map { it.second.toFloat() }
-        val battery = analytics.batteryLevelTimeData.map { it.second.toFloat() }
+        val cpuUsage = analytics.cpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val cpuTemp = analytics.cpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val batteryTemp = analytics.batteryTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuUsage = analytics.gpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuFreq = analytics.gpuClockTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val gpuTemp = analytics.gpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val ram = analytics.ramUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val power = analytics.powerTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+        val battery = analytics.batteryLevelTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
 
         val gpuMax = gpuFreq.maxOrNull() ?: 0f
         val gpuMaxHit = if (gpuFreq.isNotEmpty() && gpuMax > 0f) (gpuFreq.count { it >= gpuMax }.toFloat() / gpuFreq.size) * 100f else 0f
@@ -449,7 +449,7 @@ object FpsRecordImageGenerator {
         canvas.drawRoundRect(rect, 30f, 30f, paint)
 
         val maxTemp = max(analytics.cpuStats.maxTemp.toFloat(), analytics.gpuStats.maxTemp.toFloat())
-        val fpsValues = analytics.fpsTimeData.map { it.second.toFloat() }.sorted()
+        val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }.sorted()
         val low5 = averageSlowestPercent(fpsValues, 0.05f)
         val items = listOf(
             Triple("MAX", formatValue(analytics.fpsStats.maxFps.toFloat()), "FPS"),
@@ -593,7 +593,7 @@ object FpsRecordImageGenerator {
                 xSteps -> Paint.Align.RIGHT
                 else -> Paint.Align.CENTER
             }
-            canvas.drawText(formatTimeLabel(i, xSteps, samples), x, plotBottom + 30f, paint)
+            canvas.drawText(formatTimeLabel(i, xSteps, series.maxOfOrNull { ChartTimeline.duration(it.values) } ?: 0L), x, plotBottom + 30f, paint)
             paint.style = Paint.Style.STROKE
         }
 
@@ -605,7 +605,7 @@ object FpsRecordImageGenerator {
             var started = false
             values.forEachIndexed { index, value ->
                 val v = value ?: return@forEachIndexed
-                val x = plotLeft + plotWidth * index / (values.size - 1).coerceAtLeast(1)
+                val x = plotLeft + plotWidth * ChartTimeline.fraction(values, index)
                 val y = plotBottom - ((v.coerceIn(yMin, yMax) - yMin) / range) * CHART_HEIGHT
                 if (!started) {
                     path.moveTo(x, y)
@@ -698,14 +698,14 @@ object FpsRecordImageGenerator {
                 xSteps -> Paint.Align.RIGHT
                 else -> Paint.Align.CENTER
             }
-            canvas.drawText(formatTimeLabel(i, xSteps, v.size), x, plotBottom + 30f, paint)
+            canvas.drawText(formatTimeLabel(i, xSteps, ChartTimeline.duration(v)), x, plotBottom + 30f, paint)
             paint.style = Paint.Style.STROKE
         }
 
         val line = Path()
         val fill = Path()
         v.forEachIndexed { index, value ->
-            val x = plotLeft + plotWidth * index / (v.size - 1).coerceAtLeast(1)
+            val x = plotLeft + plotWidth * ChartTimeline.fraction(v, index)
             val y = plotBottom - (value / maxY) * CHART_HEIGHT
             if (index == 0) {
                 line.moveTo(x, y)
@@ -796,14 +796,14 @@ object FpsRecordImageGenerator {
                 xSteps -> Paint.Align.RIGHT
                 else -> Paint.Align.CENTER
             }
-            canvas.drawText(formatTimeLabel(i, xSteps, max(f.size, u.size)), x, plotBottom + 30f, paint)
+            canvas.drawText(formatTimeLabel(i, xSteps, max(ChartTimeline.duration(f), ChartTimeline.duration(u))), x, plotBottom + 30f, paint)
             paint.style = Paint.Style.STROKE
         }
 
         if (f.size > 1) {
             val path = Path()
             f.forEachIndexed { index, value ->
-                val x = plotLeft + plotWidth * index / (f.size - 1).coerceAtLeast(1)
+                val x = plotLeft + plotWidth * ChartTimeline.fraction(f, index)
                 val y = plotBottom - (value / freqUpper).coerceIn(0f, 1f) * CHART_HEIGHT
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -816,7 +816,7 @@ object FpsRecordImageGenerator {
         if (u.size > 1) {
             val path = Path()
             u.forEachIndexed { index, value ->
-                val x = plotLeft + plotWidth * index / (u.size - 1).coerceAtLeast(1)
+                val x = plotLeft + plotWidth * ChartTimeline.fraction(u, index)
                 val y = plotBottom - (value.coerceIn(0f, 100f) / 100f) * CHART_HEIGHT
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -900,14 +900,14 @@ object FpsRecordImageGenerator {
                 xSteps -> Paint.Align.RIGHT
                 else -> Paint.Align.CENTER
             }
-            canvas.drawText(formatTimeLabel(i, xSteps, max(pwr.size, cap.size)), x, plotBottom + 30f, paint)
+            canvas.drawText(formatTimeLabel(i, xSteps, max(ChartTimeline.duration(pwr), ChartTimeline.duration(cap))), x, plotBottom + 30f, paint)
             paint.style = Paint.Style.STROKE
         }
 
         if (pwr.size > 1) {
             val path = Path()
             pwr.forEachIndexed { index, value ->
-                val x = plotLeft + plotWidth * index / (pwr.size - 1).coerceAtLeast(1)
+                val x = plotLeft + plotWidth * ChartTimeline.fraction(pwr, index)
                 val y = plotBottom - (value / powerUpper).coerceIn(0f, 1f) * CHART_HEIGHT
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -920,7 +920,7 @@ object FpsRecordImageGenerator {
         if (cap.size > 1) {
             val path = Path()
             cap.forEachIndexed { index, value ->
-                val x = plotLeft + plotWidth * index / (cap.size - 1).coerceAtLeast(1)
+                val x = plotLeft + plotWidth * ChartTimeline.fraction(cap, index)
                 val y = plotBottom - (value.coerceIn(0f, 100f) / 100f) * CHART_HEIGHT
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -942,13 +942,14 @@ object FpsRecordImageGenerator {
     private fun buildCpuClusterSeries(
         cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
         dark: Boolean,
+        durationMs: Long,
     ): List<Series> {
         val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
         return groups.mapIndexed { index, cores ->
             Series(
                 label = "Cluster ${index + 1} (${cores.joinToString(" ")})",
                 color = cpuClusterColor(index, dark),
-                values = mergeCoreSeries(cores, cpuClockTimeData),
+                values = ChartTimeline.merge(cores, cpuClockTimeData, durationMs),
             )
         }
     }
@@ -957,12 +958,8 @@ object FpsRecordImageGenerator {
         cores: List<Int>,
         cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
     ): List<Float?> {
-        val series = cores.map { core -> cpuClockTimeData[core].orEmpty().map { it.second.toFloat() } }
-        val maxSamples = series.maxOfOrNull { it.size } ?: 0
-        return List(maxSamples) { i ->
-            val values = series.mapNotNull { it.getOrNull(i) }.filter { it > 0f }
-            if (values.isEmpty()) null else values.average().toFloat()
-        }
+
+        return ChartTimeline.merge(cores, cpuClockTimeData)
     }
 
     private fun cpuClusterColor(index: Int, dark: Boolean): Int {
@@ -1083,13 +1080,8 @@ object FpsRecordImageGenerator {
         if (value >= 1000f) String.format(Locale.getDefault(), "%.0f", value)
         else String.format(Locale.getDefault(), "%.1f", value)
 
-    private fun formatTimeLabel(index: Int, steps: Int, samples: Int): String {
-        if (samples <= 1) return "0s"
-        val sec = ((samples - 1) * index / steps)
-        val mins = sec / 60
-        val secs = sec % 60
-        return if (mins > 0) "${mins}m${secs}s" else "${secs}s"
-    }
+    private fun formatTimeLabel(index: Int, steps: Int, durationMs: Long): String =
+        ChartTimeline.label(index, steps, durationMs)
 
     private fun buildImageName(appNameRaw: String): String {
         val appName = appNameRaw.replace(Regex("[^A-Za-z0-9._-]"), "_")

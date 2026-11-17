@@ -385,24 +385,24 @@ private fun FpsRecordDetailScreen(
 
     val dateText = analytics.sessionDate
 
-    val fpsValues = analytics.fpsTimeData.map { it.second.toFloat() }
-    val frameTimeValues = analytics.frameTimeData.map { it.second.toFloat() }
-    val cpuUsageValues = analytics.cpuUsageTimeData.map { it.second.toFloat() }
-    val cpuTempValues = analytics.cpuTempTimeData.map { it.second.toFloat() }
-    val gpuUsageValues = analytics.gpuUsageTimeData.map { it.second.toFloat() }
-    val gpuClockValues = analytics.gpuClockTimeData.map { it.second.toFloat() }
-    val gpuTempValues = analytics.gpuTempTimeData.map { it.second.toFloat() }
-    val powerValues = analytics.powerTimeData.map { it.second.toFloat() }
-    val capacityValues = analytics.batteryLevelTimeData.map { it.second.toFloat() }
-    val batteryTempValues = analytics.batteryTempTimeData.map { it.second.toFloat() }
-    val ramUsageValues = analytics.ramUsageTimeData.map { it.second.toFloat() }
-    val ramSpeedValues = analytics.ramSpeedTimeData.map { it.second.toFloat() }
-    val ramTempValues = analytics.ramTempTimeData.map { it.second.toFloat() }
-    val timelineDurationSeconds = computeTimelineDurationSeconds(analytics)
-    val appRamUsageValues = analytics.appRamUsageTimeData.map { it.second.toFloat() }
+    val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val frameTimeValues = analytics.frameTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val cpuUsageValues = analytics.cpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val cpuTempValues = analytics.cpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuUsageValues = analytics.gpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuClockValues = analytics.gpuClockTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuTempValues = analytics.gpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val powerValues = analytics.powerTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val capacityValues = analytics.batteryLevelTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val batteryTempValues = analytics.batteryTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val ramUsageValues = analytics.ramUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val ramSpeedValues = analytics.ramSpeedTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val ramTempValues = analytics.ramTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val timelineDurationMs = analytics.durationMs()
+    val appRamUsageValues = analytics.appRamUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cpuClockSeries = remember(analytics.cpuClockTimeData, isDark) {
-        buildCpuClusterSeries(analytics.cpuClockTimeData, isDark)
+        buildCpuClusterSeries(analytics.cpuClockTimeData, isDark, analytics.durationMs())
     }
 
     val subTextColor = Color(0xFF8B949E)
@@ -659,7 +659,7 @@ private fun FpsRecordDetailScreen(
                         yMin = 0f,
                         yMax = yMax,
                         yStep = fpsStep,
-                        xDurationSeconds = timelineDurationSeconds,
+                        xDurationMs = timelineDurationMs,
                         fillUnderFirstSeries = true,
                         fillGradientColors = listOf(
                             Color(0x804CAF50),
@@ -691,7 +691,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
@@ -715,7 +715,7 @@ private fun FpsRecordDetailScreen(
                     AreaChart(
                         values = frameTimeValues,
                         color = chartColors.blue,
-                        xDurationSeconds = timelineDurationSeconds,
+                        xDurationMs = timelineDurationMs,
                         modifier = Modifier.fillMaxWidth().height(180.dp),
                     )
                 },
@@ -739,7 +739,7 @@ private fun FpsRecordDetailScreen(
                         yMin = 0f,
                         yMax = 100f,
                         yStep = 10f,
-                        xDurationSeconds = timelineDurationSeconds,
+                        xDurationMs = timelineDurationMs,
                         modifier = Modifier.fillMaxWidth().height(180.dp),
                     )
                 },
@@ -766,7 +766,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = freqUpper,
                             yStep = 300f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
                     },
@@ -795,7 +795,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
@@ -825,7 +825,7 @@ private fun FpsRecordDetailScreen(
                         GpuDualAxisChart(
                             freq = gpuClockValues,
                             usage = gpuUsageValues,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                             colors = chartColors
                         )
@@ -855,7 +855,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
@@ -884,7 +884,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 512f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             fillGradientColors = listOf(
                                 Color(0x80FFC107),
@@ -917,7 +917,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 256f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             fillGradientColors = listOf(
                                 Color(0x80E91E63),
@@ -950,7 +950,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 200f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
                     },
@@ -978,7 +978,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             fillUnderFirstSeries = true,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
@@ -1008,7 +1008,7 @@ private fun FpsRecordDetailScreen(
                         PowerCapacityDualAxisChart(
                             power = powerValues,
                             capacity = capacityValues,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                             colors = chartColors
                         )
@@ -1035,7 +1035,7 @@ private fun FpsRecordDetailScreen(
                             yMin = 0f,
                             yMax = 100f,
                             yStep = 10f,
-                            xDurationSeconds = timelineDurationSeconds,
+                            xDurationMs = timelineDurationMs,
                             modifier = Modifier.fillMaxWidth().height(180.dp),
                         )
                     },
@@ -1058,7 +1058,7 @@ private fun FpsRecordDetailScreen(
 @Composable
 private fun StatsGrid(analytics: LogAnalytics) {
     val maxTemp = max(analytics.cpuStats.maxTemp.toFloat(), analytics.gpuStats.maxTemp.toFloat())
-    val fpsValues = analytics.fpsTimeData.map { it.second.toFloat() }.sorted()
+    val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }.sorted()
     val low5 = averageSlowestPercent(fpsValues, 0.05f)
 
     val items =
@@ -1161,17 +1161,17 @@ private enum class MetricTone {
 
 @Composable
 private fun DetailedStatsCard(analytics: LogAnalytics) {
-    val fps = analytics.fpsTimeData.map { it.second.toFloat() }
-    val frameTime = analytics.frameTimeData.map { it.second.toFloat() }
-    val cpuUsage = analytics.cpuUsageTimeData.map { it.second.toFloat() }
-    val cpuTemp = analytics.cpuTempTimeData.map { it.second.toFloat() }
-    val batteryTemp = analytics.batteryTempTimeData.map { it.second.toFloat() }
-    val gpuUsage = analytics.gpuUsageTimeData.map { it.second.toFloat() }
-    val gpuClock = analytics.gpuClockTimeData.map { it.second.toFloat() }
-    val gpuTemp = analytics.gpuTempTimeData.map { it.second.toFloat() }
-    val ramUsage = analytics.ramUsageTimeData.map { it.second.toFloat() }
-    val power = analytics.powerTimeData.map { it.second.toFloat() }
-    val batteryLevel = analytics.batteryLevelTimeData.map { it.second.toFloat() }
+    val fps = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val frameTime = analytics.frameTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val cpuUsage = analytics.cpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val cpuTemp = analytics.cpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val batteryTemp = analytics.batteryTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuUsage = analytics.gpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuClock = analytics.gpuClockTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val gpuTemp = analytics.gpuTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val ramUsage = analytics.ramUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val power = analytics.powerTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
+    val batteryLevel = analytics.batteryLevelTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
     val fpsSorted = fps.sorted()
     val low5 = averageSlowestPercent(fpsSorted, 0.05f)
     val frameSortedDesc = frameTime.sortedDescending()
@@ -1503,7 +1503,7 @@ private fun LineChart(
                 strokeWidth = 1f,
                 pathEffect = dash
             )
-            val label = formatTimeLabel(i, xSteps, (samplesCount - 1).coerceAtLeast(0))
+            val label = formatTimeLabel(i, xSteps, series.maxOfOrNull { ChartTimeline.duration(it.values) } ?: 0L)
             drawContext.canvas.nativeCanvas.drawText(
                 label,
                 x,
@@ -1529,7 +1529,7 @@ private fun LineChart(
             var hasStarted = false
             values.forEachIndexed { index, value ->
                 val v = value ?: return@forEachIndexed
-                val x = leftPad + plotW * index / (values.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(values, index)
                 val y = topPad + plotH - ((v - yMin) / (yMax - yMin)) * plotH
                 if (!hasStarted) {
                     path.moveTo(leftPad, y)
@@ -1598,11 +1598,12 @@ private fun formatValue(value: Float): String {
 private fun buildCpuClusterSeries(
     cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
     isDark: Boolean,
+    durationMs: Long,
 ): List<ChartSeries> {
     if (cpuClockTimeData.isEmpty()) return emptyList()
     val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
     return groups.mapIndexed { index, cores ->
-        val values = mergeCoreSeries(cores, cpuClockTimeData)
+        val values = ChartTimeline.merge(cores, cpuClockTimeData, durationMs)
         ChartSeries(
             label = "Cluster ${index + 1} ${formatCoreRange(cores)}",
             color = cpuClusterColor(index, isDark),
@@ -1615,16 +1616,8 @@ private fun mergeCoreSeries(
     coreIds: List<Int>,
     cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
 ): List<Float?> {
-    val coreSeries = coreIds.map { coreId ->
-        cpuClockTimeData[coreId].orEmpty().map { it.second.toFloat() }
-    }
-    val maxSamples = coreSeries.maxOfOrNull { it.size } ?: 0
-    if (maxSamples == 0) return emptyList()
 
-    return List(maxSamples) { sampleIndex ->
-        val sampleValues = coreSeries.mapNotNull { series -> series.getOrNull(sampleIndex) }.filter { it > 0f }
-        if (sampleValues.isEmpty()) null else sampleValues.average().toFloat()
-    }
+    return ChartTimeline.merge(coreIds, cpuClockTimeData)
 }
 
 private fun formatCoreRange(coreIds: List<Int>): String {
@@ -1656,13 +1649,8 @@ private fun formatAxis(value: Float): String {
     }
 }
 
-private fun formatTimeLabel(index: Int, steps: Int, totalDurationSeconds: Int): String {
-    if (totalDurationSeconds <= 0) return "0s"
-    val seconds = (totalDurationSeconds * index / steps).coerceAtLeast(0)
-    val mins = seconds / 60
-    val secs = seconds % 60
-    return if (mins > 0) "${mins}m${secs}s" else "${secs}s"
-}
+private fun formatTimeLabel(index: Int, steps: Int, durationMs: Long): String =
+    ChartTimeline.label(index, steps, durationMs)
 
 private fun computeTimelineDurationSeconds(analytics: LogAnalytics): Int {
     val maxMs = buildList<Long> {
@@ -1752,7 +1740,7 @@ private fun writeFileToUri(context: Context, source: File, targetUri: Uri): Bool
 private fun GpuDualAxisChart(
     freq: List<Float>,
     usage: List<Float?>,
-    xDurationSeconds: Int,
+    xDurationMs: Long,
     modifier: Modifier = Modifier,
     colors: ChartColors,
 ) {
@@ -1823,7 +1811,7 @@ private fun GpuDualAxisChart(
                 strokeWidth = 1f,
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f),
             )
-            val label = formatTimeLabel(i, xSteps, xDurationSeconds)
+            val label = formatTimeLabel(i, xSteps, xDurationMs)
             drawContext.canvas.nativeCanvas.drawText(
                 label,
                 x,
@@ -1845,7 +1833,7 @@ private fun GpuDualAxisChart(
         if (freq.size > 1) {
             val path = Path()
             freq.forEachIndexed { index, value ->
-                val x = leftPad + plotW * index / (freq.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(freq, index)
                 val y = topPad + plotH - (value / freqUpper).coerceIn(0f, 1f) * plotH
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -1860,7 +1848,7 @@ private fun GpuDualAxisChart(
                     hasMove = false
                     return@forEachIndexed
                 }
-                val x = leftPad + plotW * index / (usage.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(usage, index)
                 val y = topPad + plotH - (v.coerceIn(0f, 100f) / 100f) * plotH
                 if (!hasMove) {
                     path.moveTo(x, y)
@@ -1880,7 +1868,7 @@ private fun GpuDualAxisChart(
 private fun PowerCapacityDualAxisChart(
     power: List<Float>,
     capacity: List<Float?>,
-    xDurationSeconds: Int,
+    xDurationMs: Long,
     modifier: Modifier = Modifier,
     colors: ChartColors,
 ) {
@@ -1950,7 +1938,7 @@ private fun PowerCapacityDualAxisChart(
                 strokeWidth = 1f,
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f),
             )
-            val label = formatTimeLabel(i, xSteps, xDurationSeconds)
+            val label = formatTimeLabel(i, xSteps, xDurationMs)
             drawContext.canvas.nativeCanvas.drawText(
                 label,
                 x,
@@ -1972,7 +1960,7 @@ private fun PowerCapacityDualAxisChart(
         if (power.size > 1) {
             val path = Path()
             power.forEachIndexed { index, value ->
-                val x = leftPad + plotW * index / (power.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(power, index)
                 val y = topPad + plotH - (value / powerUpper) * plotH
                 if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
@@ -1987,7 +1975,7 @@ private fun PowerCapacityDualAxisChart(
                     hasMove = false
                     return@forEachIndexed
                 }
-                val x = leftPad + plotW * index / (capacity.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(capacity, index)
                 val y = topPad + plotH - (v.coerceIn(0f, 100f) / 100f) * plotH
                 if (!hasMove) {
                     path.moveTo(x, y)
@@ -2033,7 +2021,7 @@ private fun rememberChartColors(): ChartColors {
 private fun AreaChart(
     values: List<Float?>,
     color: Color,
-    xDurationSeconds: Int,
+    xDurationMs: Long,
     modifier: Modifier = Modifier,
 ) {
     val points = values.filterNotNull()
@@ -2079,7 +2067,7 @@ private fun AreaChart(
         for (i in 0..xSteps) {
             val x = leftPad + plotW * i / xSteps
             drawLine(gridColor, start = Offset(x, topPad), end = Offset(x, topPad + plotH), strokeWidth = 1f, pathEffect = dash)
-            val label = formatTimeLabel(i, xSteps, xDurationSeconds)
+            val label = formatTimeLabel(i, xSteps, xDurationMs)
             drawContext.canvas.nativeCanvas.drawText(
                 label,
                 x,
@@ -2101,7 +2089,7 @@ private fun AreaChart(
         val path = Path()
         val fillPath = Path()
         values.filterNotNull().forEachIndexed { index, value ->
-            val x = leftPad + plotW * index / (values.size - 1).coerceAtLeast(1)
+            val x = leftPad + plotW * ChartTimeline.fraction(values, index)
             val y = topPad + plotH - (value / maxY) * plotH
             if (index == 0) {
                 path.moveTo(x, y)
@@ -2125,7 +2113,7 @@ private fun FixedAxisLineChart(
     yMin: Float,
     yMax: Float,
     yStep: Float,
-    xDurationSeconds: Int,
+    xDurationMs: Long,
     fillUnderFirstSeries: Boolean = false,
     fillGradientColors: List<Color>? = null,
     modifier: Modifier = Modifier,
@@ -2173,7 +2161,7 @@ private fun FixedAxisLineChart(
         for (i in 0..xSteps) {
             val x = leftPad + plotW * i / xSteps
             drawLine(gridColor, start = Offset(x, topPad), end = Offset(x, topPad + plotH), strokeWidth = 1f, pathEffect = dash)
-            val label = formatTimeLabel(i, xSteps, xDurationSeconds)
+            val label = formatTimeLabel(i, xSteps, xDurationMs)
             drawContext.canvas.nativeCanvas.drawText(
                 label,
                 x,
@@ -2200,7 +2188,7 @@ private fun FixedAxisLineChart(
             var hasStarted = false
             values.forEachIndexed { index, value ->
                 val v = value ?: return@forEachIndexed
-                val x = leftPad + plotW * index / (values.size - 1).coerceAtLeast(1)
+                val x = leftPad + plotW * ChartTimeline.fraction(values, index)
                 val clamped = v.coerceIn(yMin, yMax)
                 val y = topPad + plotH - ((clamped - yMin) / (yMax - yMin)) * plotH
                 if (!hasStarted) {
