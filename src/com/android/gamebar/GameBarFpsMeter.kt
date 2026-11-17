@@ -41,11 +41,11 @@ class GameBarFpsMeter private constructor(context: Context) {
     private val context: Context = context.applicationContext
     private val windowManager: WindowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
-    private var currentFps = 0f
+    private val reading = FpsReading(STALENESS_THRESHOLD_MS)
     private var taskFpsCallback: TaskFpsCallback? = null
     private var callbackRegistered = false
     private var currentTaskId = -1
-    private var lastFpsUpdateTime = System.currentTimeMillis()
+    private var lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
     private val handler = Handler(android.os.Looper.getMainLooper())
     private var running = false
     private val restartRunnable = Runnable { if (consumers.isNotEmpty()) start() }
@@ -58,9 +58,9 @@ class GameBarFpsMeter private constructor(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             taskFpsCallback = object : TaskFpsCallback() {
                 override fun onFpsReported(fps: Float) {
-                    if (fps > 0) {
-                        currentFps = fps
-                        lastFpsUpdateTime = System.currentTimeMillis()
+                    if (fps.isFinite() && fps >= 0f) {
+                        reading.report(fps, android.os.SystemClock.elapsedRealtime())
+                        lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
                         
                         synchronized(fpsHistory) {
                             fpsHistory.add(fps)
@@ -115,13 +115,14 @@ class GameBarFpsMeter private constructor(context: Context) {
             } catch (e: Exception) {
                 // Ignore registration errors
             }
-            lastFpsUpdateTime = System.currentTimeMillis()
+            lastFpsUpdateTime = android.os.SystemClock.elapsedRealtime()
             handler.postDelayed(taskCheckRunnable, TASK_CHECK_INTERVAL_MS)
         }
     }
 
     private fun stop() {
         running = false
+        reading.invalidate()
         handler.removeCallbacks(restartRunnable)
         handler.removeCallbacks(taskCheckRunnable)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -144,7 +145,7 @@ class GameBarFpsMeter private constructor(context: Context) {
         val fps = if (method == "legacy") {
             readLegacyFps()
         } else {
-            currentFps
+            reading.read(android.os.SystemClock.elapsedRealtime())
         }
         
         // Add to history for legacy method
@@ -197,7 +198,7 @@ class GameBarFpsMeter private constructor(context: Context) {
 
     private fun readLegacyFps(): Float {
         try {
-            BufferedReader(FileReader(GameBarConfig.fpsSysfsPath)).use { br ->
+            BufferedReader(FileReader(GameBarConfig.fpsSysfsPath ?: return -1f)).use { br ->
                 val line = br.readLine()
                 if (line != null && line.startsWith("fps:")) {
                     val parts = line.split("\\s+".toRegex())
@@ -222,7 +223,7 @@ class GameBarFpsMeter private constructor(context: Context) {
                 if (newTaskId > 0 && newTaskId != currentTaskId) {
                     reinitCallback()
                 } else {
-                    val now = System.currentTimeMillis()
+                    val now = android.os.SystemClock.elapsedRealtime()
                     if (now - lastFpsUpdateTime > STALENESS_THRESHOLD_MS) {
                         reinitCallback()
                     }
