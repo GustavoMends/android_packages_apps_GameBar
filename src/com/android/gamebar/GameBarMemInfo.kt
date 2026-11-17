@@ -103,7 +103,9 @@ object GameBarMemInfo {
     fun getAppRamUsage(context: android.content.Context, packageName: String): String {
         try {
             val am = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
-            val pids = am.runningAppProcesses?.filter { it.processName == packageName }?.map { it.pid }?.toIntArray()
+            val pids = am.runningAppProcesses?.filter {
+                ProcessOwnership.belongsTo(packageName, it.processName, it.pkgList?.asList().orEmpty())
+            }?.map { it.pid }?.distinct()?.toIntArray()
             if (pids != null && pids.isNotEmpty()) {
                 val memInfos = am.getProcessMemoryInfo(pids)
                 var totalPssKb = 0

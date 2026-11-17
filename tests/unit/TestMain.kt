@@ -1,5 +1,6 @@
 package com.android.gamebar
 fun main() {
+    testApplicationPss()
     testChartTimeline()
     testCsvCodec()
     testLongRecording()
@@ -12,6 +13,7 @@ fun main() {
     testLogTime()
     testPresetDefaults()
     testPresetValidation()
+    testProcessOwnership()
     testSampleStatistics()
     testSamplingSchedule()
     println("GameBar JVM regression tests passed")
