@@ -376,9 +376,21 @@ private fun FpsRecordDetailScreen(
     loading: Boolean,
     onBack: () -> Unit,
 ) {
-    if (loading || analytics == null) {
+    if (loading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
+        }
+        return
+    }
+
+    if (analytics == null) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("This recording has no usable FPS data or could not be read.")
+            androidx.compose.material3.TextButton(onClick = onBack) { Text("Back to recordings") }
         }
         return
     }
