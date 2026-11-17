@@ -46,7 +46,9 @@ class GameBarFpsMeter private constructor(context: Context) {
     private var callbackRegistered = false
     private var currentTaskId = -1
     private var lastFpsUpdateTime = System.currentTimeMillis()
-    private val handler = Handler()
+    private val handler = Handler(android.os.Looper.getMainLooper())
+    private var running = false
+    private val restartRunnable = Runnable { if (consumers.isNotEmpty()) start() }
     
     // FPS history for percentile calculations
     private val fpsHistory = mutableListOf<Float>()
@@ -93,12 +95,15 @@ class GameBarFpsMeter private constructor(context: Context) {
 
     private fun start() {
         stop()
+        if (consumers.isEmpty()) return
         val method = prefs.getString("game_bar_fps_method", "new")
         if (method != "new") return
+        running = true
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val taskId = getFocusedTaskId()
             if (taskId <= 0) {
+                handler.postDelayed(taskCheckRunnable, TASK_CHECK_INTERVAL_MS)
                 return
             }
             currentTaskId = taskId
@@ -116,6 +121,9 @@ class GameBarFpsMeter private constructor(context: Context) {
     }
 
     private fun stop() {
+        running = false
+        handler.removeCallbacks(restartRunnable)
+        handler.removeCallbacks(taskCheckRunnable)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (callbackRegistered) {
                 try {
@@ -208,6 +216,7 @@ class GameBarFpsMeter private constructor(context: Context) {
 
     private val taskCheckRunnable = object : Runnable {
         override fun run() {
+            if (!running) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 val newTaskId = getFocusedTaskId()
                 if (newTaskId > 0 && newTaskId != currentTaskId) {
@@ -218,7 +227,7 @@ class GameBarFpsMeter private constructor(context: Context) {
                         reinitCallback()
                     }
                 }
-                handler.postDelayed(this, TASK_CHECK_INTERVAL_MS)
+                if (running) handler.postDelayed(this, TASK_CHECK_INTERVAL_MS)
             }
         }
     }
@@ -254,8 +263,6 @@ class GameBarFpsMeter private constructor(context: Context) {
 
     private fun reinitCallback() {
         stop()
-        handler.postDelayed({
-            start()
-        }, 500)
+        handler.postDelayed(restartRunnable, 500)
     }
 }
