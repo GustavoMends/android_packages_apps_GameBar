@@ -47,7 +47,7 @@ class GameBarFontSelectorActivity : CollapsingToolbarBaseActivity() {
                 name = "default",
                 displayName = "System Default",
                 path = "default",
-                isSelected = (currentFontPath == "fonts/Circular-Std-Bold.ttf")
+                isSelected = (currentFontPath == "default")
             )
         )
 

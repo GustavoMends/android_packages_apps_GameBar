@@ -18,7 +18,7 @@ class FontAdapter(
     private val onFontSelected: (FontItem) -> Unit
 ) : RecyclerView.Adapter<FontAdapter.FontViewHolder>() {
 
-    private var selectedPosition = fonts.indexOfFirst { it.isSelected }
+    private var selectedPath = fonts.firstOrNull { it.isSelected }?.path
 
     inner class FontViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val fontName: TextView = view.findViewById(R.id.font_name)
@@ -52,7 +52,7 @@ class FontAdapter(
         
         holder.fontName.text = fontItem.displayName
         holder.fontPreview.text = "AaBbCc 123"
-        holder.radioButton.isChecked = (position == selectedPosition)
+        holder.radioButton.isChecked = (fontItem.path == selectedPath)
 
         // Apply the font to preview
         try {
@@ -73,26 +73,17 @@ class FontAdapter(
     override fun getItemCount() = fonts.size
 
     private fun selectFont(position: Int) {
-        if (selectedPosition != position) {
-            val oldPosition = selectedPosition
-            selectedPosition = position
-            
-            // Update selection state
-            if (oldPosition >= 0 && oldPosition < fonts.size) {
-                fonts[oldPosition].isSelected = false
-                notifyItemChanged(oldPosition)
-            }
-            
-            fonts[position].isSelected = true
-            notifyItemChanged(position)
-            
-            onFontSelected(fonts[position])
-        }
+        val selected = fonts[position]
+        if (selected.path == selectedPath) return
+        val oldPosition = fonts.indexOfFirst { it.path == selectedPath }
+        selectedPath = selected.path
+        if (oldPosition >= 0) notifyItemChanged(oldPosition)
+        notifyItemChanged(position)
+        onFontSelected(selected)
     }
-    
+
     fun updateFonts(newFonts: List<FontItem>) {
         fonts = newFonts
-        selectedPosition = fonts.indexOfFirst { it.isSelected }
         notifyDataSetChanged()
     }
 }
