@@ -1120,7 +1120,7 @@ class GameBar private constructor(context: Context) {
 
     fun updateUpdateInterval(intervalStr: String) {
         try {
-            updateIntervalMs = intervalStr.toInt()
+            updateIntervalMs = intervalStr.toInt().coerceIn(500, 5000)
         } catch (e: NumberFormatException) {
             updateIntervalMs = 1000
         }

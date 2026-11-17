@@ -2,6 +2,7 @@ package com.android.gamebar
 fun main() {
     testCsvCodec()
     testPresetDefaults()
+    testPresetValidation()
     testChartTimeline()
     testLogTime()
     testSampleStatistics()

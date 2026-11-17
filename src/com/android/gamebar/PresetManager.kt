@@ -177,6 +177,7 @@ class PresetManager private constructor(private val context: Context) {
      */
     fun importPreset(inputFile: File): Boolean {
         try {
+            require(inputFile.length() <= 1024 * 1024) { "Preset is too large" }
             val json = FileInputStream(inputFile).use { fis ->
                 fis.readBytes().toString(Charsets.UTF_8)
             }
@@ -301,6 +302,7 @@ class PresetManager private constructor(private val context: Context) {
             settings[key] = value
         }
         
-        return Preset(id, name, createdDate, settings)
+        require(name.isNotBlank() && name.length <= 128) { "Invalid preset name" }
+        return Preset(id, name, createdDate, PresetValues.validate(settings))
     }
 }
