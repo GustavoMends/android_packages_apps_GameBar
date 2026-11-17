@@ -173,12 +173,19 @@ class PerAppLogReader {
                 // Read data lines
                 while (line != null) {
                     lineCount++
-                    val columns = CsvCodec.decode(line)
+                    val columns = try { CsvCodec.decode(line!!) } catch (_: IllegalArgumentException) {
+                        line = reader.readLine()
+                        continue
+                    }
                     
                     if (columns.size >= COL_FPS + 1) {
                         try {
                             // Extract timestamp
                             val timestampStr = columns[COL_DATETIME].trim()
+                            val timestamp = LogTime.parse(timestampStr)
+                                ?: throw IllegalArgumentException("Invalid sample timestamp")
+                            if (sessionStartTimeMs == 0L) sessionStartTimeMs = timestamp
+                            val rowTime = (timestamp - sessionStartTimeMs).coerceAtLeast(0L)
                             
                             // Extract FPS
                             val fpsStr = columns[COL_FPS].trim()
@@ -187,22 +194,7 @@ class PerAppLogReader {
                                 if (fps != null && fps.isFinite() && fps >= 0) {
                                     fpsValues.add(fps)
                                     
-                                    // Parse timestamp and calculate relative time
-                                    try {
-                                        val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
-                                        val timestamp = dateFormat.parse(timestampStr)?.time ?: 0L
-                                        
-                                        if (sessionStartTimeMs == 0L) {
-                                            sessionStartTimeMs = timestamp
-                                        }
-                                        
-                                        // Store relative time in milliseconds
-                                        val relativeTime = timestamp - sessionStartTimeMs
-                                        fpsTimeData.add(Pair(relativeTime, fps))
-                                    } catch (e: Exception) {
-                                        // If timestamp parsing fails, use sequential time
-                                        fpsTimeData.add(Pair(lineCount * 1000L, fps))
-                                    }
+                                    fpsTimeData.add(Pair(rowTime, fps))
                                 }
                             }
                             
@@ -213,11 +205,7 @@ class PerAppLogReader {
                                     val frameTime = parseNumericValue(frameTimeStr)
                                     if (frameTime != null && frameTime > 0) {
                                         frameTimeValues.add(frameTime)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         frameTimeData.add(Pair(relativeTime, frameTime))
                                     }
                                 }
@@ -230,11 +218,7 @@ class PerAppLogReader {
                                     val cpuUsage = cpuUsageStr.toDoubleOrNull()
                                     if (cpuUsage != null && cpuUsage >= 0) {
                                         cpuUsageValues.add(cpuUsage)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         cpuUsageTimeData.add(Pair(relativeTime, cpuUsage))
                                     }
                                 }
@@ -247,11 +231,7 @@ class PerAppLogReader {
                                     val batteryTemp = parseNumericValue(batteryTempStr)
                                     if (batteryTemp != null && batteryTemp > 0) {
                                         batteryTempValues.add(batteryTemp)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         batteryTempTimeData.add(Pair(relativeTime, batteryTemp))
                                     }
                                 }
@@ -263,11 +243,7 @@ class PerAppLogReader {
                                 if (batteryLevelStr.isNotEmpty() && batteryLevelStr != "N/A" && batteryLevelStr != "-") {
                                     val batteryLevel = batteryLevelStr.toDoubleOrNull()
                                     if (batteryLevel != null && batteryLevel in 0.0..100.0) {
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         batteryLevelTimeData.add(Pair(relativeTime, batteryLevel))
                                     }
                                 }
@@ -280,11 +256,7 @@ class PerAppLogReader {
                                     val cpuTemp = cpuTempStr.toDoubleOrNull()
                                     if (cpuTemp != null && cpuTemp > 0) {
                                         cpuTempValues.add(cpuTemp)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         cpuTempTimeData.add(Pair(relativeTime, cpuTemp))
                                     }
                                 }
@@ -296,11 +268,7 @@ class PerAppLogReader {
                                 if (ramUsageStr.isNotEmpty() && ramUsageStr != "N/A" && ramUsageStr != "-") {
                                     val ramUsage = parseNumericValue(ramUsageStr)
                                     if (ramUsage != null && ramUsage >= 0) {
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         ramUsageTimeData.add(Pair(relativeTime, ramUsage))
                                     }
                                 }
@@ -312,11 +280,7 @@ class PerAppLogReader {
                                 if (ramSpeedStr.isNotEmpty() && ramSpeedStr != "N/A" && ramSpeedStr != "-") {
                                     val ramSpeedMhz = parseRamSpeedToMhz(ramSpeedStr)
                                     if (ramSpeedMhz != null && ramSpeedMhz > 0) {
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         ramSpeedTimeData.add(Pair(relativeTime, ramSpeedMhz))
                                     }
                                 }
@@ -328,11 +292,7 @@ class PerAppLogReader {
                                 if (ramTempStr.isNotEmpty() && ramTempStr != "N/A" && ramTempStr != "-") {
                                     val ramTemp = parseNumericValue(ramTempStr)
                                     if (ramTemp != null && ramTemp > 0) {
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         ramTempTimeData.add(Pair(relativeTime, ramTemp))
                                     }
                                 }
@@ -343,11 +303,7 @@ class PerAppLogReader {
                                 val cpuClockStr = columns[COL_CPU_CLOCK].trim()
                                 if (cpuClockStr.isNotEmpty() && cpuClockStr != "N/A") {
                                     // Parse format: "cpu0: 1800 MHz; cpu1: 2000 MHz; ..."
-                                    val relativeTime = if (sessionStartTimeMs > 0) {
-                                        fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                    } else {
-                                        lineCount * 1000L
-                                    }
+                                    val relativeTime = rowTime
                                     
                                     cpuClockStr.split(";").forEach { coreData ->
                                         try {
@@ -376,11 +332,7 @@ class PerAppLogReader {
                                     val gpuUsage = gpuUsageStr.toDoubleOrNull()
                                     if (gpuUsage != null && gpuUsage >= 0) {
                                         gpuUsageValues.add(gpuUsage)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         gpuUsageTimeData.add(Pair(relativeTime, gpuUsage))
                                     }
                                 }
@@ -393,11 +345,7 @@ class PerAppLogReader {
                                     val gpuClock = gpuClockStr.toDoubleOrNull()
                                     if (gpuClock != null && gpuClock > 0) {
                                         gpuClockValues.add(gpuClock)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         gpuClockTimeData.add(Pair(relativeTime, gpuClock))
                                     }
                                 }
@@ -410,11 +358,7 @@ class PerAppLogReader {
                                     val gpuTemp = gpuTempStr.toDoubleOrNull()
                                     if (gpuTemp != null && gpuTemp > 0) {
                                         gpuTempValues.add(gpuTemp)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         gpuTempTimeData.add(Pair(relativeTime, gpuTemp))
                                     }
                                 }
@@ -430,11 +374,7 @@ class PerAppLogReader {
                                     val power = powerStr.toDoubleOrNull()
                                     if (power != null && power >= 0) {
                                         powerValues.add(power)
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         powerTimeData.add(Pair(relativeTime, power))
                                     }
                                 }
@@ -449,11 +389,7 @@ class PerAppLogReader {
                                 if (appRamStr.isNotEmpty() && appRamStr != "N/A" && appRamStr != "-") {
                                     val appRam = parseNumericValue(appRamStr)
                                     if (appRam != null && appRam >= 0) {
-                                        val relativeTime = if (sessionStartTimeMs > 0) {
-                                            fpsTimeData.lastOrNull()?.first ?: (lineCount * 1000L)
-                                        } else {
-                                            lineCount * 1000L
-                                        }
+                                        val relativeTime = rowTime
                                         appRamUsageTimeData.add(Pair(relativeTime, appRam))
                                     }
                                 }
@@ -678,12 +614,11 @@ class PerAppLogReader {
 
         return try {
             // Parse timestamps - format example: "2025-01-15 14:32:45"
-            val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
-            val startTime = dateFormat.parse(firstTimestamp)
-            val endTime = dateFormat.parse(lastTimestamp)
+            val startTime = LogTime.parse(firstTimestamp)
+            val endTime = LogTime.parse(lastTimestamp)
 
             if (startTime != null && endTime != null) {
-                val durationMs = endTime.time - startTime.time
+                val durationMs = (endTime - startTime).coerceAtLeast(0L)
                 val seconds = (durationMs / 1000) % 60
                 val minutes = (durationMs / (1000 * 60)) % 60
                 val hours = (durationMs / (1000 * 60 * 60))

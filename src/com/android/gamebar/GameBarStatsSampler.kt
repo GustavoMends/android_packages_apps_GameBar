@@ -79,7 +79,7 @@ object GameBarStatsSampler {
         }
 
         val cpuClock = GameBarCpuInfo.getCpuFrequencies().joinToString("; ").ifBlank { "N/A" }
-        val dateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+        val dateTime = LogTime.format(System.currentTimeMillis())
 
         return Snapshot(
             dateTime = dateTime,

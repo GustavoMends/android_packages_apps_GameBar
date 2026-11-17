@@ -1,6 +1,7 @@
 package com.android.gamebar
 fun main() {
     testCsvCodec()
+    testLogTime()
     testSampleStatistics()
     testFpsReading()
     testLongRecording()
