@@ -31,7 +31,7 @@ class PerAppLogManager private constructor() {
         private var INSTANCE: PerAppLogManager? = null
         private const val TAG = "PerAppLogManager"
         private const val PREF_PER_APP_ENABLED_APPS = "per_app_logging_enabled_apps"
-        private const val MAX_ROWS_PER_APP = 5000
+
 
         @JvmStatic
         @Synchronized
@@ -62,7 +62,7 @@ class PerAppLogManager private constructor() {
         )
     }
 
-    private val activeLogSessions = ConcurrentHashMap<String, MutableList<Array<String>>>()
+    private val activeLogSessions = ConcurrentHashMap<String, CsvRecording>()
     private val activeLogResolutions = ConcurrentHashMap<String, String>()
     private val handler = Handler(Looper.getMainLooper())
     private var listener: PerAppStateListener? = null
@@ -131,8 +131,7 @@ class PerAppLogManager private constructor() {
         if (activeLogSessions.containsKey(packageName)) return
 
         Log.d(TAG, "Starting logging for app: $packageName")
-        val logData = mutableListOf<Array<String>>()
-        logData.add(CSV_HEADER)
+        val logData = newRecording(packageName)
         activeLogSessions[packageName] = logData
         
         Thread {
@@ -173,7 +172,7 @@ class PerAppLogManager private constructor() {
 
     private fun stopLoggingForApp(packageName: String) {
         val logData = activeLogSessions.remove(packageName)
-        if (logData != null && logData.size > 1) {
+        if (logData != null && logData.rowCount > 0) {
             Log.d(TAG, "Stopping logging for app: $packageName")
             exportPerAppDataToCsv(packageName, logData)
             listener?.onAppLoggingStopped(packageName)
@@ -224,19 +223,6 @@ class PerAppLogManager private constructor() {
     ) {
         val logData = activeLogSessions[packageName] ?: return
 
-        // Prevent unlimited memory growth
-        if (logData.size >= MAX_ROWS_PER_APP) {
-            // Remove oldest entries but keep header
-            if (logData.size > 1) {
-                val toRemove = logData.size / 2
-                repeat(toRemove) {
-                    if (logData.size > 1) {
-                        logData.removeAt(1)
-                    }
-                }
-            }
-        }
-
         val row = arrayOf(
             dateTime,
             packageName,
@@ -256,37 +242,21 @@ class PerAppLogManager private constructor() {
             powerWatt,
             appRamUsage
         )
-        logData.add(row)
+        logData.append(row.asList())
     }
 
-    private fun exportPerAppDataToCsv(packageName: String, logData: List<Array<String>>) {
-        if (logData.size <= 1) return
+    private fun newRecording(packageName: String): CsvRecording {
+        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+        return CsvRecording(File(getLogsDirectory(),
+            "${packageName}_GameBar_log_pending_${UUID.randomUUID()}_$stamp.csv.partial"),
+            CSV_HEADER.asList())
+    }
 
+    private fun exportPerAppDataToCsv(packageName: String, logData: CsvRecording) {
         val resolution = activeLogResolutions.remove(packageName) ?: "Unknown"
-        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val fileName = "${packageName}_GameBar_log_${resolution}_$timeStamp.csv"
-        val outFile = File(getLogsDirectory(), fileName)
-
-        var bw: BufferedWriter? = null
-        try {
-            bw = BufferedWriter(FileWriter(outFile, false))
-            for (row in logData) {
-                bw.write(toCsvLine(row))
-                bw.newLine()
-            }
-            bw.flush()
-            Log.d(TAG, "Exported per-app log for $packageName to ${outFile.absolutePath}")
-        } catch (e: IOException) {
-            Log.e(TAG, "Failed to export per-app log for $packageName", e)
-        } finally {
-            bw?.let {
-                try { it.close() } catch (ignored: IOException) {}
-            }
-        }
-    }
-
-    private fun toCsvLine(columns: Array<String>): String {
-        return CsvCodec.encode(columns.asList())
+        val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+        val name = "${packageName}_GameBar_log_${resolution}_${UUID.randomUUID()}_$stamp.csv"
+        logData.finish(File(getLogsDirectory(), name))
     }
 
     fun getPerAppLogFiles(packageName: String): List<File> {
@@ -337,8 +307,7 @@ class PerAppLogManager private constructor() {
         }
 
         Log.d(TAG, "Starting manual logging for app: $packageName")
-        val logData = mutableListOf<Array<String>>()
-        logData.add(CSV_HEADER)
+        val logData = newRecording(packageName)
         activeLogSessions[packageName] = logData
         
         Thread {

@@ -37,7 +37,7 @@ class GameDataExport private constructor() {
             }
         }
         
-        private const val MAX_ROWS = 10000 // Prevent unlimited memory growth
+
         
         private val CSV_HEADER = arrayOf(
             "DateTime",
@@ -64,7 +64,7 @@ class GameDataExport private constructor() {
     private var capturing = false
     private var currentLoggingMode = LoggingMode.PER_APP // Default to per-app logging
 
-    private val statsRows = mutableListOf<Array<String>>()
+    private var recording: CsvRecording? = null
     private var listener: CaptureStateListener? = null
     private val perAppLogManager = PerAppLogManager.getInstance()
     
@@ -75,8 +75,7 @@ class GameDataExport private constructor() {
     fun startCapture() {
         capturing = true
         if (currentLoggingMode == LoggingMode.GLOBAL) {
-            statsRows.clear()
-            statsRows.add(CSV_HEADER)
+            recording = newRecording()
         }
         listener?.onCaptureStarted()
     }
@@ -90,12 +89,11 @@ class GameDataExport private constructor() {
     }
     
     fun clearData() {
-        statsRows.clear()
-        statsRows.add(CSV_HEADER)
+        recording = newRecording()
     }
     
     fun getDataSize(): Int {
-        return statsRows.size
+        return recording?.let { it.rowCount + 1 } ?: 0
     }
 
     fun isCapturing(): Boolean {
@@ -125,19 +123,6 @@ class GameDataExport private constructor() {
 
         when (currentLoggingMode) {
             LoggingMode.GLOBAL -> {
-                // Prevent unlimited memory growth
-                if (statsRows.size >= MAX_ROWS) {
-                    // Remove oldest entries but keep header
-                    if (statsRows.size > 1) {
-                        val toRemove = statsRows.size / 2
-                        repeat(toRemove) {
-                            if (statsRows.size > 1) {
-                                statsRows.removeAt(1)
-                            }
-                        }
-                    }
-                }
-
                 val row = arrayOf(
                     dateTime,
                     packageName,
@@ -157,7 +142,7 @@ class GameDataExport private constructor() {
                     powerWatt,
                     appRamUsage
                 )
-                statsRows.add(row)
+                recording?.append(row.asList())
             }
             LoggingMode.PER_APP -> {
                 // Add data to per-app logging system
@@ -184,34 +169,22 @@ class GameDataExport private constructor() {
         }
     }
 
-    fun exportDataToCsv() {
-        if (currentLoggingMode == LoggingMode.GLOBAL) {
-            if (statsRows.size <= 1) {
-                return
-            }
-            val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-            val outFile = File(Environment.getExternalStorageDirectory(), "GameBar_log_$timeStamp.csv")
-
-            var bw: BufferedWriter? = null
-            try {
-                bw = BufferedWriter(FileWriter(outFile, true))
-                for (row in statsRows) {
-                    bw.write(toCsvLine(row))
-                    bw.newLine()
-                }
-                bw.flush()
-            } catch (ignored: IOException) {
-            } finally {
-                bw?.let {
-                    try { it.close() } catch (ignored: IOException) {}
-                }
-            }
-        }
-        // Per-app logs are exported automatically when sessions end
+    private fun newRecording(): CsvRecording {
+        val app = android.app.ActivityThread.currentApplication()
+            ?: error("Application is not initialized")
+        val dir = File(app.filesDir, "fps_records")
+        return CsvRecording(File(dir, "GameBar_log_${UUID.randomUUID()}.csv.partial"),
+            CSV_HEADER.asList())
     }
 
-    private fun toCsvLine(columns: Array<String>): String {
-        return CsvCodec.encode(columns.asList())
+    fun exportDataToCsv() {
+        if (currentLoggingMode != LoggingMode.GLOBAL) return
+        val current = recording ?: return
+        val app = android.app.ActivityThread.currentApplication() ?: return
+        val target = File(app.getExternalFilesDir(null) ?: app.filesDir,
+            "GameBar_log_${UUID.randomUUID()}.csv")
+        current.finish(target)
+        recording = null
     }
 
     fun setLoggingMode(mode: LoggingMode) {
