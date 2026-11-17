@@ -36,55 +36,7 @@ class PresetManager private constructor(private val context: Context) {
         private const val PREF_PRESET_LIST = "gamebar_preset_list"
         
         // Keys for settings to save in presets
-        private val PRESET_KEYS = listOf(
-            // Overlay Features
-            "game_bar_fps_enable",
-            "game_bar_fps_display_mode",
-            "game_bar_frame_time_enable",
-            "game_bar_temp_enable",
-            "game_bar_cpu_usage_enable",
-            "game_bar_cpu_clock_enable",
-            "game_bar_cpu_temp_enable",
-            "game_bar_ram_enable",
-            "game_bar_ram_speed_enable",
-            "game_bar_ram_temp_enable",
-            "game_bar_gpu_usage_enable",
-            "game_bar_gpu_clock_enable",
-            "game_bar_gpu_temp_enable",
-            
-            // FPS Measurement Method
-            "game_bar_fps_method",
-            
-            // Customization
-            "game_bar_text_size",
-            "game_bar_background_alpha",
-            "game_bar_background_color",
-            "game_bar_corner_radius",
-            "game_bar_padding",
-            "game_bar_item_spacing",
-            "game_bar_update_interval",
-            "game_bar_title_color",
-            "game_bar_value_color",
-            "game_bar_text_color",  // Legacy text color if exists
-            "game_bar_font_path",
-            "game_bar_overlay_width_dp",
-            "game_bar_format",
-            
-            // Split Config
-            "game_bar_split_mode",
-            
-            // Gesture Controls
-            "game_bar_single_tap_enable",
-            "game_bar_single_tap_function",
-            "game_bar_doubletap_enable",
-            "game_bar_doubletap_function",
-            "game_bar_longpress_enable",
-            "game_bar_longpress_function",
-            "game_bar_longpress_timeout",
-            
-            // Per-App Settings
-            "game_bar_auto_enable"
-        )
+        private val PRESET_KEYS = PresetValues.defaults.keys.toList()
     }
 
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -127,11 +79,7 @@ class PresetManager private constructor(private val context: Context) {
             val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
             val createdDate = dateFormat.format(Date())
             
-            val settings = mutableMapOf<String, Any>()
-            for (key in PRESET_KEYS) {
-                val value = prefs.all[key]
-                value?.let { settings[key] = it }
-            }
+            val settings = PresetValues.complete(prefs.all)
             
             val preset = Preset(id, name, createdDate, settings)
             val json = presetToJson(preset)
@@ -160,7 +108,7 @@ class PresetManager private constructor(private val context: Context) {
             val preset = parsePresetFromJson(presetJson)
             
             val editor = prefs.edit()
-            for ((key, value) in preset.settings) {
+            for ((key, value) in PresetValues.complete(preset.settings)) {
                 when (value) {
                     is Boolean -> editor.putBoolean(key, value)
                     is Int -> editor.putInt(key, value)
