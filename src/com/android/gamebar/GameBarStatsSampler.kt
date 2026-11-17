@@ -12,6 +12,40 @@ import java.util.Date
 import java.util.Locale
 
 object GameBarStatsSampler {
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val consumers = mutableSetOf<String>()
+    private var applicationContext: Context? = null
+    @Volatile private var latest: Snapshot? = null
+
+    private val sampleTask = object : Runnable {
+        override fun run() {
+            val context = applicationContext ?: return
+            if (consumers.isEmpty()) return
+            val pkg = ForegroundAppDetector.getForegroundPackageName(context)
+            val snapshot = capture(context, pkg)
+            latest = snapshot
+            if (GameDataExport.getInstance().isCapturing()) addToExport(context, snapshot)
+            handler.postDelayed(this, 1000L)
+        }
+    }
+
+    fun acquire(context: Context, consumer: String) {
+        applicationContext = context.applicationContext
+        val wasEmpty = consumers.isEmpty()
+        consumers.add(consumer)
+        if (wasEmpty) handler.post(sampleTask)
+    }
+
+    fun release(consumer: String) {
+        consumers.remove(consumer)
+        if (consumers.isEmpty()) {
+            handler.removeCallbacks(sampleTask)
+            latest = null
+        }
+    }
+
+    fun getSnapshot(): Snapshot? = latest
+
 
     data class Snapshot(
         val dateTime: String,

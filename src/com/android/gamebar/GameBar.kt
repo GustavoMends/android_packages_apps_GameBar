@@ -527,6 +527,7 @@ class GameBar private constructor(context: Context) {
 
         windowManager.addView(overlayView, layoutParams)
         isShowing = true
+        GameBarStatsSampler.acquire(context, "overlay")
         startUpdates()
 
         // Start the FPS meter if using the new API method
@@ -538,6 +539,7 @@ class GameBar private constructor(context: Context) {
     fun hide() {
         // Set showing to false first to prevent any further operations
         isShowing = false
+        GameBarStatsSampler.release("overlay")
         
         stopUpdates()
         
@@ -599,6 +601,7 @@ class GameBar private constructor(context: Context) {
         // Early return if not showing or no layout
         if (!isShowing) return
         val layout = rootLayout ?: return
+        val snapshot = GameBarStatsSampler.getSnapshot()
         
         try {
             // Always clear views to prevent duplication
@@ -610,7 +613,7 @@ class GameBar private constructor(context: Context) {
 
         // 1) FPS - Always collect for logging
         val fpsMeter = GameBarFpsMeter.getInstance(context)
-        val fpsVal = fpsMeter.getFps()
+        val fpsVal = snapshot?.fps?.toFloatOrNull() ?: -1f
         val fpsStr = if (fpsVal >= 0) String.format(Locale.getDefault(), "%.0f", fpsVal) else "N/A"
         
         if (showFps) {
@@ -652,14 +655,14 @@ class GameBar private constructor(context: Context) {
         }
 
         // 2) Battery temperature
-        var batteryTempStr = GameBarBatteryInfo.getBatteryTempC(context)
+        var batteryTempStr = (snapshot?.batteryTemp ?: "N/A")
         if (showBatteryTemp) {
             statViews.add(createStatLine("Temp", "${batteryTempStr}°C"))
         }
 
         // 3) CPU usage - Always collect for logging
         var cpuUsageStr = "N/A"
-        cpuUsageStr = GameBarCpuInfo.getCpuUsage()
+        cpuUsageStr = (snapshot?.cpuUsage ?: "N/A")
         if (showCpuUsage) {
             val display = if (cpuUsageStr == "N/A") "N/A" else "${cpuUsageStr}%"
             statViews.add(createStatLine("CPU", display))
@@ -668,14 +671,14 @@ class GameBar private constructor(context: Context) {
         // 4) CPU freq - Always collect for logging
         var cpuClockStr = "N/A"
         if (showCpuClock) {
-            val freqs = GameBarCpuInfo.getCpuFrequencies()
+            val freqs = (snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: emptyList())
             if (freqs.isNotEmpty()) {
                 statViews.add(buildCpuFreqView(freqs))
                 cpuClockStr = freqs.joinToString("; ")
             }
         } else {
             // Still collect even if not shown, for potential logging
-            val freqs = GameBarCpuInfo.getCpuFrequencies()
+            val freqs = (snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: emptyList())
             if (freqs.isNotEmpty()) {
                 cpuClockStr = freqs.joinToString("; ")
             }
@@ -684,67 +687,63 @@ class GameBar private constructor(context: Context) {
         // 5) CPU temp
         var cpuTempStr = "N/A"
         if (showCpuTemp) {
-            cpuTempStr = GameBarCpuInfo.getCpuTemp()
+            cpuTempStr = (snapshot?.cpuTemp ?: "N/A")
             statViews.add(createStatLine("CPU Temp", if (cpuTempStr == "N/A") "N/A" else "${cpuTempStr}°C"))
         } else {
             // Still collect even if not shown
-            cpuTempStr = GameBarCpuInfo.getCpuTemp()
+            cpuTempStr = (snapshot?.cpuTemp ?: "N/A")
         }
 
         // 6) RAM usage
         var ramStr = "N/A"
         if (showRam) {
-            ramStr = GameBarMemInfo.getRamUsage()
+            ramStr = (snapshot?.ramUsage ?: "N/A")
             statViews.add(createStatLine("RAM", if (ramStr == "N/A") "N/A" else "$ramStr MB"))
         } else {
             // Still collect even if not shown
-            ramStr = GameBarMemInfo.getRamUsage()
+            ramStr = (snapshot?.ramUsage ?: "N/A")
         }
 
         // 6.1) RAM speed
         var ramSpeedStr = "N/A"
         if (showRamSpeed) {
-            ramSpeedStr = GameBarMemInfo.getRamSpeed()
+            ramSpeedStr = (snapshot?.ramSpeed ?: "N/A")
             statViews.add(createStatLine("RAM Freq", ramSpeedStr))
         } else {
             // Still collect even if not shown
-            ramSpeedStr = GameBarMemInfo.getRamSpeed()
+            ramSpeedStr = (snapshot?.ramSpeed ?: "N/A")
         }
 
         // 6.2) RAM temp
         var ramTempStr = "N/A"
         if (showRamTemp) {
-            ramTempStr = GameBarMemInfo.getRamTemp()
+            ramTempStr = (snapshot?.ramTemp ?: "N/A")
             statViews.add(createStatLine("RAM Temp", ramTempStr))
         } else {
             // Still collect even if not shown
-            ramTempStr = GameBarMemInfo.getRamTemp()
+            ramTempStr = (snapshot?.ramTemp ?: "N/A")
         }
 
         // 7) GPU usage - Always collect for logging
         var gpuUsageStr = "N/A"
-        gpuUsageStr = GameBarGpuInfo.getGpuUsage()
+        gpuUsageStr = (snapshot?.gpuUsage ?: "N/A")
         if (showGpuUsage) {
             statViews.add(createStatLine("GPU", if (gpuUsageStr == "N/A") "N/A" else "${gpuUsageStr}%"))
         }
 
         // 8) GPU clock - Always collect for logging
         var gpuClockStr = "N/A"
-        gpuClockStr = GameBarGpuInfo.getGpuClock()
+        gpuClockStr = (snapshot?.gpuClock ?: "N/A")
         if (showGpuClock) {
             statViews.add(createStatLine("GPU Freq", if (gpuClockStr == "N/A") "N/A" else "${gpuClockStr}MHz"))
         }
 
         // 9) GPU temp - Always collect for logging
         var gpuTempStr = "N/A"
-        gpuTempStr = GameBarGpuInfo.getGpuTemp()
+        gpuTempStr = (snapshot?.gpuTemp ?: "N/A")
         if (showGpuTemp) {
             statViews.add(createStatLine("GPU Temp", if (gpuTempStr == "N/A") "N/A" else "${gpuTempStr}°C"))
         }
-
-        // 10) Battery level - logging data
-        val batteryLevelStr = GameBarBatteryInfo.getBatteryLevelPercent(context)
-        val batteryPowerWattStr = GameBarBatteryInfo.getBatteryPowerWatt(context)
 
         if (splitMode == "side_by_side") {
             layout.orientation = LinearLayout.HORIZONTAL
@@ -765,49 +764,6 @@ class GameBar private constructor(context: Context) {
             for (view in statViews) {
                 layout.addView(view)
             }
-        }
-
-        if (GameDataExport.getInstance().isCapturing()) {
-            val dateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
-            val pkgName = ForegroundAppDetector.getForegroundPackageName(context)
-            val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-            
-            // Check logging parameters and use N/A if disabled
-            val logFps = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_FPS, true)) fpsStr else "N/A"
-            val logFrameTime = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_FRAME_TIME, true)) frameTimeStr else "N/A"
-            val logBatteryTemp = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_BATTERY_TEMP, true)) batteryTempStr else "N/A"
-            val logCpuUsage = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_CPU_USAGE, true)) cpuUsageStr else "N/A"
-            val logCpuClock = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_CPU_CLOCK, true)) cpuClockStr else "N/A"
-            val logCpuTemp = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_CPU_TEMP, true)) cpuTempStr else "N/A"
-            val logRam = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_RAM, true)) ramStr else "N/A"
-            val logRamSpeed = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_RAM_SPEED, true)) ramSpeedStr else "N/A"
-            val logRamTemp = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_RAM_TEMP, true)) ramTempStr else "N/A"
-            val logGpuUsage = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_GPU_USAGE, true)) gpuUsageStr else "N/A"
-            val logGpuClock = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_GPU_CLOCK, true)) gpuClockStr else "N/A"
-            val logGpuTemp = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_GPU_TEMP, true)) gpuTempStr else "N/A"
-            val logBatteryLevel = batteryLevelStr
-            val logPowerWatt = batteryPowerWattStr
-            val logAppRamUsage = if (prefs.getBoolean(GameBarLoggingPrefs.PREF_LOG_RAM, true)) GameBarMemInfo.getAppRamUsage(context, pkgName) else "N/A"
-
-            GameDataExport.getInstance().addOverlayData(
-                    dateTime,
-                    pkgName,
-                    logFps,
-                    logFrameTime,
-                    logBatteryTemp,
-                    logCpuUsage,
-                    logCpuClock,
-                    logCpuTemp,
-                    logRam,
-                    logRamSpeed,
-                    logRamTemp,
-                    logGpuUsage,
-                    logGpuClock,
-                    logGpuTemp,
-                    logBatteryLevel,
-                    logPowerWatt,
-                    logAppRamUsage
-            )
         }
 
             layoutParams?.let { lp ->

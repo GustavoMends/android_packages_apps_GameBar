@@ -54,18 +54,6 @@ class FpsRecordControlOverlayService : Service() {
     private var isRecording = false
     private var recordingPackage = ""
 
-    private val sampleRunnable = object : Runnable {
-        override fun run() {
-            if (!isRecording) return
-            val pkg = recordingPackage
-            if (pkg.isNotBlank()) {
-                val snapshot = GameBarStatsSampler.capture(this@FpsRecordControlOverlayService, pkg)
-                GameBarStatsSampler.addToExport(this@FpsRecordControlOverlayService, snapshot)
-            }
-            handler.postDelayed(this, SAMPLE_INTERVAL_MS)
-        }
-    }
-
     private val monitorRunnable = object : Runnable {
         override fun run() {
             if (!isRecording) return
@@ -263,17 +251,16 @@ class FpsRecordControlOverlayService : Service() {
         isRecording = true
         updateBubbleAppearance()
 
-        handler.removeCallbacks(sampleRunnable)
         handler.removeCallbacks(monitorRunnable)
-        handler.post(sampleRunnable)
+        GameBarStatsSampler.acquire(this, "recording")
         handler.post(monitorRunnable)
     }
 
     private fun stopRecording(autoStop: Boolean) {
         if (!isRecording) return
 
-        handler.removeCallbacks(sampleRunnable)
         handler.removeCallbacks(monitorRunnable)
+        GameBarStatsSampler.release("recording")
 
         if (recordingPackage.isNotBlank()) {
             perAppLogManager.stopManualLoggingForApp(recordingPackage)
