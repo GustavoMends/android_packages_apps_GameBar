@@ -43,7 +43,7 @@ class GameDataExport private constructor() {
             "DateTime",
             "PackageName",
             "FPS",
-            "Frame_Time",
+            "Estimated_Frame_Interval_ms",
             "Battery_Temp",
             "CPU_Usage",
             "CPU_Clock",

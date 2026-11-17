@@ -386,7 +386,7 @@ fun GameBarSettingsScreen(
                                     putString("game_bar_fps_method", it)
                                     applyPrefs(rebuild = true)
                                 }
-                                SettingsSwitchRow("Frame Time", "Show frame time in milliseconds", frameTimeEnable) { frameTimeEnable = it; putBoolean("game_bar_frame_time_enable", it); applyPrefs() }
+                                SettingsSwitchRow("Estimated Frame Interval", "Estimate average frame interval from sampled FPS; does not measure individual frames", frameTimeEnable) { frameTimeEnable = it; putBoolean("game_bar_frame_time_enable", it); applyPrefs() }
                                 SettingsSwitchRow("Device Temperature", "Show device temperature", tempEnable) { tempEnable = it; putBoolean("game_bar_temp_enable", it); applyPrefs() }
                                 SettingsSwitchRow("CPU Usage", "Show current CPU usage", cpuUsageEnable) { cpuUsageEnable = it; putBoolean("game_bar_cpu_usage_enable", it); applyPrefs() }
                                 SettingsSwitchRow("CPU Clock Speeds", "Show current CPU clock speeds for each core", cpuClockEnable) { cpuClockEnable = it; putBoolean("game_bar_cpu_clock_enable", it); applyPrefs() }

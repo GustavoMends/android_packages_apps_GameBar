@@ -709,7 +709,7 @@ private fun FpsRecordDetailScreen(
         if (selectedDetailTab == SessionDetailTab.CHARTS) item {
             val chartColors = rememberChartColors()
             LineChartCard(
-                title = "Frame Time (ms)",
+                title = "Estimated Frame Interval (ms)",
                 series = listOf(ChartSeries("Frame Time", chartColors.blue, frameTimeValues)),
                 chartContent = {
                     AreaChart(
@@ -1175,9 +1175,6 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
     val fpsSorted = fps.sorted()
     val low5 = averageSlowestPercent(fpsSorted, 0.05f)
     val frameSortedDesc = frameTime.sortedDescending()
-    val frameBudgetMs = 16.67f
-    val spikes = frameTime.count { it > frameBudgetMs * 2f }
-    val droppedPct = if (frameTime.isNotEmpty()) (frameTime.count { it > frameBudgetMs }.toFloat() / frameTime.size) * 100f else 0f
     val frameVariance = variance(frameTime)
     val frameStdDev = kotlin.math.sqrt(frameVariance.toDouble()).toFloat()
     val frame1High = averageTopPercent(frameSortedDesc, 0.01f)
@@ -1205,14 +1202,12 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
             MetricRow("FPS Standard Deviation", formatValue(analytics.fpsStats.standardDeviation.toFloat()), MetricTone.NEUTRAL),
             MetricRow("Smoothness", "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", scoreSmoothness(analytics.fpsStats.smoothnessPercentage.toFloat())),
         ),
-        "FRAMETIME METRICS (ms)" to listOf(
-            MetricRow("Avg Frametime", formatValue(avgOrNull(frameTime) ?: 0f), scoreFrameTime(avgOrNull(frameTime) ?: 0f)),
-            MetricRow("1% High Frametime", formatValue(frame1High), scoreFrameTime(frame1High)),
-            MetricRow("0.1% High Frametime", formatValue(frame01High), scoreFrameTime(frame01High)),
-            MetricRow("Frametime Variance", formatValue(frameVariance), MetricTone.NEUTRAL),
-            MetricRow("Frametime Std Deviation", formatValue(frameStdDev), MetricTone.NEUTRAL),
-            MetricRow("Frame Spikes (>33.3ms)", spikes.toString(), if (spikes == 0) MetricTone.GOOD else if (spikes < 10) MetricTone.WARN else MetricTone.BAD),
-            MetricRow("Dropped Frames", "${formatValue(droppedPct)}%", if (droppedPct < 1f) MetricTone.GOOD else if (droppedPct < 5f) MetricTone.WARN else MetricTone.BAD),
+        "ESTIMATED FRAME INTERVAL (ms)" to listOf(
+            MetricRow("Avg Sample Interval", formatValue(avgOrNull(frameTime) ?: 0f), scoreFrameTime(avgOrNull(frameTime) ?: 0f)),
+            MetricRow("1% High Sample Interval", formatValue(frame1High), scoreFrameTime(frame1High)),
+            MetricRow("0.1% High Sample Interval", formatValue(frame01High), scoreFrameTime(frame01High)),
+            MetricRow("Sample Interval Variance", formatValue(frameVariance), MetricTone.NEUTRAL),
+            MetricRow("Sample Interval Std Deviation", formatValue(frameStdDev), MetricTone.NEUTRAL),
         ),
         "CPU METRICS" to buildList {
             add(MetricRow("Total CPU Usage (%)", formatRangeTriple(cpuUsage), scoreCpu(avgOrNull(cpuUsage) ?: 0f)))

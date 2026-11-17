@@ -201,7 +201,7 @@ object FpsRecordImageGenerator {
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
-        drawAreaChartCard(canvas, "Frame Time (ms)", frameTime, y, p)
+        drawAreaChartCard(canvas, "Estimated Frame Interval (ms)", frameTime, y, p)
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
@@ -338,11 +338,8 @@ object FpsRecordImageGenerator {
         val low5 = averageSlowestPercent(fpsSorted, 0.05f)
         val frame = analytics.frameTimeData.map { it.second.toFloat() }
         val frameSortedDesc = frame.sortedDescending()
-        val frameBudget = 16.67f
         val frameVariance = variance(frame)
         val frameStd = sqrt(frameVariance.toDouble()).toFloat()
-        val frameSpikes = frame.count { it > frameBudget * 2f }
-        val droppedPct = if (frame.isEmpty()) 0f else (frame.count { it > frameBudget }.toFloat() / frame.size) * 100f
 
         val cpuUsage = analytics.cpuUsageTimeData.map { it.second.toFloat() }
         val cpuTemp = analytics.cpuTempTimeData.map { it.second.toFloat() }
@@ -378,15 +375,13 @@ object FpsRecordImageGenerator {
                 )
             ),
             StatSection(
-                "FRAMETIME METRICS (ms)",
+                "ESTIMATED FRAME INTERVAL (ms)",
                 listOf(
-                    StatEntry("Avg Frametime", formatValue(avg(frame)), toneFrame(avg(frame))),
-                    StatEntry("1% High Frametime", formatValue(topPercent(frameSortedDesc, 0.01f)), toneFrame(topPercent(frameSortedDesc, 0.01f))),
-                    StatEntry("0.1% High Frametime", formatValue(topPercent(frameSortedDesc, 0.001f)), toneFrame(topPercent(frameSortedDesc, 0.001f))),
-                    StatEntry("Frametime Variance", formatValue(frameVariance), p.blue),
-                    StatEntry("Frametime Std Deviation", formatValue(frameStd), p.blue),
-                    StatEntry("Frame Spikes (>33.3ms)", frameSpikes.toString(), if (frameSpikes == 0) Color.parseColor("#3FB950") else if (frameSpikes < 10) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
-                    StatEntry("Dropped Frames", "${formatValue(droppedPct)}%", if (droppedPct < 1f) Color.parseColor("#3FB950") else if (droppedPct < 5f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry("Avg Sample Interval", formatValue(avg(frame)), toneFrame(avg(frame))),
+                    StatEntry("1% High Sample Interval", formatValue(topPercent(frameSortedDesc, 0.01f)), toneFrame(topPercent(frameSortedDesc, 0.01f))),
+                    StatEntry("0.1% High Sample Interval", formatValue(topPercent(frameSortedDesc, 0.001f)), toneFrame(topPercent(frameSortedDesc, 0.001f))),
+                    StatEntry("Sample Interval Variance", formatValue(frameVariance), p.blue),
+                    StatEntry("Sample Interval Std Deviation", formatValue(frameStd), p.blue),
                 )
             ),
             StatSection(

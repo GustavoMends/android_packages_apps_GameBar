@@ -651,7 +651,7 @@ class GameBar private constructor(context: Context) {
             frameTimeStr = String.format(Locale.getDefault(), "%.2f", frameTime)
         }
         if (showFrameTime) {
-            statViews.add(createStatLine("Frame Time", if (frameTimeStr == "N/A") "N/A" else "${frameTimeStr}ms"))
+            statViews.add(createStatLine("Est. Interval", if (frameTimeStr == "N/A") "N/A" else "${frameTimeStr}ms"))
         }
 
         // 2) Battery temperature

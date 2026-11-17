@@ -52,7 +52,7 @@ You can select which data to log:
 1. Go to **GameBar** → **Logging**
 2. Check/uncheck parameters:
    - ✅ FPS (Frames Per Second)
-   - ✅ Frame Time
+   - ✅ Estimated Frame Interval
    - ✅ Battery Temperature
    - ✅ CPU Usage
    - ✅ CPU Clock Speed
@@ -131,14 +131,14 @@ GameBar includes **powerful built-in analytics** for per-app logs! No need for e
 - Max FPS, Min FPS, Average FPS
 - Variance & Standard Deviation
 - **Smoothness percentage** (consistency metric)
-- **1% Low FPS** (worst 1% of frames)
-- **0.1% Low FPS** (worst 0.1% of frames)
+- **1% Low FPS** (lowest 1% of equally spaced FPS samples; requires 100 samples)
+- **0.1% Low FPS** (lowest 0.1% of equally spaced FPS samples; requires 1,000 samples)
 - **Real-time FPS graph** with average line
 
-**Frame Time Analysis:**
-- Frame time graph (lower is better)
-- Average frame time
-- Frame time spikes visualization
+**Estimated Frame Interval Analysis:**
+- Estimated frame interval graph (lower is better)
+- Average estimated frame interval
+- This estimate is 1000 / sampled FPS; it does not measure individual frames, spikes or dropped frames.
 
 **CPU Metrics:**
 - Max/Min/Avg CPU usage (%)
@@ -192,7 +192,7 @@ From the analytics popup, tap **"⋮ Actions"** to access:
 - ✅ **Consistent FPS** = Smooth gameplay
 - ⚠️ **FPS drops** = Stuttering/lag
 - 🔥 **Rising temps** = Thermal throttling risk
-- 📉 **1% Low FPS** = Worst-case performance
+- 📉 **Sample 1% Low FPS** = Mean of the lowest 1% of sampled FPS values
 
 ### 📱 External Analysis (Optional)
 
