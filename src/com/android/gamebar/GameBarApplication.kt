@@ -11,5 +11,6 @@ class GameBarApplication : Application() {
         super.onCreate()
         // Every entry point, including direct-boot services, needs hardware configuration.
         GameBarConfig.init(this)
+        GameBarStateController.initialize(this)
     }
 }

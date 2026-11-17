@@ -87,6 +87,7 @@ fun GameBarSettingsScreen(
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
     val presetManager = remember { PresetManager.getInstance(context) }
     var selectedTab by remember { mutableStateOf(GameBarNavTab.HOME) }
+    var preferenceRevision by remember { mutableStateOf(0) }
 
     fun putBoolean(key: String, value: Boolean) = prefs.edit().putBoolean(key, value).apply()
     fun putInt(key: String, value: Int) = prefs.edit().putInt(key, value).apply()
@@ -136,11 +137,12 @@ fun GameBarSettingsScreen(
         ).show()
     }
 
-    var gameBarEnabled by remember { mutableStateOf(prefs.getBoolean("game_bar_enable", false)) }
-    var autoEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_auto_enable", false)) }
+    var gameBarEnabled by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_enable", false)) }
+    var autoEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_auto_enable", false)) }
 
     androidx.compose.runtime.DisposableEffect(prefs) {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, key ->
+            preferenceRevision++
             when (key) {
                 "game_bar_enable" -> gameBarEnabled = sharedPrefs.getBoolean(key, false)
                 "game_bar_auto_enable" -> autoEnable = sharedPrefs.getBoolean(key, false)
@@ -159,42 +161,42 @@ fun GameBarSettingsScreen(
         )
     }
 
-    var fpsEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_fps_enable", true)) }
-    var frameTimeEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_frame_time_enable", false)) }
-    var tempEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_temp_enable", false)) }
-    var cpuUsageEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_cpu_usage_enable", true)) }
-    var cpuClockEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_cpu_clock_enable", false)) }
-    var cpuTempEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_cpu_temp_enable", false)) }
-    var ramEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_ram_enable", false)) }
-    var ramSpeedEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_ram_speed_enable", false)) }
-    var ramTempEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_ram_temp_enable", false)) }
-    var gpuUsageEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_gpu_usage_enable", true)) }
-    var gpuClockEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_gpu_clock_enable", false)) }
-    var gpuTempEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_gpu_temp_enable", false)) }
+    var fpsEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_fps_enable", true)) }
+    var frameTimeEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_frame_time_enable", false)) }
+    var tempEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_temp_enable", false)) }
+    var cpuUsageEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_cpu_usage_enable", true)) }
+    var cpuClockEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_cpu_clock_enable", false)) }
+    var cpuTempEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_cpu_temp_enable", false)) }
+    var ramEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_ram_enable", false)) }
+    var ramSpeedEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_ram_speed_enable", false)) }
+    var ramTempEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_ram_temp_enable", false)) }
+    var gpuUsageEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_gpu_usage_enable", true)) }
+    var gpuClockEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_gpu_clock_enable", false)) }
+    var gpuTempEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_gpu_temp_enable", false)) }
 
-    var fpsDisplayMode by remember { mutableStateOf(prefs.getString("game_bar_fps_display_mode", "basic") ?: "basic") }
-    var fpsMethod by remember { mutableStateOf(prefs.getString("game_bar_fps_method", "new") ?: "new") }
+    var fpsDisplayMode by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_fps_display_mode", "basic") ?: "basic") }
+    var fpsMethod by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_fps_method", "new") ?: "new") }
 
-    var textSize by remember { mutableStateOf(prefs.getInt("game_bar_text_size", 15)) }
-    var bgAlpha by remember { mutableStateOf(prefs.getInt("game_bar_background_alpha", 255)) }
-    var bgColor by remember { mutableStateOf(prefs.getInt("game_bar_background_color", 0xFF0D1117.toInt())) }
-    var cornerRadius by remember { mutableStateOf(prefs.getInt("game_bar_corner_radius", 30)) }
-    var paddingValue by remember { mutableStateOf(prefs.getInt("game_bar_padding", 4)) }
-    var itemSpacing by remember { mutableStateOf(prefs.getInt("game_bar_item_spacing", 8)) }
-    var overlayWidthDp by remember { mutableStateOf(prefs.getInt("game_bar_overlay_width_dp", 280)) }
-    var updateInterval by remember { mutableStateOf(prefs.getString("game_bar_update_interval", "1000") ?: "1000") }
-    var titleColor by remember { mutableStateOf(prefs.getInt("game_bar_title_color", 0xFF9FCEDE.toInt())) }
-    var valueColor by remember { mutableStateOf(prefs.getInt("game_bar_value_color", 0xFFFFB347.toInt())) }
-    var overlayFormat by remember { mutableStateOf(prefs.getString("game_bar_format", "full") ?: "full") }
-    var splitMode by remember { mutableStateOf(prefs.getString("game_bar_split_mode", "side_by_side") ?: "side_by_side") }
+    var textSize by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_text_size", 15)) }
+    var bgAlpha by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_background_alpha", 255)) }
+    var bgColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_background_color", 0xFF0D1117.toInt())) }
+    var cornerRadius by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_corner_radius", 30)) }
+    var paddingValue by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_padding", 4)) }
+    var itemSpacing by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_item_spacing", 8)) }
+    var overlayWidthDp by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_overlay_width_dp", 280)) }
+    var updateInterval by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_update_interval", "1000") ?: "1000") }
+    var titleColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_title_color", 0xFF9FCEDE.toInt())) }
+    var valueColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_value_color", 0xFFFFB347.toInt())) }
+    var overlayFormat by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_format", "full") ?: "full") }
+    var splitMode by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_split_mode", "side_by_side") ?: "side_by_side") }
 
-    var singleTapEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_single_tap_enable", true)) }
-    var singleTapFunction by remember { mutableStateOf(readGestureAction("game_bar_single_tap_function", "toggle_format")) }
-    var doubleTapEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_doubletap_enable", true)) }
-    var doubleTapFunction by remember { mutableStateOf(readGestureAction("game_bar_doubletap_function", "toggle_fps_logging")) }
-    var longPressEnable by remember { mutableStateOf(prefs.getBoolean("game_bar_longpress_enable", true)) }
-    var longPressFunction by remember { mutableStateOf(readGestureAction("game_bar_longpress_function", "load_preset")) }
-    var longPressTimeout by remember { mutableStateOf(prefs.getString("game_bar_longpress_timeout", "500") ?: "500") }
+    var singleTapEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_single_tap_enable", true)) }
+    var singleTapFunction by remember(preferenceRevision) { mutableStateOf(readGestureAction("game_bar_single_tap_function", "toggle_format")) }
+    var doubleTapEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_doubletap_enable", true)) }
+    var doubleTapFunction by remember(preferenceRevision) { mutableStateOf(readGestureAction("game_bar_doubletap_function", "toggle_fps_logging")) }
+    var longPressEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_longpress_enable", true)) }
+    var longPressFunction by remember(preferenceRevision) { mutableStateOf(readGestureAction("game_bar_longpress_function", "load_preset")) }
+    var longPressTimeout by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_longpress_timeout", "500") ?: "500") }
 
     val fpsDisplayOptions = listOf(
         SelectOption("basic", "Basic (Current FPS only)"),
