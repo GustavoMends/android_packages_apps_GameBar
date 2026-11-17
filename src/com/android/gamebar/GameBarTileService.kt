@@ -13,19 +13,6 @@ import com.android.gamebar.R
 
 class GameBarTileService : TileService() {
     
-    private lateinit var gameBar: GameBar
-
-    override fun onCreate() {
-        super.onCreate()
-        gameBar = GameBar.getInstance(this)
-    }
-    
-    private fun ensureGameBarInstance() {
-        if (!GameBar.isInstanceCreated()) {
-            gameBar = GameBar.getInstance(this)
-        }
-    }
-
     override fun onStartListening() {
         val enabled = PreferenceManager.getDefaultSharedPreferences(this)
                 .getBoolean("game_bar_enable", false)
@@ -33,6 +20,7 @@ class GameBarTileService : TileService() {
     }
 
     override fun onClick() {
+        val gameBar = GameBar.getInstance(this)
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         val currentlyEnabled = prefs.getBoolean("game_bar_enable", false)
         val newState = !currentlyEnabled
@@ -50,7 +38,6 @@ class GameBarTileService : TileService() {
                 android.util.Log.d("GameBarTileService", "Enabling GameBar from tile")
                 
                 // Ensure we have a GameBar instance
-                ensureGameBarInstance()
                 
                 // Force cleanup any existing overlay first
                 gameBar.hide()
@@ -80,7 +67,6 @@ class GameBarTileService : TileService() {
             android.util.Log.d("GameBarTileService", "Disabling GameBar from tile")
             
             // Ensure we have a GameBar instance to hide
-            ensureGameBarInstance()
             
             // Force hide the overlay
             gameBar.hide()
