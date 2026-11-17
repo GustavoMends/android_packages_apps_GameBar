@@ -403,7 +403,7 @@ fun GameBarSettingsScreen(
                                 SettingsCustomSliderRow("Text Size", textSize, 5, 50, defaultValue = 15) { textSize = it; putInt("game_bar_text_size", it); applyPrefs() }
                                 SettingsCustomSliderRow("Background Transparency", bgAlpha, 0, 255, defaultValue = 255) { bgAlpha = it; putInt("game_bar_background_alpha", it); applyPrefs() }
                                 SettingsActionRow("Overlay Background Color", colorLabel(bgColor)) {
-                                    openColorPicker(dialogId = 1001, currentColor = bgColor, showAlpha = true)
+                                    openColorPicker(dialogId = 1001, currentColor = (bgColor and 0x00FFFFFF) or (bgAlpha shl 24), showAlpha = true)
                                 }
                                 SettingsCustomSliderRow("Overlay Corner Radius", cornerRadius, 0, 100, defaultValue = 30) { cornerRadius = it; putInt("game_bar_corner_radius", it); applyPrefs() }
                                 SettingsCustomSliderRow("Overlay Padding", paddingValue, 0, 64, defaultValue = 4) { paddingValue = it; putInt("game_bar_padding", it); applyPrefs() }

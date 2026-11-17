@@ -78,8 +78,10 @@ class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpic
             1003 -> "game_bar_value_color"
             else -> return
         }
-        androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
-            .edit().putInt(key, color).apply()
+        val editor = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+            .edit().putInt(key, color)
+        if (dialogId == 1001) editor.putInt("game_bar_background_alpha", android.graphics.Color.alpha(color))
+        editor.apply()
         if (GameBar.isInstanceCreated()) GameBar.getInstance(this).applyPreferences()
     }
 
