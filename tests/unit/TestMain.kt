@@ -16,5 +16,6 @@ fun main() {
     testProcessOwnership()
     testSampleStatistics()
     testSamplingSchedule()
+    testTemperatureUnits()
     println("GameBar JVM regression tests passed")
 }

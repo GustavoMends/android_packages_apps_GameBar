@@ -38,14 +38,7 @@ object SysfsDetector {
 
             val rawValue = content.toInt()
 
-            // Detect format based on typical temperature values
-            when {
-                rawValue in 20000..50000 -> 1000 // Mili-celsius (example: 35000 = 35°C)
-                rawValue in 2000..5000 -> 100    // Centi-celsius (example: 3500 = 35°c)
-                rawValue in 200..500 -> 10       // Deci-celsius (example: 350 = 35°C)
-                rawValue in 20..100 -> 1         //celcius
-                else -> 1000 // by default use 1000
-            }.also { divider ->
+            com.android.gamebar.TemperatureUnits.divisor(path, rawValue).also { divider ->
                 Log.d("GameBarConfig:","Detected temperature divider for $path: $divider (raw value: $rawValue)")
             }
 
@@ -338,6 +331,7 @@ object SysfsDetector {
      */
     fun resetDetection() {
         detectedPaths.clear()
+        detectedDividers.clear()
         Log.d(TAG, "Sysfs detection cache cleared")
     }
     
