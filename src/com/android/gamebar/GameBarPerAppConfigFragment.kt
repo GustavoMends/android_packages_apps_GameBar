@@ -99,6 +99,7 @@ class GameBarPerAppConfigFragment : SettingsBasePreferenceFragment() {
                 title = app.loadLabel(pm!!)
                 summary = app.packageName
                 key = "gamebar_${app.packageName}"
+                isPersistent = false
                 isChecked = autoApps?.contains(app.packageName) == true
                 icon = app.loadIcon(pm!!)
                 onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
@@ -109,6 +110,7 @@ class GameBarPerAppConfigFragment : SettingsBasePreferenceFragment() {
                     } else {
                         updated.remove(app.packageName)
                     }
+                    autoApps = updated.toSet()
                     PreferenceManager.getDefaultSharedPreferences(requireContext())
                             .edit().putStringSet(PREF_AUTO_APPS, updated).apply()
                     true
