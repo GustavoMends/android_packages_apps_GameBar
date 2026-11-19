@@ -235,7 +235,7 @@ class FpsRecordControlOverlayService : Service() {
     private fun startRecording() {
         val currentPackage = ForegroundAppDetector.getForegroundPackageName(this)
         if (currentPackage.isBlank() || currentPackage == "Unknown" || currentPackage == packageName) {
-            Toast.makeText(this, "Open your game first, then start recording", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.gamebar_open_your_game_first_then_start_recording), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -252,7 +252,7 @@ class FpsRecordControlOverlayService : Service() {
         if (!perAppLogManager.isAppLoggingActive(currentPackage)) {
             GameBarFpsMeter.getInstance(this).release("recording")
             if (perAppLogManager.getCurrentlyLoggingApps().isEmpty()) dataExport.stopCapture()
-            Toast.makeText(this, "Previous recording is still being saved", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.gamebar_previous_recording_is_still_being_saved), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -283,7 +283,7 @@ class FpsRecordControlOverlayService : Service() {
         GameBarFpsMeter.getInstance(this).release("recording")
 
         if (autoStop) {
-            Toast.makeText(this, "Recording stopped (app minimized/switched)", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.gamebar_recording_stopped_app_minimized_switched), Toast.LENGTH_SHORT).show()
         }
         updateBubbleAppearance()
     }

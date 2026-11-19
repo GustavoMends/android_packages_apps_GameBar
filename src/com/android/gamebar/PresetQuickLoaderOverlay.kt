@@ -58,7 +58,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
         
         // Title
         val title = TextView(context).apply {
-            text = "Quick Load Preset"
+            text = context.getString(R.string.gamebar_quick_load_preset)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             setTextColor(Color.WHITE)
             typeface = android.graphics.Typeface.DEFAULT_BOLD
@@ -91,7 +91,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
         
         // Close button
         val closeButton = TextView(context).apply {
-            text = "✕ Close"
+            text = context.getString(R.string.gamebar_close)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTextColor(Color.parseColor("#FF5252"))
             gravity = Gravity.CENTER
@@ -159,7 +159,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
             
             // Preset date
             val dateText = TextView(context).apply {
-                text = "Created: ${preset.createdDate}"
+                text = context.getString(R.string.gamebar_created, preset.createdDate)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
                 setTextColor(Color.parseColor("#B0FFFFFF"))
                 setPadding(0, dpToPx(2), 0, 0)
@@ -171,7 +171,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
                 if (presetManager.loadPreset(preset.id)) {
                     android.widget.Toast.makeText(
                         context,
-                        "Loaded: ${preset.name}",
+                        context.getString(R.string.gamebar_loaded, preset.name),
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
                     
@@ -182,7 +182,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
                 } else {
                     android.widget.Toast.makeText(
                         context,
-                        "Failed to load preset",
+                        context.getString(R.string.toast_preset_load_failed),
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -204,7 +204,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
         }
         
         val message = TextView(context).apply {
-            text = "No saved presets\n\nCreate presets in\nGameBar Settings"
+            text = context.getString(R.string.gamebar_preset_quick_loader_empty)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
@@ -213,7 +213,7 @@ class PresetQuickLoaderOverlay(private val context: Context) {
         container.addView(message)
         
         val closeButton = TextView(context).apply {
-            text = "Close"
+            text = context.getString(R.string.button_close)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTextColor(Color.parseColor("#4CAF50"))
             gravity = Gravity.CENTER

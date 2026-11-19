@@ -65,6 +65,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -82,12 +83,12 @@ import com.android.settingslib.widget.LottieColorUtils
 import com.android.gamebar.ui.theme.UiStyleController
 import kotlin.math.roundToInt
 
-enum class GameBarNavTab(val title: String, val iconRes: Int) {
-    HOME("Home", R.drawable.ic_nav_home),
-    FEATURES("Features", R.drawable.ic_nav_features),
-    CUSTOMIZATION("Customization", R.drawable.ic_nav_customization),
-    FPS_RECORD("FPS Record", R.drawable.ic_nav_fps_record),
-    PRESETS("Presets", R.drawable.ic_nav_presets),
+enum class GameBarNavTab(val titleRes: Int, val iconRes: Int) {
+    HOME(R.string.gamebar_home, R.drawable.ic_nav_home),
+    FEATURES(R.string.gamebar_features, R.drawable.ic_nav_features),
+    CUSTOMIZATION(R.string.gamebar_customization, R.drawable.ic_nav_customization),
+    FPS_RECORD(R.string.gamebar_nav_fps_record, R.drawable.ic_nav_fps_record),
+    PRESETS(R.string.gamebar_presets, R.drawable.ic_nav_presets),
 }
 
 data class SelectOption(val value: String, val label: String)
@@ -95,7 +96,7 @@ data class SelectOption(val value: String, val label: String)
 @Composable
 fun GameBarLottieCard() {
     SettingsSectionCard(
-        title = "GameBar",
+        title = stringResource(R.string.game_bar_title),
         summary = null,
         showHeader = false
     ) {
@@ -308,7 +309,7 @@ fun GameBarFloatingBottomNavBar(
                         ) {
                             Icon(
                                 painter = painterResource(tab.iconRes),
-                                contentDescription = tab.title,
+                                contentDescription = stringResource(tab.titleRes),
                                 tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -445,6 +446,7 @@ fun SettingsCustomSliderRow(
     showSign: Boolean = false,
     onValueCommitted: (Int) -> Unit,
 ) {
+    val context = LocalContext.current
     var sliderValue by remember(value) { mutableStateOf(value.toFloat()) }
     val interactionSource = remember { MutableInteractionSource() }
     val isDragging by interactionSource.collectIsDraggedAsState()
@@ -457,7 +459,7 @@ fun SettingsCustomSliderRow(
             append(units)
         }
         if (!isDragging && shownValue == defaultValue) {
-            append(" (Default)")
+            append(context.getString(R.string.gamebar_default))
         }
     }
     Column {
@@ -483,7 +485,7 @@ fun SettingsCustomSliderRow(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Restore,
-                            contentDescription = "Reset to default",
+                            contentDescription = context.getString(R.string.gamebar_reset_to_default),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }

@@ -26,7 +26,7 @@ class GameBarFontSelectorActivity : CollapsingToolbarBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_font_selector)
-        title = "Select Overlay Font"
+        title = getString(R.string.gamebar_select_overlay_font)
 
         searchBox = findViewById(R.id.font_search_box)
         recyclerView = findViewById(R.id.font_recycler_view)
@@ -45,7 +45,7 @@ class GameBarFontSelectorActivity : CollapsingToolbarBaseActivity() {
         fontList.add(
             FontItem(
                 name = "default",
-                displayName = "System Default",
+                displayName = getString(R.string.gamebar_system_default),
                 path = "default",
                 isSelected = (currentFontPath == "default")
             )
@@ -109,7 +109,7 @@ class GameBarFontSelectorActivity : CollapsingToolbarBaseActivity() {
 
             Toast.makeText(
                 this,
-                "Font changed to ${selectedFont.displayName}",
+                getString(R.string.gamebar_font_changed_to, selectedFont.displayName),
                 Toast.LENGTH_SHORT
             ).show()
         }

@@ -221,7 +221,7 @@ fun FpsRecordScreen(
             value = query,
             onValueChange = { query = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Search sessions") }
+            label = { Text(context.getString(R.string.gamebar_search_sessions)) }
         )
 
         if (filtered.isEmpty()) {
@@ -333,7 +333,7 @@ private fun FpsRecordSessionRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = "Power: $power   Time: ${session.duration}",
+                        text = context.getString(R.string.gamebar_power_time, power, session.duration),
                         color = subTextColor,
                         fontSize = 12.sp,
                         maxLines = 1,
@@ -348,7 +348,7 @@ private fun FpsRecordSessionRow(
             ) {
                 val chartColors = rememberChartColors()
                 Text(
-                    text = "AVG FPS",
+                    text = context.getString(R.string.gamebar_avg_fps_badge),
                     color = subTextColor,
                     fontSize = 10.sp,
                     maxLines = 1
@@ -378,6 +378,7 @@ private fun FpsRecordDetailScreen(
     loading: Boolean,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     if (loading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
@@ -391,8 +392,8 @@ private fun FpsRecordDetailScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("This recording has no usable FPS data or could not be read.")
-            androidx.compose.material3.TextButton(onClick = onBack) { Text("Back to recordings") }
+            Text(context.getString(R.string.gamebar_recording_unreadable))
+            androidx.compose.material3.TextButton(onClick = onBack) { Text(context.getString(R.string.gamebar_back_to_recordings)) }
         }
         return
     }
@@ -415,12 +416,11 @@ private fun FpsRecordDetailScreen(
     val timelineDurationMs = analytics.durationMs()
     val appRamUsageValues = analytics.appRamUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val cpuClockSeries = remember(analytics.cpuClockTimeData, isDark) {
-        buildCpuClusterSeries(analytics.cpuClockTimeData, isDark, analytics.durationMs())
+    val cpuClockSeries = remember(analytics.cpuClockTimeData, isDark, androidx.compose.ui.platform.LocalConfiguration.current) {
+        buildCpuClusterSeries(context, analytics.cpuClockTimeData, isDark, analytics.durationMs())
     }
 
     val subTextColor = Color(0xFF8B949E)
-    val context = LocalContext.current
     val iconBitmap = remember(session.packageName) {
         runCatching { context.packageManager.getApplicationIcon(session.packageName).toBitmap() }.getOrNull()
     }
@@ -438,7 +438,7 @@ private fun FpsRecordDetailScreen(
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        if (saved) "Session CSV saved" else "Failed to save CSV",
+                        if (saved) context.getString(R.string.gamebar_session_csv_saved) else context.getString(R.string.gamebar_failed_to_save_csv),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -507,7 +507,7 @@ private fun FpsRecordDetailScreen(
                         IconButton(onClick = { showShareMenu = true }) {
                             Icon(
                                 imageVector = Icons.Default.Share,
-                                contentDescription = "Share options",
+                                contentDescription = context.getString(R.string.gamebar_share_options),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -516,21 +516,21 @@ private fun FpsRecordDetailScreen(
                             onDismissRequest = { showShareMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Share Session Log (CSV)") },
+                                text = { Text(context.getString(R.string.gamebar_share_session_log_csv)) },
                                 onClick = {
                                     showShareMenu = false
                                     shareSessionFile(context, session.file)
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Share Graphics Charts (PNG)") },
+                                text = { Text(context.getString(R.string.gamebar_share_graphics_charts_png)) },
                                 onClick = {
                                     showShareMenu = false
                                     coroutineScope.launch { FpsRecordImageGenerator.generateAndShareChartsImage(context, session.appName, analytics) }
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Share Graphics Stats (PNG)") },
+                                text = { Text(context.getString(R.string.gamebar_share_graphics_stats_png)) },
                                 onClick = {
                                     showShareMenu = false
                                     coroutineScope.launch { FpsRecordImageGenerator.generateAndShareStatsImage(context, session.appName, analytics) }
@@ -542,7 +542,7 @@ private fun FpsRecordDetailScreen(
                         IconButton(onClick = { showSaveMenu = true }) {
                             Icon(
                                 imageVector = Icons.Default.Save,
-                                contentDescription = "Save options",
+                                contentDescription = context.getString(R.string.gamebar_save_options),
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -551,35 +551,35 @@ private fun FpsRecordDetailScreen(
                             onDismissRequest = { showSaveMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Save as CSV") },
+                                text = { Text(context.getString(R.string.gamebar_save_as_csv)) },
                                 onClick = {
                                     showSaveMenu = false
                                     createCsvDocumentLauncher.launch(session.file.name)
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Save Graphics Charts (PNG)") },
+                                text = { Text(context.getString(R.string.gamebar_save_graphics_charts_png)) },
                                 onClick = {
                                     showSaveMenu = false
                                     coroutineScope.launch {
                                     val ok = FpsRecordImageGenerator.saveChartsGraphics(context, session.appName, analytics)
                                     Toast.makeText(
                                         context,
-                                        if (ok) "Graphics saved to Downloads" else "Failed to save graphics",
+                                        if (ok) context.getString(R.string.gamebar_graphics_saved_to_downloads) else context.getString(R.string.gamebar_failed_to_save_graphics),
                                         Toast.LENGTH_SHORT
                                     ).show()
                                     }
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Save Graphics Stats (PNG)") },
+                                text = { Text(context.getString(R.string.gamebar_save_graphics_stats_png)) },
                                 onClick = {
                                     showSaveMenu = false
                                     coroutineScope.launch {
                                     val ok = FpsRecordImageGenerator.saveStatsGraphics(context, session.appName, analytics)
                                     Toast.makeText(
                                         context,
-                                        if (ok) "Graphics saved to Downloads" else "Failed to save graphics",
+                                        if (ok) context.getString(R.string.gamebar_graphics_saved_to_downloads) else context.getString(R.string.gamebar_failed_to_save_graphics),
                                         Toast.LENGTH_SHORT
                                     ).show()
                                     }
@@ -603,7 +603,7 @@ private fun FpsRecordDetailScreen(
                     modifier = Modifier.fillMaxWidth().padding(12.dp),
                     minLines = 1,
                     maxLines = 6,
-                    placeholder = { Text("Description") },
+                    placeholder = { Text(context.getString(R.string.gamebar_description)) },
                 )
             }
         }
@@ -625,7 +625,7 @@ private fun FpsRecordDetailScreen(
                     ) {
                         Text(dateText, color = subTextColor, fontSize = 12.sp)
                         if (analytics.resolution != "Unknown") {
-                            Text("Res: ${analytics.resolution}", color = subTextColor, fontSize = 12.sp)
+                            Text(context.getString(R.string.gamebar_res, analytics.resolution), color = subTextColor, fontSize = 12.sp)
                         }
                     }
                     Text(
@@ -649,12 +649,12 @@ private fun FpsRecordDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     SessionTabChip(
-                        label = "Charts",
+                        label = context.getString(R.string.gamebar_charts),
                         selected = selectedDetailTab == SessionDetailTab.CHARTS,
                         modifier = Modifier.weight(1f)
                     ) { selectedDetailTab = SessionDetailTab.CHARTS }
                     SessionTabChip(
-                        label = "Detailed Stats",
+                        label = context.getString(R.string.gamebar_detailed_stats),
                         selected = selectedDetailTab == SessionDetailTab.STATS,
                         modifier = Modifier.weight(1f)
                     ) { selectedDetailTab = SessionDetailTab.STATS }
@@ -669,11 +669,11 @@ private fun FpsRecordDetailScreen(
             val yMax = ((fpsMax / fpsStep).toInt() + 1).coerceAtLeast(2) * fpsStep
 
             LineChartCard(
-                title = "FPS",
-                series = listOf(ChartSeries("FPS", fpsColor, fpsValues)),
+                title = context.getString(R.string.gamebar_fps),
+                series = listOf(ChartSeries(context.getString(R.string.gamebar_fps), fpsColor, fpsValues)),
                 chartContent = {
                     FixedAxisLineChart(
-                        series = listOf(ChartSeries("FPS", fpsColor, fpsValues)),
+                        series = listOf(ChartSeries(context.getString(R.string.gamebar_fps), fpsColor, fpsValues)),
                         yMin = 0f,
                         yMax = yMax,
                         yStep = fpsStep,
@@ -701,11 +701,11 @@ private fun FpsRecordDetailScreen(
                 val maxTemp = batteryTempValues.maxOrNull() ?: 0f
                 val yMax = (((maxTemp / 10f).toInt() + 1).coerceAtLeast(4) * 10f)
                 LineChartCard(
-                    title = "Battery Temp (°C)",
-                    series = listOf(ChartSeries("Battery Temp", chartColors.orange, batteryTempValues)),
+                    title = context.getString(R.string.gamebar_battery_temp_degrees_c),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_battery_temp), chartColors.orange, batteryTempValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("Battery Temp", chartColors.orange, batteryTempValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_battery_temp), chartColors.orange, batteryTempValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
@@ -727,8 +727,8 @@ private fun FpsRecordDetailScreen(
         if (selectedDetailTab == SessionDetailTab.CHARTS) item {
             val chartColors = rememberChartColors()
             LineChartCard(
-                title = "Estimated Frame Interval (ms)",
-                series = listOf(ChartSeries("Frame Time", chartColors.blue, frameTimeValues)),
+                title = context.getString(R.string.gamebar_estimated_frame_interval_ms),
+                series = listOf(ChartSeries(context.getString(R.string.gamebar_frame_time), chartColors.blue, frameTimeValues)),
                 chartContent = {
                     AreaChart(
                         values = frameTimeValues,
@@ -749,11 +749,11 @@ private fun FpsRecordDetailScreen(
         if (selectedDetailTab == SessionDetailTab.CHARTS) item {
             val chartColors = rememberChartColors()
             LineChartCard(
-                title = "CPU Usage (%)",
-                series = listOf(ChartSeries("Total", chartColors.blue, cpuUsageValues)),
+                title = context.getString(R.string.gamebar_cpu_usage_percent),
+                series = listOf(ChartSeries(context.getString(R.string.gamebar_total), chartColors.blue, cpuUsageValues)),
                 chartContent = {
                     FixedAxisLineChart(
-                        series = listOf(ChartSeries("Total", chartColors.blue, cpuUsageValues)),
+                        series = listOf(ChartSeries(context.getString(R.string.gamebar_total), chartColors.blue, cpuUsageValues)),
                         yMin = 0f,
                         yMax = 100f,
                         yStep = 10f,
@@ -776,7 +776,7 @@ private fun FpsRecordDetailScreen(
                 val maxFreq = cpuClockFlatValues.maxOrNull() ?: 0f
                 val freqUpper = (((maxFreq / 300f).toInt() + 1).coerceAtLeast(4)) * 300f
                 LineChartCard(
-                    title = "CPU Freq (MHz)",
+                    title = context.getString(R.string.gamebar_cpu_freq_mhz),
                     series = cpuClockSeries,
                     chartContent = {
                         FixedAxisLineChart(
@@ -805,11 +805,11 @@ private fun FpsRecordDetailScreen(
                 val yMax = (((maxTemp / 10f).toInt() + 1).coerceAtLeast(4) * 10f)
 
                 LineChartCard(
-                    title = "CPU Temp (°C)",
-                    series = listOf(ChartSeries("Temp", cpuTempColor, cpuTempValues)),
+                    title = context.getString(R.string.gamebar_cpu_temp_degrees_c),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_temp), cpuTempColor, cpuTempValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("Temp", cpuTempColor, cpuTempValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_temp), cpuTempColor, cpuTempValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
@@ -832,12 +832,12 @@ private fun FpsRecordDetailScreen(
             item {
                 val chartColors = rememberChartColors()
                 LineChartCard(
-                    title = "GPU Frequency (MHz)",
-                    rightTitle = "Usage(%)",
+                    title = context.getString(R.string.gamebar_gpu_frequency_mhz),
+                    rightTitle = context.getString(R.string.gamebar_usage_percent),
                     series =
                         listOf(
-                            ChartSeries("Frequency(MHz)", chartColors.blue, gpuClockValues),
-                            ChartSeries("Usage(%)", chartColors.orange, gpuUsageValues),
+                            ChartSeries(context.getString(R.string.gamebar_frequency_mhz), chartColors.blue, gpuClockValues),
+                            ChartSeries(context.getString(R.string.gamebar_usage_percent), chartColors.orange, gpuUsageValues),
                         ),
                     chartContent = {
                         GpuDualAxisChart(
@@ -865,11 +865,11 @@ private fun FpsRecordDetailScreen(
                 val yMax = (((maxTemp / 10f).toInt() + 1).coerceAtLeast(4) * 10f)
 
                 LineChartCard(
-                    title = "GPU Temp (°C)",
-                    series = listOf(ChartSeries("Temp", gpuTempColor, gpuTempValues)),
+                    title = context.getString(R.string.gamebar_gpu_temp_degrees_c),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_temp), gpuTempColor, gpuTempValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("Temp", gpuTempColor, gpuTempValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_temp), gpuTempColor, gpuTempValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
@@ -894,11 +894,11 @@ private fun FpsRecordDetailScreen(
                 val maxUsage = ramUsageValues.maxOrNull() ?: 0f
                 val yMax = (((maxUsage / 512f).toInt() + 1).coerceAtLeast(4) * 512f)
                 LineChartCard(
-                    title = "RAM Usage (MB)",
-                    series = listOf(ChartSeries("RAM Usage", ramUsageColor, ramUsageValues)),
+                    title = context.getString(R.string.gamebar_ram_usage_mb),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_usage), ramUsageColor, ramUsageValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("RAM Usage", ramUsageColor, ramUsageValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_usage), ramUsageColor, ramUsageValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 512f,
@@ -927,11 +927,11 @@ private fun FpsRecordDetailScreen(
                 val maxUsage = appRamUsageValues.maxOrNull() ?: 0f
                 val yMax = (((maxUsage / 256f).toInt() + 1).coerceAtLeast(4) * 256f)
                 LineChartCard(
-                    title = "App RAM Usage (MB)",
-                    series = listOf(ChartSeries("App RAM", appRamUsageColor, appRamUsageValues)),
+                    title = context.getString(R.string.gamebar_app_ram_usage_mb),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_app_ram), appRamUsageColor, appRamUsageValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("App RAM", appRamUsageColor, appRamUsageValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_app_ram), appRamUsageColor, appRamUsageValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 256f,
@@ -960,11 +960,11 @@ private fun FpsRecordDetailScreen(
                 val maxFreq = ramSpeedValues.maxOrNull() ?: 0f
                 val yMax = (((maxFreq / 200f).toInt() + 1).coerceAtLeast(4) * 200f)
                 LineChartCard(
-                    title = "RAM Frequency (MHz)",
-                    series = listOf(ChartSeries("RAM Freq", chartColors.cyan, ramSpeedValues)),
+                    title = context.getString(R.string.gamebar_ram_frequency_mhz),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_freq), chartColors.cyan, ramSpeedValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("RAM Freq", chartColors.cyan, ramSpeedValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_freq), chartColors.cyan, ramSpeedValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 200f,
@@ -988,11 +988,11 @@ private fun FpsRecordDetailScreen(
                 val maxTemp = ramTempValues.maxOrNull() ?: 0f
                 val yMax = (((maxTemp / 10f).toInt() + 1).coerceAtLeast(4) * 10f)
                 LineChartCard(
-                    title = "RAM Temp (°C)",
-                    series = listOf(ChartSeries("RAM Temp", chartColors.orange, ramTempValues)),
+                    title = context.getString(R.string.gamebar_ram_temp_degrees_c),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_temp), chartColors.orange, ramTempValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("RAM Temp", chartColors.orange, ramTempValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_ram_temp), chartColors.orange, ramTempValues)),
                             yMin = 0f,
                             yMax = yMax,
                             yStep = 10f,
@@ -1015,12 +1015,12 @@ private fun FpsRecordDetailScreen(
             item {
                 val chartColors = rememberChartColors()
                 LineChartCard(
-                    title = "Power(W)",
-                    rightTitle = "Capacity %",
+                    title = context.getString(R.string.gamebar_power_w),
+                    rightTitle = context.getString(R.string.gamebar_capacity_percent_axis),
                     series =
                         listOf(
-                            ChartSeries("Power(W)", chartColors.blue, powerValues),
-                            ChartSeries("Capacity(%)", chartColors.orange, capacityValues),
+                            ChartSeries(context.getString(R.string.gamebar_power_w), chartColors.blue, powerValues),
+                            ChartSeries(context.getString(R.string.gamebar_capacity_percent_legend), chartColors.orange, capacityValues),
                         ),
                     chartContent = {
                         PowerCapacityDualAxisChart(
@@ -1045,11 +1045,11 @@ private fun FpsRecordDetailScreen(
             item {
                 val chartColors = rememberChartColors()
                 LineChartCard(
-                    title = "Battery Level (%)",
-                    series = listOf(ChartSeries("Capacity(%)", chartColors.orange, capacityValues)),
+                    title = context.getString(R.string.gamebar_battery_level_percent),
+                    series = listOf(ChartSeries(context.getString(R.string.gamebar_capacity_percent_legend), chartColors.orange, capacityValues)),
                     chartContent = {
                         FixedAxisLineChart(
-                            series = listOf(ChartSeries("Capacity(%)", chartColors.orange, capacityValues)),
+                            series = listOf(ChartSeries(context.getString(R.string.gamebar_capacity_percent_legend), chartColors.orange, capacityValues)),
                             yMin = 0f,
                             yMax = 100f,
                             yStep = 10f,
@@ -1075,20 +1075,21 @@ private fun FpsRecordDetailScreen(
 
 @Composable
 private fun StatsGrid(analytics: LogAnalytics) {
+    val context = LocalContext.current
     val maxTemp = max(analytics.cpuStats.maxTemp.toFloat(), analytics.gpuStats.maxTemp.toFloat())
     val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }.sorted()
     val low5 = averageSlowestPercent(fpsValues, 0.05f)
 
     val items =
         listOf(
-            SummaryStat("MAX", formatValue(analytics.fpsStats.maxFps.toFloat()), "FPS"),
-            SummaryStat("MIN", formatValue(analytics.fpsStats.minFps.toFloat()), "FPS"),
-            SummaryStat("AVERAGE", formatValue(analytics.fpsStats.avgFps.toFloat()), "FPS"),
-            SummaryStat("SAMPLE 1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
-            SummaryStat("SAMPLE 0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
-            SummaryStat("5% LOW", formatValue(low5), "FPS"),
-            SummaryStat("MAX", formatValue(maxTemp), "Temperature"),
-            SummaryStat("AVERAGE", formatValue(analytics.powerStats.avgPower.toFloat()), "Power(Watt)"),
+            SummaryStat(context.getString(R.string.gamebar_max), formatValue(analytics.fpsStats.maxFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_min), formatValue(analytics.fpsStats.minFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_average), formatValue(analytics.fpsStats.avgFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_sample_1_percent_low), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_sample_0_1_percent_low), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_5_percent_low), formatValue(low5), context.getString(R.string.gamebar_fps)),
+            SummaryStat(context.getString(R.string.gamebar_max), formatValue(maxTemp), context.getString(R.string.gamebar_temperature)),
+            SummaryStat(context.getString(R.string.gamebar_average), formatValue(analytics.powerStats.avgPower.toFloat()), context.getString(R.string.gamebar_power_watt)),
         )
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -1179,6 +1180,7 @@ private enum class MetricTone {
 
 @Composable
 private fun DetailedStatsCard(analytics: LogAnalytics) {
+    val context = LocalContext.current
     val fps = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
     val frameTime = analytics.frameTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
     val cpuUsage = analytics.cpuUsageTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
@@ -1204,49 +1206,49 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
     val avgPower = analytics.powerStats.avgPower.toFloat()
     val drainRate = if (sessionHours > 0f) batteryDrop / sessionHours else 0f
 
-    val cpuClusterRows = buildClusterRows(analytics.cpuClockTimeData)
+    val cpuClusterRows = buildClusterRows(context, analytics.cpuClockTimeData)
     val gpuMax = gpuClock.maxOrNull() ?: 0f
     val gpuMaxHit = if (gpuClock.isNotEmpty() && gpuMax > 0f) (gpuClock.count { it >= gpuMax }.toFloat() / gpuClock.size) * 100f else 0f
 
     val sections = listOf(
-        "FPS METRICS" to listOf(
-            MetricRow("Avg FPS", formatValue(analytics.fpsStats.avgFps.toFloat()), scoreFps(analytics.fpsStats.avgFps.toFloat())),
-            MetricRow("Min FPS", formatValue(analytics.fpsStats.minFps.toFloat()), scoreFps(analytics.fpsStats.minFps.toFloat())),
-            MetricRow("Max FPS", formatValue(analytics.fpsStats.maxFps.toFloat()), MetricTone.NEUTRAL),
-            MetricRow("Sample 1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps1PercentLow.toFloat())),
-            MetricRow("Sample 0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
-            MetricRow("5% Low FPS", formatValue(low5), scoreFps(low5)),
-            MetricRow("FPS Variance", formatValue(analytics.fpsStats.variance.toFloat()), MetricTone.NEUTRAL),
-            MetricRow("FPS Standard Deviation", formatValue(analytics.fpsStats.standardDeviation.toFloat()), MetricTone.NEUTRAL),
-            MetricRow("Smoothness", "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", scoreSmoothness(analytics.fpsStats.smoothnessPercentage.toFloat())),
+        context.getString(R.string.gamebar_fps_metrics) to listOf(
+            MetricRow(context.getString(R.string.gamebar_avg_fps), formatValue(analytics.fpsStats.avgFps.toFloat()), scoreFps(analytics.fpsStats.avgFps.toFloat())),
+            MetricRow(context.getString(R.string.gamebar_min_fps), formatValue(analytics.fpsStats.minFps.toFloat()), scoreFps(analytics.fpsStats.minFps.toFloat())),
+            MetricRow(context.getString(R.string.gamebar_max_fps), formatValue(analytics.fpsStats.maxFps.toFloat()), MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_sample_1_percent_low_fps), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps1PercentLow.toFloat())),
+            MetricRow(context.getString(R.string.gamebar_sample_0_1_percent_low_fps), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), scoreFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
+            MetricRow(context.getString(R.string.gamebar_5_percent_low_fps), formatValue(low5), scoreFps(low5)),
+            MetricRow(context.getString(R.string.gamebar_fps_variance), formatValue(analytics.fpsStats.variance.toFloat()), MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_fps_standard_deviation), formatValue(analytics.fpsStats.standardDeviation.toFloat()), MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_smoothness), "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", scoreSmoothness(analytics.fpsStats.smoothnessPercentage.toFloat())),
         ),
-        "ESTIMATED FRAME INTERVAL (ms)" to listOf(
-            MetricRow("Avg Sample Interval", formatValue(avgOrNull(frameTime) ?: 0f), scoreFrameTime(avgOrNull(frameTime) ?: 0f)),
-            MetricRow("1% High Sample Interval", formatValue(frame1High), scoreFrameTime(frame1High)),
-            MetricRow("0.1% High Sample Interval", formatValue(frame01High), scoreFrameTime(frame01High)),
-            MetricRow("Sample Interval Variance", formatValue(frameVariance), MetricTone.NEUTRAL),
-            MetricRow("Sample Interval Std Deviation", formatValue(frameStdDev), MetricTone.NEUTRAL),
+        context.getString(R.string.gamebar_frame_interval_section) to listOf(
+            MetricRow(context.getString(R.string.gamebar_avg_sample_interval), formatValue(avgOrNull(frameTime) ?: 0f), scoreFrameTime(avgOrNull(frameTime) ?: 0f)),
+            MetricRow(context.getString(R.string.gamebar_1_percent_high_sample_interval), formatValue(frame1High), scoreFrameTime(frame1High)),
+            MetricRow(context.getString(R.string.gamebar_0_1_percent_high_sample_interval), formatValue(frame01High), scoreFrameTime(frame01High)),
+            MetricRow(context.getString(R.string.gamebar_sample_interval_variance), formatValue(frameVariance), MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_sample_interval_std_deviation), formatValue(frameStdDev), MetricTone.NEUTRAL),
         ),
-        "CPU METRICS" to buildList {
-            add(MetricRow("Total CPU Usage (%)", formatRangeTriple(cpuUsage), scoreCpu(avgOrNull(cpuUsage) ?: 0f)))
+        context.getString(R.string.gamebar_cpu_metrics) to buildList {
+            add(MetricRow(context.getString(R.string.gamebar_total_cpu_usage_percent), formatRangeTriple(context, cpuUsage), scoreCpu(avgOrNull(cpuUsage) ?: 0f)))
             addAll(cpuClusterRows)
-            add(MetricRow("CPU Temperature (°C)", formatRangeTriple(cpuTemp), scoreTemp(avgOrNull(cpuTemp) ?: 0f)))
-            add(MetricRow("Device Temp (Battery °C)", formatRangeTriple(batteryTemp), scoreTemp(avgOrNull(batteryTemp) ?: 0f)))
+            add(MetricRow(context.getString(R.string.gamebar_cpu_temperature_degrees_c), formatRangeTriple(context, cpuTemp), scoreTemp(avgOrNull(cpuTemp) ?: 0f)))
+            add(MetricRow(context.getString(R.string.gamebar_device_temp_battery_degrees_c), formatRangeTriple(context, batteryTemp), scoreTemp(avgOrNull(batteryTemp) ?: 0f)))
         },
-        "GPU METRICS" to listOf(
-            MetricRow("GPU Usage (%)", formatRangeTriple(gpuUsage), scoreCpu(avgOrNull(gpuUsage) ?: 0f)),
-            MetricRow("GPU Frequency (MHz)", formatRangeTriple(gpuClock), MetricTone.NEUTRAL),
-            MetricRow("Samples at Session Peak", "${formatValue(gpuMaxHit)}%", MetricTone.NEUTRAL),
-            MetricRow("GPU Temperature (°C)", formatRangeTriple(gpuTemp), scoreTemp(avgOrNull(gpuTemp) ?: 0f)),
+        context.getString(R.string.gamebar_gpu_metrics) to listOf(
+            MetricRow(context.getString(R.string.gamebar_gpu_usage_percent), formatRangeTriple(context, gpuUsage), scoreCpu(avgOrNull(gpuUsage) ?: 0f)),
+            MetricRow(context.getString(R.string.gamebar_gpu_frequency_mhz), formatRangeTriple(context, gpuClock), MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_samples_at_session_peak), "${formatValue(gpuMaxHit)}%", MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_gpu_temperature_degrees_c), formatRangeTriple(context, gpuTemp), scoreTemp(avgOrNull(gpuTemp) ?: 0f)),
         ),
-        "RAM / MEMORY METRICS" to listOf(
-            MetricRow("RAM Usage (MB)", formatRangeTriple(ramUsage), MetricTone.NEUTRAL),
+        context.getString(R.string.gamebar_ram_memory_metrics) to listOf(
+            MetricRow(context.getString(R.string.gamebar_ram_usage_mb), formatRangeTriple(context, ramUsage), MetricTone.NEUTRAL),
         ),
-        "POWER METRICS" to listOf(
-            MetricRow("Total Power Consumption", "${formatValue(totalPower)} Wh", MetricTone.NEUTRAL),
-            MetricRow("Total Battery % Dropped", "${formatValue(batteryDrop)}%", if (batteryDrop < 3f) MetricTone.GOOD else if (batteryDrop < 8f) MetricTone.WARN else MetricTone.BAD),
-            MetricRow("Average Power Consumption", "${formatValue(avgPower)} W", if (avgPower < 3f) MetricTone.GOOD else if (avgPower < 6f) MetricTone.WARN else MetricTone.BAD),
-            MetricRow("Battery Drain Rate", "${formatValue(drainRate)} %/h", if (drainRate < 5f) MetricTone.GOOD else if (drainRate < 12f) MetricTone.WARN else MetricTone.BAD),
+        context.getString(R.string.gamebar_power_metrics) to listOf(
+            MetricRow(context.getString(R.string.gamebar_total_power_consumption), "${formatValue(totalPower)} Wh", MetricTone.NEUTRAL),
+            MetricRow(context.getString(R.string.gamebar_total_battery_percent_dropped), "${formatValue(batteryDrop)}%", if (batteryDrop < 3f) MetricTone.GOOD else if (batteryDrop < 8f) MetricTone.WARN else MetricTone.BAD),
+            MetricRow(context.getString(R.string.gamebar_average_power_consumption), "${formatValue(avgPower)} W", if (avgPower < 3f) MetricTone.GOOD else if (avgPower < 6f) MetricTone.WARN else MetricTone.BAD),
+            MetricRow(context.getString(R.string.gamebar_battery_drain_rate), "${formatValue(drainRate)} %/h", if (drainRate < 5f) MetricTone.GOOD else if (drainRate < 12f) MetricTone.WARN else MetricTone.BAD),
         )
     )
 
@@ -1312,27 +1314,27 @@ private fun averageTopPercent(sortedDescending: List<Float>, percent: Float): Fl
     return sortedDescending.take(count).average().toFloat()
 }
 
-private fun formatRangeTriple(values: List<Float>): String {
+private fun formatRangeTriple(context: Context, values: List<Float>): String {
     if (values.isEmpty()) return "--"
     val max = values.maxOrNull() ?: 0f
     val min = values.minOrNull() ?: 0f
     val avg = avgOrNull(values) ?: 0f
-    return "Max ${formatValue(max)} / Min ${formatValue(min)} / Avg ${formatValue(avg)}"
+    return context.getString(R.string.gamebar_max_min_avg, formatValue(max), formatValue(min), formatValue(avg))
 }
 
-private fun buildClusterRows(cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>): List<MetricRow> {
-    if (cpuClockTimeData.isEmpty()) return listOf(MetricRow("Per-cluster Metrics", "N/A", MetricTone.NEUTRAL))
+private fun buildClusterRows(context: Context, cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>): List<MetricRow> {
+    if (cpuClockTimeData.isEmpty()) return listOf(MetricRow(context.getString(R.string.gamebar_per_cluster_metrics), "N/A", MetricTone.NEUTRAL))
     val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
-    val labels = listOf("Little", "Mid", "Big")
+    val labels = listOf(context.getString(R.string.gamebar_little), context.getString(R.string.gamebar_mid), context.getString(R.string.gamebar_big))
     return groups.mapIndexed { index, cores ->
         val merged = mergeCoreSeries(cores, cpuClockTimeData).mapNotNull { it }.filter { it > 0f }
         if (merged.isEmpty()) {
-            MetricRow("${labels.getOrElse(index) { "Cluster ${index + 1}" }} Cluster", "N/A", MetricTone.NEUTRAL)
+            MetricRow(context.getString(R.string.gamebar_named_cluster, labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }), "N/A", MetricTone.NEUTRAL)
         } else {
             val avg = avgOrNull(merged) ?: 0f
             val max = merged.maxOrNull() ?: 0f
             MetricRow(
-                "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Avg / Observed Peak Freq)",
+                context.getString(R.string.gamebar_avg_observed_peak_freq, labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }),
                 "${formatValue(avg)} MHz / ${formatValue(max)} MHz",
                 MetricTone.NEUTRAL
             )
@@ -1451,10 +1453,11 @@ private fun LineChart(
     series: List<ChartSeries>,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val samplesCount = series.maxOfOrNull { it.values.size } ?: 0
     if (samplesCount == 0) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text("No data", color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
         }
         return
     }
@@ -1594,6 +1597,7 @@ private data class ChartFooter(
 
 @Composable
 private fun ChartFooterRow(stats: ChartFooter) {
+    val context = LocalContext.current
     val maxText = stats.max?.let { formatValue(it) + stats.unit } ?: "--"
     val minText = stats.min?.let { formatValue(it) + stats.unit } ?: "--"
     val avgText = stats.avg?.let { formatValue(it) + stats.unit } ?: "--"
@@ -1602,9 +1606,9 @@ private fun ChartFooterRow(stats: ChartFooter) {
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         val textColor = Color(0xFF8B949E)
-        Text("MAX: $maxText", color = textColor, fontSize = 12.sp)
-        Text("MIN: $minText", color = textColor, fontSize = 12.sp)
-        Text("AVG: $avgText", color = textColor, fontSize = 12.sp)
+        Text(context.getString(R.string.gamebar_chart_max_value, maxText), color = textColor, fontSize = 12.sp)
+        Text(context.getString(R.string.gamebar_chart_min_value, minText), color = textColor, fontSize = 12.sp)
+        Text(context.getString(R.string.gamebar_chart_avg_value, avgText), color = textColor, fontSize = 12.sp)
     }
 }
 
@@ -1613,6 +1617,7 @@ private fun formatValue(value: Float): String {
 }
 
 private fun buildCpuClusterSeries(
+    context: Context,
     cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
     isDark: Boolean,
     durationMs: Long,
@@ -1622,7 +1627,7 @@ private fun buildCpuClusterSeries(
     return groups.mapIndexed { index, cores ->
         val values = ChartTimeline.merge(cores, cpuClockTimeData, durationMs)
         ChartSeries(
-            label = "Cluster ${index + 1} ${formatCoreRange(cores)}",
+            label = context.getString(R.string.gamebar_cluster_core_range, index + 1, formatCoreRange(cores)),
             color = cpuClusterColor(index, isDark),
             values = values,
         )
@@ -1696,7 +1701,7 @@ private fun avgOrNull(values: List<Float>): Float? {
 
 private fun shareSessionFile(context: Context, file: File) {
     if (!file.exists() || !file.canRead()) {
-        Toast.makeText(context, "Session log is not readable", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.gamebar_session_log_is_not_readable), Toast.LENGTH_SHORT).show()
         return
     }
     runCatching {
@@ -1712,13 +1717,13 @@ private fun shareSessionFile(context: Context, file: File) {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/csv"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "FPS Session Log")
-            putExtra(Intent.EXTRA_TEXT, "FPS session log: ${file.name}")
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.gamebar_session_log_share_subject))
+            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.gamebar_session_log_share_text, file.name))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(shareIntent, "Share session log"))
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.gamebar_share_session_log)))
     }.onFailure {
-        Toast.makeText(context, "Failed to share session log", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.gamebar_failed_to_share_session_log), Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -2041,10 +2046,11 @@ private fun AreaChart(
     xDurationMs: Long,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val points = values.filterNotNull()
     if (points.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text("No data", color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
         }
         return
     }
@@ -2135,11 +2141,12 @@ private fun FixedAxisLineChart(
     fillGradientColors: List<Color>? = null,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     if (series.isEmpty()) return
     val samplesCount = series.maxOfOrNull { it.values.size } ?: 0
     if (samplesCount == 0) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text("No data", color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
         }
         return
     }

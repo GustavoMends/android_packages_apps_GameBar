@@ -9,7 +9,7 @@
         <item>New API (Default)</item>
         <item>Legacy Sysfs</item>
     </string-array>
-    <string-array name="game_bar_fps_method_values">
+    <string-array name="game_bar_fps_method_values" translatable="false">
         <item>new</item>
         <item>legacy</item>
     </string-array>
@@ -19,7 +19,7 @@
         <item>Basic (Current FPS only)</item>
         <item>Advanced (Current + 1% + 0.1% Low)</item>
     </string-array>
-    <string-array name="fps_display_mode_values">
+    <string-array name="fps_display_mode_values" translatable="false">
         <item>basic</item>
         <item>advanced</item>
     </string-array>
@@ -31,7 +31,7 @@
         <item>Every 2 seconds</item>
         <item>Every 5 seconds</item>
     </string-array>
-    <string-array name="fps_overlay_update_interval_values">
+    <string-array name="fps_overlay_update_interval_values" translatable="false">
         <item>500</item>
         <item>1000</item>
         <item>2000</item>
@@ -48,7 +48,7 @@
         <item>Bottom Right</item>
         <item>Custom Draggable</item>
     </string-array>
-    <string-array name="fps_overlay_position_values">
+    <string-array name="fps_overlay_position_values" translatable="false">
         <item>top_left</item>
         <item>top_center</item>
         <item>top_right</item>
@@ -63,7 +63,7 @@
         <item>Full</item>
         <item>Minimal</item>
     </string-array>
-    <string-array name="game_bar_format_values">
+    <string-array name="game_bar_format_values" translatable="false">
         <item>full</item>
         <item>minimal</item>
     </string-array>
@@ -73,7 +73,7 @@
         <item>Side-by-Side</item>
         <item>Stacked</item>
     </string-array>
-    <string-array name="game_bar_split_mode_values">
+    <string-array name="game_bar_split_mode_values" translatable="false">
         <item>side_by_side</item>
         <item>stacked</item>
     </string-array>
@@ -88,7 +88,7 @@
         <item>Start/Stop Screen Record</item>
         <item>Load Preset (Quick)</item>
     </string-array>
-    <string-array name="gesture_function_values">
+    <string-array name="gesture_function_values" translatable="false">
         <item>no_action</item>
         <item>toggle_format</item>
         <item>capture_logs</item>
@@ -105,7 +105,7 @@
         <item>2 seconds</item>
         <item>3 seconds</item>
     </string-array>
-    <string-array name="game_bar_longpress_values">
+    <string-array name="game_bar_longpress_values" translatable="false">
         <item>500</item>
         <item>1000</item>
         <item>2000</item>

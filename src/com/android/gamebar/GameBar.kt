@@ -226,7 +226,7 @@ class GameBar private constructor(context: Context) {
                 updateWidthEditVisualState()
                 Toast.makeText(
                     context,
-                    if (overlayWidthEditing) "Length edit mode enabled" else "Length edit mode disabled",
+                    if (overlayWidthEditing) context.getString(R.string.gamebar_length_edit_mode_enabled) else context.getString(R.string.gamebar_length_edit_mode_disabled),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -516,7 +516,7 @@ class GameBar private constructor(context: Context) {
                     if (touchMode == OverlayTouchMode.WIDTH_EDIT) {
                         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
                         prefs.edit().putInt("game_bar_overlay_width_dp", overlayWidthDp).apply()
-                        Toast.makeText(context, "Overlay width: ${overlayWidthDp}dp (edit mode active)", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.gamebar_overlay_width_dp_edit_mode_active, overlayWidthDp), Toast.LENGTH_SHORT).show()
                     }
                     touchMode = OverlayTouchMode.UNDECIDED
                     true
@@ -617,24 +617,24 @@ class GameBar private constructor(context: Context) {
         val meter = GameBarFpsMeter.getInstance(context)
         if (showFps && fpsDisplayMode == "advanced") {
             fun low(value: Float): String =
-                if (value < 0f) "Collecting..." else String.format(Locale.getDefault(), "%.0f", value)
+                if (value < 0f) context.getString(R.string.gamebar_collecting) else String.format(Locale.getDefault(), "%.0f", value)
             specs.add(MetricSpec("fps", "", listOf(
-                "FPS: ${snapshot?.fps ?: "N/A"}",
-                "Sample 1% Low: ${low(meter.get1PercentLowFps())}",
-                "Sample 0.1% Low: ${low(meter.get01PercentLowFps())}")))
-        } else line(showFps, "FPS", snapshot?.fps)
-        line(showFrameTime, "Est. Interval", snapshot?.frameTime, "ms")
-        line(showBatteryTemp, "Temp", snapshot?.batteryTemp, "°C")
-        line(showCpuUsage, "CPU", snapshot?.cpuUsage, "%")
+                context.getString(R.string.gamebar_current_fps, snapshot?.fps ?: "N/A"),
+                context.getString(R.string.gamebar_sample_1_percent_percent_low, low(meter.get1PercentLowFps())),
+                context.getString(R.string.gamebar_sample_0_1_percent_percent_low, low(meter.get01PercentLowFps())))))
+        } else line(showFps, context.getString(R.string.gamebar_fps), snapshot?.fps)
+        line(showFrameTime, context.getString(R.string.gamebar_est_interval), snapshot?.frameTime, "ms")
+        line(showBatteryTemp, context.getString(R.string.gamebar_temp), snapshot?.batteryTemp, "°C")
+        line(showCpuUsage, context.getString(R.string.gamebar_cpu), snapshot?.cpuUsage, "%")
         if (showCpuClock) specs.add(MetricSpec("cpu", "",
             snapshot?.cpuClock?.takeUnless { it == "N/A" }?.split("; ") ?: listOf("N/A")))
-        line(showCpuTemp, "CPU Temp", snapshot?.cpuTemp, "°C")
-        line(showRam, "RAM", snapshot?.ramUsage, " MB")
-        line(showRamSpeed, "RAM Freq", snapshot?.ramSpeed)
-        line(showRamTemp, "RAM Temp", snapshot?.ramTemp)
-        line(showGpuUsage, "GPU", snapshot?.gpuUsage, "%")
-        line(showGpuClock, "GPU Freq", snapshot?.gpuClock, "MHz")
-        line(showGpuTemp, "GPU Temp", snapshot?.gpuTemp, "°C")
+        line(showCpuTemp, context.getString(R.string.gamebar_cpu_temp), snapshot?.cpuTemp, "°C")
+        line(showRam, context.getString(R.string.gamebar_ram), snapshot?.ramUsage, " MB")
+        line(showRamSpeed, context.getString(R.string.gamebar_ram_freq), snapshot?.ramSpeed)
+        line(showRamTemp, context.getString(R.string.gamebar_ram_temp), snapshot?.ramTemp)
+        line(showGpuUsage, context.getString(R.string.gamebar_gpu), snapshot?.gpuUsage, "%")
+        line(showGpuClock, context.getString(R.string.gamebar_gpu_freq), snapshot?.gpuClock, "MHz")
+        line(showGpuTemp, context.getString(R.string.gamebar_gpu_temp), snapshot?.gpuTemp, "°C")
         val signature = listOf(overlayFormat, splitMode, textSizeSp, itemSpacingDp,
             titleColorHex, valueColorHex, customTypeface,
             specs.map { Triple(it.kind, it.title, it.values.size) }).toString()
@@ -664,8 +664,8 @@ class GameBar private constructor(context: Context) {
             }
             specs.zip(renderedMetrics).forEach { (spec, view) ->
                 val prefix = if (overlayFormat != "full") emptyList() else listOf(when (spec.kind) {
-                    "cpu" -> "CPU Freq "
-                    "fps" -> "FPS Stats "
+                    "cpu" -> context.getString(R.string.gamebar_cpu_freq)
+                    "fps" -> context.getString(R.string.gamebar_fps_stats)
                     else -> "${spec.title} "
                 })
                 labels(view).zip(prefix + spec.values).forEach { (label, value) ->
@@ -707,7 +707,7 @@ class GameBar private constructor(context: Context) {
                     setTextColor(Color.WHITE)
                 }
                 setTypeface(this@GameBar.getTypeface(), Typeface.NORMAL)
-                text = "CPU Freq "
+                text = context.getString(R.string.gamebar_cpu_freq)
             }
             freqContainer.addView(labelTv)
         }
@@ -772,7 +772,7 @@ class GameBar private constructor(context: Context) {
                     setTextColor(Color.WHITE)
                 }
                 setTypeface(this@GameBar.getTypeface(), Typeface.NORMAL)
-                text = "FPS Stats "
+                text = context.getString(R.string.gamebar_fps_stats)
             }
             fpsContainer.addView(labelTv)
         }

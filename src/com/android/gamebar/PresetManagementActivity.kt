@@ -161,7 +161,7 @@ class PresetManagementActivity : CollapsingToolbarBaseActivity() {
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "application/json"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "GameBar Preset: ${preset.name}")
+                    putExtra(Intent.EXTRA_SUBJECT, getString(R.string.gamebar_gamebar_preset, preset.name))
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 

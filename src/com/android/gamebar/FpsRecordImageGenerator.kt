@@ -95,16 +95,16 @@ object FpsRecordImageGenerator {
         }
         withContext(Dispatchers.Main) {
             if (uri == null) {
-                android.widget.Toast.makeText(context, "Could not generate graphics",
+                android.widget.Toast.makeText(context, context.getString(R.string.gamebar_could_not_generate_graphics),
                     android.widget.Toast.LENGTH_SHORT).show()
             } else {
                 val intent = Intent(Intent.ACTION_SEND).apply {
                     type = "image/png"
                     putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, "FPS Record: $appName")
+                    putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.gamebar_fps_graphics_share_subject, appName))
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-                context.startActivity(Intent.createChooser(intent, "Share FPS graphics"))
+                context.startActivity(Intent.createChooser(intent, context.getString(R.string.gamebar_share_fps_graphics)))
             }
         }
     }
@@ -166,8 +166,8 @@ object FpsRecordImageGenerator {
         canvas.drawColor(p.bg)
         var y = PADDING + 20f
 
-        y = drawHeader(canvas, appName, analytics, y, p)
-        drawSummary(canvas, analytics, y, p)
+        y = drawHeader(context, canvas, appName, analytics, y, p)
+        drawSummary(context, canvas, analytics, y, p)
         y += summaryHeight + CARD_SPACING
 
         val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
@@ -183,80 +183,90 @@ object FpsRecordImageGenerator {
         val ramTemp = analytics.ramTempTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
         val power = analytics.powerTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
         val capacity = analytics.batteryLevelTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
-        val cpuFreqSeries = buildCpuClusterSeries(analytics.cpuClockTimeData, dark, analytics.durationMs())
+        val cpuFreqSeries = buildCpuClusterSeries(context, analytics.cpuClockTimeData, dark, analytics.durationMs())
 
         drawFixedAxisLineChartCard(
-            canvas, "FPS", listOf(Series("FPS", p.fpsGreen, fpsValues)),
+            context,
+            canvas, context.getString(R.string.gamebar_fps), listOf(Series(context.getString(R.string.gamebar_fps), p.fpsGreen, fpsValues)),
             y, 0f, (((fpsValues.maxOrNull() ?: 0f) / 30f).toInt() + 1).coerceAtLeast(2) * 30f, 30f, "", p,
             fillUnderFirstSeries = true, fillGradientColors = intArrayOf(0x804CAF50.toInt(), 0x104CAF50.toInt())
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "Battery Temp (°C)", listOf(Series("Battery Temp", p.orange, batteryTemp)),
+            context,
+            canvas, context.getString(R.string.gamebar_battery_temp_degrees_c), listOf(Series(context.getString(R.string.gamebar_battery_temp), p.orange, batteryTemp)),
             y, 0f, (((batteryTemp.maxOrNull() ?: 0f) / 10f).toInt() + 1).coerceAtLeast(4) * 10f, 10f, "°C", p,
             fillUnderFirstSeries = true
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
-        drawAreaChartCard(canvas, "Estimated Frame Interval (ms)", frameTime, y, p)
+        drawAreaChartCard(context, canvas, context.getString(R.string.gamebar_estimated_frame_interval_ms), frameTime, y, p)
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "CPU Usage (%)", listOf(Series("Total", p.blue, cpuUsage)),
+            context,
+            canvas, context.getString(R.string.gamebar_cpu_usage_percent), listOf(Series(context.getString(R.string.gamebar_total), p.blue, cpuUsage)),
             y, 0f, 100f, 10f, "%", p,
             fillUnderFirstSeries = true
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "CPU Freq (MHz)", cpuFreqSeries,
+            context,
+            canvas, context.getString(R.string.gamebar_cpu_freq_mhz), cpuFreqSeries,
             y, 0f, (((cpuFreqSeries.flatMap { it.values }.filterNotNull().maxOrNull() ?: 0f) / 300f).toInt() + 1).coerceAtLeast(4) * 300f, 300f, "MHz", p
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "CPU Temp (°C)", listOf(Series("Temp", p.cpuTempCyan, cpuTemp)),
+            context,
+            canvas, context.getString(R.string.gamebar_cpu_temp_degrees_c), listOf(Series(context.getString(R.string.gamebar_temp), p.cpuTempCyan, cpuTemp)),
             y, 0f, (((cpuTemp.maxOrNull() ?: 0f) / 10f).toInt() + 1).coerceAtLeast(4) * 10f, 10f, "°C", p,
             fillUnderFirstSeries = true
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
-        drawGpuDualAxisChartCard(canvas, "GPU Frequency (MHz)", "Usage(%)", gpuFreq, gpuUsage, y, p)
+        drawGpuDualAxisChartCard(context, canvas, context.getString(R.string.gamebar_gpu_frequency_mhz), context.getString(R.string.gamebar_usage_percent), gpuFreq, gpuUsage, y, p)
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "GPU Temp (°C)", listOf(Series("Temp", p.gpuTempPink, gpuTemp)),
+            context,
+            canvas, context.getString(R.string.gamebar_gpu_temp_degrees_c), listOf(Series(context.getString(R.string.gamebar_temp), p.gpuTempPink, gpuTemp)),
             y, 0f, (((gpuTemp.maxOrNull() ?: 0f) / 10f).toInt() + 1).coerceAtLeast(4) * 10f, 10f, "°C", p,
             fillUnderFirstSeries = true
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "RAM Usage (MB)", listOf(Series("RAM Usage", p.ramUsageYellow, ramUsage)),
+            context,
+            canvas, context.getString(R.string.gamebar_ram_usage_mb), listOf(Series(context.getString(R.string.gamebar_ram_usage), p.ramUsageYellow, ramUsage)),
             y, 0f, (((ramUsage.maxOrNull() ?: 0f) / 512f).toInt() + 1).coerceAtLeast(4) * 512f, 512f, "MB", p,
             fillUnderFirstSeries = true, fillGradientColors = intArrayOf(0x80FFC107.toInt(), 0x10FFC107.toInt())
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "RAM Frequency (MHz)", listOf(Series("RAM Freq", p.cyan, ramFreq)),
+            context,
+            canvas, context.getString(R.string.gamebar_ram_frequency_mhz), listOf(Series(context.getString(R.string.gamebar_ram_freq), p.cyan, ramFreq)),
             y, 0f, (((ramFreq.maxOrNull() ?: 0f) / 200f).toInt() + 1).coerceAtLeast(4) * 200f, 200f, "MHz", p
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         drawFixedAxisLineChartCard(
-            canvas, "RAM Temp (°C)", listOf(Series("RAM Temp", p.orange, ramTemp)),
+            context,
+            canvas, context.getString(R.string.gamebar_ram_temp_degrees_c), listOf(Series(context.getString(R.string.gamebar_ram_temp), p.orange, ramTemp)),
             y, 0f, (((ramTemp.maxOrNull() ?: 0f) / 10f).toInt() + 1).coerceAtLeast(4) * 10f, 10f, "°C", p,
             fillUnderFirstSeries = true
         )
         y += CHART_CARD_HEIGHT + CARD_SPACING
 
         if (power.isNotEmpty()) {
-            drawPowerCapacityChartCard(canvas, "Power(W)", "Capacity %", power, capacity, y, p)
+            drawPowerCapacityChartCard(context, canvas, context.getString(R.string.gamebar_power_w), context.getString(R.string.gamebar_capacity_percent_axis), power, capacity, y, p)
         } else {
             drawFixedAxisLineChartCard(
-                canvas, "Battery Level (%)", listOf(Series("Capacity(%)", p.orange, capacity)),
+            context,
+                canvas, context.getString(R.string.gamebar_battery_level_percent), listOf(Series(context.getString(R.string.gamebar_capacity_percent_legend), p.orange, capacity)),
                 y, 0f, 100f, 10f, "%", p,
                 fillUnderFirstSeries = true
             )
@@ -278,7 +288,7 @@ object FpsRecordImageGenerator {
     private fun generateStatsImage(context: Context, appName: String, analytics: LogAnalytics): Bitmap {
         val dark = isSystemDark(context)
         val p = palette(dark)
-        val sections = buildDetailedStatsSections(analytics, p)
+        val sections = buildDetailedStatsSections(context, analytics, p)
         val sectionHeight = 56f
         val titleHeight = 36f
         val sectionPadding = 20f
@@ -290,7 +300,7 @@ object FpsRecordImageGenerator {
         canvas.drawColor(p.bg)
 
         var y = PADDING + 20f
-        y = drawHeader(canvas, appName, analytics, y, p)
+        y = drawHeader(context, canvas, appName, analytics, y, p)
 
         val cardRect = RectF(PADDING, y, WIDTH - PADDING, totalHeight - PADDING)
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.card }
@@ -330,7 +340,7 @@ object FpsRecordImageGenerator {
         return bitmap
     }
 
-    private fun buildDetailedStatsSections(analytics: LogAnalytics, p: Palette): List<StatSection> {
+    private fun buildDetailedStatsSections(context: Context, analytics: LogAnalytics, p: Palette): List<StatSection> {
         val fps = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }
         val fpsSorted = fps.sorted()
         val low5 = averageSlowestPercent(fpsSorted, 0.05f)
@@ -355,70 +365,70 @@ object FpsRecordImageGenerator {
         val drop = batteryDropPercent(battery)
         val drainRate = if (hours > 0f) drop / hours else 0f
         val totalWh = totalPowerWh(analytics)
-        val clusterRows = buildClusterFreqRows(analytics.cpuClockTimeData)
+        val clusterRows = buildClusterFreqRows(context, analytics.cpuClockTimeData)
 
         return listOf(
             StatSection(
-                "FPS METRICS",
+                context.getString(R.string.gamebar_fps_metrics),
                 listOf(
-                    StatEntry("Avg FPS", formatValue(analytics.fpsStats.avgFps.toFloat()), toneFps(analytics.fpsStats.avgFps.toFloat())),
-                    StatEntry("Min FPS", formatValue(analytics.fpsStats.minFps.toFloat()), toneFps(analytics.fpsStats.minFps.toFloat())),
-                    StatEntry("Max FPS", formatValue(analytics.fpsStats.maxFps.toFloat()), p.blue),
-                    StatEntry("Sample 1% Low FPS", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
-                    StatEntry("Sample 0.1% Low FPS", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
-                    StatEntry("5% Low FPS", formatValue(low5), toneFps(low5)),
-                    StatEntry("FPS Variance", formatValue(analytics.fpsStats.variance.toFloat()), p.blue),
-                    StatEntry("FPS Std Deviation", formatValue(analytics.fpsStats.standardDeviation.toFloat()), p.blue),
-                    StatEntry("Smoothness", "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", toneSmooth(analytics.fpsStats.smoothnessPercentage.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_avg_fps), formatValue(analytics.fpsStats.avgFps.toFloat()), toneFps(analytics.fpsStats.avgFps.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_min_fps), formatValue(analytics.fpsStats.minFps.toFloat()), toneFps(analytics.fpsStats.minFps.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_max_fps), formatValue(analytics.fpsStats.maxFps.toFloat()), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_sample_1_percent_low_fps), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_sample_0_1_percent_low_fps), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_5_percent_low_fps), formatValue(low5), toneFps(low5)),
+                    StatEntry(context.getString(R.string.gamebar_fps_variance), formatValue(analytics.fpsStats.variance.toFloat()), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_fps_std_deviation), formatValue(analytics.fpsStats.standardDeviation.toFloat()), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_smoothness), "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", toneSmooth(analytics.fpsStats.smoothnessPercentage.toFloat())),
                 )
             ),
             StatSection(
-                "ESTIMATED FRAME INTERVAL (ms)",
+                context.getString(R.string.gamebar_frame_interval_section),
                 listOf(
-                    StatEntry("Avg Sample Interval", formatValue(avg(frame)), toneFrame(avg(frame))),
-                    StatEntry("1% High Sample Interval", formatValue(topPercent(frameSortedDesc, 0.01f)), toneFrame(topPercent(frameSortedDesc, 0.01f))),
-                    StatEntry("0.1% High Sample Interval", formatValue(topPercent(frameSortedDesc, 0.001f)), toneFrame(topPercent(frameSortedDesc, 0.001f))),
-                    StatEntry("Sample Interval Variance", formatValue(frameVariance), p.blue),
-                    StatEntry("Sample Interval Std Deviation", formatValue(frameStd), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_avg_sample_interval), formatValue(avg(frame)), toneFrame(avg(frame))),
+                    StatEntry(context.getString(R.string.gamebar_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.01f)), toneFrame(topPercent(frameSortedDesc, 0.01f))),
+                    StatEntry(context.getString(R.string.gamebar_0_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.001f)), toneFrame(topPercent(frameSortedDesc, 0.001f))),
+                    StatEntry(context.getString(R.string.gamebar_sample_interval_variance), formatValue(frameVariance), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_sample_interval_std_deviation), formatValue(frameStd), p.blue),
                 )
             ),
             StatSection(
-                "CPU METRICS",
+                context.getString(R.string.gamebar_cpu_metrics),
                 buildList {
-                    add(StatEntry("Total CPU Usage (%)", rangeTriple(cpuUsage), toneCpu(avg(cpuUsage))))
+                    add(StatEntry(context.getString(R.string.gamebar_total_cpu_usage_percent), rangeTriple(context, cpuUsage), toneCpu(avg(cpuUsage))))
                     addAll(clusterRows)
-                    add(StatEntry("CPU Temperature (°C)", rangeTriple(cpuTemp), toneTemp(avg(cpuTemp))))
-                    add(StatEntry("Device Temp (Battery °C)", rangeTriple(batteryTemp), toneTemp(avg(batteryTemp))))
+                    add(StatEntry(context.getString(R.string.gamebar_cpu_temperature_degrees_c), rangeTriple(context, cpuTemp), toneTemp(avg(cpuTemp))))
+                    add(StatEntry(context.getString(R.string.gamebar_device_temp_battery_degrees_c), rangeTriple(context, batteryTemp), toneTemp(avg(batteryTemp))))
                 }
             ),
             StatSection(
-                "GPU METRICS",
+                context.getString(R.string.gamebar_gpu_metrics),
                 listOf(
-                    StatEntry("GPU Usage (%)", rangeTriple(gpuUsage), toneCpu(avg(gpuUsage))),
-                    StatEntry("GPU Frequency (MHz)", rangeTriple(gpuFreq), p.blue),
-                    StatEntry("Samples at Session Peak", "${formatValue(gpuMaxHit)}%", p.blue),
-                    StatEntry("GPU Temperature (°C)", rangeTriple(gpuTemp), toneTemp(avg(gpuTemp))),
+                    StatEntry(context.getString(R.string.gamebar_gpu_usage_percent), rangeTriple(context, gpuUsage), toneCpu(avg(gpuUsage))),
+                    StatEntry(context.getString(R.string.gamebar_gpu_frequency_mhz), rangeTriple(context, gpuFreq), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_samples_at_session_peak), "${formatValue(gpuMaxHit)}%", p.blue),
+                    StatEntry(context.getString(R.string.gamebar_gpu_temperature_degrees_c), rangeTriple(context, gpuTemp), toneTemp(avg(gpuTemp))),
                 )
             ),
             StatSection(
-                "RAM / MEMORY METRICS",
+                context.getString(R.string.gamebar_ram_memory_metrics),
                 listOf(
-                    StatEntry("RAM Usage (MB)", rangeTriple(ram), p.blue),
+                    StatEntry(context.getString(R.string.gamebar_ram_usage_mb), rangeTriple(context, ram), p.blue),
                 )
             ),
             StatSection(
-                "POWER METRICS",
+                context.getString(R.string.gamebar_power_metrics),
                 listOf(
-                    StatEntry("Total Power Consumption", "${formatValue(totalWh)} Wh", p.blue),
-                    StatEntry("Total Battery % Dropped", "${formatValue(drop)}%", if (drop < 3f) Color.parseColor("#3FB950") else if (drop < 8f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
-                    StatEntry("Average Power Consumption", "${formatValue(analytics.powerStats.avgPower.toFloat())} W", if (analytics.powerStats.avgPower < 3.0) Color.parseColor("#3FB950") else if (analytics.powerStats.avgPower < 6.0) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
-                    StatEntry("Battery Drain Rate", "${formatValue(drainRate)} %/h", if (drainRate < 5f) Color.parseColor("#3FB950") else if (drainRate < 12f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry(context.getString(R.string.gamebar_total_power_consumption), "${formatValue(totalWh)} Wh", p.blue),
+                    StatEntry(context.getString(R.string.gamebar_total_battery_percent_dropped), "${formatValue(drop)}%", if (drop < 3f) Color.parseColor("#3FB950") else if (drop < 8f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry(context.getString(R.string.gamebar_average_power_consumption), "${formatValue(analytics.powerStats.avgPower.toFloat())} W", if (analytics.powerStats.avgPower < 3.0) Color.parseColor("#3FB950") else if (analytics.powerStats.avgPower < 6.0) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry(context.getString(R.string.gamebar_battery_drain_rate), "${formatValue(drainRate)} %/h", if (drainRate < 5f) Color.parseColor("#3FB950") else if (drainRate < 12f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
                 )
             )
         )
     }
 
-    private fun drawHeader(canvas: Canvas, appName: String, analytics: LogAnalytics, startY: Float, p: Palette): Float {
+    private fun drawHeader(context: Context, canvas: Canvas, appName: String, analytics: LogAnalytics, startY: Float, p: Palette): Float {
         val title = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = p.text
             textSize = 50f
@@ -433,7 +443,7 @@ object FpsRecordImageGenerator {
         canvas.drawText(appName, PADDING, y, title)
         y += 50f
         if (analytics.resolution != "Unknown") {
-            val resText = "Res: ${analytics.resolution}"
+            val resText = context.getString(R.string.gamebar_res, analytics.resolution)
             val resWidth = sub.measureText(resText)
             canvas.drawText(resText, WIDTH - PADDING - resWidth, y, sub)
         }
@@ -441,7 +451,7 @@ object FpsRecordImageGenerator {
         return y + 40f
     }
 
-    private fun drawSummary(canvas: Canvas, analytics: LogAnalytics, startY: Float, p: Palette) {
+    private fun drawSummary(context: Context, canvas: Canvas, analytics: LogAnalytics, startY: Float, p: Palette) {
         val rect = RectF(PADDING, startY, WIDTH - PADDING, startY + 300f)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.card }
         canvas.drawRoundRect(rect, 30f, 30f, paint)
@@ -450,14 +460,14 @@ object FpsRecordImageGenerator {
         val fpsValues = analytics.fpsTimeData.let { ChartTimeline.values(it, analytics.durationMs()) }.sorted()
         val low5 = averageSlowestPercent(fpsValues, 0.05f)
         val items = listOf(
-            Triple("MAX", formatValue(analytics.fpsStats.maxFps.toFloat()), "FPS"),
-            Triple("MIN", formatValue(analytics.fpsStats.minFps.toFloat()), "FPS"),
-            Triple("AVERAGE", formatValue(analytics.fpsStats.avgFps.toFloat()), "FPS"),
-            Triple("SAMPLE 1% LOW", formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), "FPS"),
-            Triple("SAMPLE 0.1% LOW", formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), "FPS"),
-            Triple("5% LOW", formatValue(low5), "FPS"),
-            Triple("MAX", formatValue(maxTemp), "Temperature"),
-            Triple("AVERAGE", formatValue(analytics.powerStats.avgPower.toFloat()), "Power(Watt)"),
+            Triple(context.getString(R.string.gamebar_max), formatValue(analytics.fpsStats.maxFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_min), formatValue(analytics.fpsStats.minFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_average), formatValue(analytics.fpsStats.avgFps.toFloat()), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_sample_1_percent_low), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_sample_0_1_percent_low), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_5_percent_low), formatValue(low5), context.getString(R.string.gamebar_fps)),
+            Triple(context.getString(R.string.gamebar_max), formatValue(maxTemp), context.getString(R.string.gamebar_temperature)),
+            Triple(context.getString(R.string.gamebar_average), formatValue(analytics.powerStats.avgPower.toFloat()), context.getString(R.string.gamebar_power_watt)),
         )
         val colW = rect.width() / 4f
         var rowY = rect.top + 56f
@@ -516,7 +526,7 @@ object FpsRecordImageGenerator {
         }
     }
 
-    private fun drawFooter(canvas: Canvas, series: List<Series>, startY: Float, unit: String, p: Palette) {
+    private fun drawFooter(context: Context, canvas: Canvas, series: List<Series>, startY: Float, unit: String, p: Palette) {
         val values = series.flatMap { it.values }.filterNotNull()
         val maxText = if (values.isEmpty()) "--" else formatValue(values.maxOrNull() ?: 0f) + unit
         val minText = if (values.isEmpty()) "--" else formatValue(values.minOrNull() ?: 0f) + unit
@@ -529,12 +539,13 @@ object FpsRecordImageGenerator {
         }
         val colW = (WIDTH - 2 * PADDING) / 3f
         val y = startY + CHART_HEIGHT + 280f
-        canvas.drawText("MAX: $maxText", PADDING + colW / 2f, y, paint)
-        canvas.drawText("MIN: $minText", PADDING + colW * 1.5f, y, paint)
-        canvas.drawText("AVG: $avgText", PADDING + colW * 2.5f, y, paint)
+        canvas.drawText(context.getString(R.string.gamebar_chart_max_value, maxText), PADDING + colW / 2f, y, paint)
+        canvas.drawText(context.getString(R.string.gamebar_chart_min_value, minText), PADDING + colW * 1.5f, y, paint)
+        canvas.drawText(context.getString(R.string.gamebar_chart_avg_value, avgText), PADDING + colW * 2.5f, y, paint)
     }
 
     private fun drawFixedAxisLineChartCard(
+        context: Context,
         canvas: Canvas,
         title: String,
         series: List<Series>,
@@ -642,10 +653,11 @@ object FpsRecordImageGenerator {
             }
         }
         drawLegend(canvas, series, startY, p)
-        drawFooter(canvas, series, startY, unit, p)
+        drawFooter(context, canvas, series, startY, unit, p)
     }
 
     private fun drawAreaChartCard(
+        context: Context,
         canvas: Canvas,
         title: String,
         values: List<Float>,
@@ -726,10 +738,11 @@ object FpsRecordImageGenerator {
         paint.strokeWidth = 3f
         canvas.drawPath(line, paint)
 
-        drawFooter(canvas, listOf(Series("Frame Time", p.blue, values)), startY, "ms", p)
+        drawFooter(context, canvas, listOf(Series(context.getString(R.string.gamebar_frame_time), p.blue, values)), startY, "ms", p)
     }
 
     private fun drawGpuDualAxisChartCard(
+        context: Context,
         canvas: Canvas,
         title: String,
         rightTitle: String,
@@ -826,14 +839,15 @@ object FpsRecordImageGenerator {
 
         drawLegend(
             canvas,
-            listOf(Series("Frequency(MHz)", p.blue, emptyList()), Series("Usage(%)", p.orange, emptyList())),
+            listOf(Series(context.getString(R.string.gamebar_frequency_mhz), p.blue, emptyList()), Series(context.getString(R.string.gamebar_usage_percent), p.orange, emptyList())),
             startY,
             p
         )
-        drawFooter(canvas, listOf(Series("Frequency", p.blue, freq)), startY, "MHz", p)
+        drawFooter(context, canvas, listOf(Series(context.getString(R.string.gamebar_frequency), p.blue, freq)), startY, "MHz", p)
     }
 
     private fun drawPowerCapacityChartCard(
+        context: Context,
         canvas: Canvas,
         title: String,
         rightTitle: String,
@@ -930,14 +944,15 @@ object FpsRecordImageGenerator {
 
         drawLegend(
             canvas,
-            listOf(Series("Power(W)", p.blue, emptyList()), Series("Capacity(%)", p.orange, emptyList())),
+            listOf(Series(context.getString(R.string.gamebar_power_w), p.blue, emptyList()), Series(context.getString(R.string.gamebar_capacity_percent_legend), p.orange, emptyList())),
             startY,
             p
         )
-        drawFooter(canvas, listOf(Series("Power", p.blue, power)), startY, "W", p)
+        drawFooter(context, canvas, listOf(Series(context.getString(R.string.gamebar_power), p.blue, power)), startY, "W", p)
     }
 
     private fun buildCpuClusterSeries(
+        context: Context,
         cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
         dark: Boolean,
         durationMs: Long,
@@ -945,7 +960,7 @@ object FpsRecordImageGenerator {
         val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
         return groups.mapIndexed { index, cores ->
             Series(
-                label = "Cluster ${index + 1} (${cores.joinToString(" ")})",
+                label = context.getString(R.string.gamebar_cluster_cores, index + 1, cores.joinToString(" ")),
                 color = cpuClusterColor(index, dark),
                 values = ChartTimeline.merge(cores, cpuClockTimeData, durationMs),
             )
@@ -998,27 +1013,27 @@ object FpsRecordImageGenerator {
 
     private fun avg(values: List<Float>): Float = if (values.isEmpty()) 0f else values.average().toFloat()
 
-    private fun rangeTriple(values: List<Float>): String {
+    private fun rangeTriple(context: Context, values: List<Float>): String {
         if (values.isEmpty()) return "--"
         val max = values.maxOrNull() ?: 0f
         val min = values.minOrNull() ?: 0f
         val avg = avg(values)
-        return "Max ${formatValue(max)} / Min ${formatValue(min)} / Avg ${formatValue(avg)}"
+        return context.getString(R.string.gamebar_max_min_avg, formatValue(max), formatValue(min), formatValue(avg))
     }
 
-    private fun buildClusterFreqRows(cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>): List<StatEntry> {
-        if (cpuClockTimeData.isEmpty()) return listOf(StatEntry("Per-cluster Metrics", "N/A", Color.parseColor("#58A6FF")))
+    private fun buildClusterFreqRows(context: Context, cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>): List<StatEntry> {
+        if (cpuClockTimeData.isEmpty()) return listOf(StatEntry(context.getString(R.string.gamebar_per_cluster_metrics), "N/A", Color.parseColor("#58A6FF")))
         val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
-        val labels = listOf("Little", "Mid", "Big")
+        val labels = listOf(context.getString(R.string.gamebar_little), context.getString(R.string.gamebar_mid), context.getString(R.string.gamebar_big))
         return groups.mapIndexed { index, cores ->
             val merged = mergeCoreSeries(cores, cpuClockTimeData).mapNotNull { it }.filter { it > 0f }
             if (merged.isEmpty()) {
-                StatEntry("${labels.getOrElse(index) { "Cluster ${index + 1}" }}", "N/A", Color.parseColor("#58A6FF"))
+                StatEntry("${labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }}", "N/A", Color.parseColor("#58A6FF"))
             } else {
                 val avg = avg(merged)
                 val max = merged.maxOrNull() ?: 0f
                 StatEntry(
-                    "${labels.getOrElse(index) { "Cluster ${index + 1}" }} (Avg / Observed Peak)",
+                    context.getString(R.string.gamebar_avg_observed_peak, labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }),
                     "${formatValue(avg)} MHz / ${formatValue(max)} MHz",
                     Color.parseColor("#58A6FF")
                 )

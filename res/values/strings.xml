@@ -162,4 +162,274 @@
     <string name="fps_record_empty">No FPS record sessions found</string>
     <string name="fps_record_stats_title">Session Summary</string>
 
+    <string name="gamebar_configure_per_app_gamebar">Configure Per-App GameBar</string>
+    <string name="gamebar_basic_current_fps_only">Basic (Current FPS only)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Advanced (Current + 1% + 0.1% Low)</string>
+    <string name="gamebar_new_api_default">New API (Default)</string>
+    <string name="gamebar_legacy_sysfs">Legacy Sysfs</string>
+    <string name="gamebar_every_500ms">Every 500ms</string>
+    <string name="gamebar_every_second">Every second</string>
+    <string name="gamebar_every_2_seconds">Every 2 seconds</string>
+    <string name="gamebar_every_5_seconds">Every 5 seconds</string>
+    <string name="gamebar_full">Full</string>
+    <string name="gamebar_minimal">Minimal</string>
+    <string name="gamebar_side_by_side">Side-by-Side</string>
+    <string name="gamebar_stacked">Stacked</string>
+    <string name="gamebar_no_action">No Action</string>
+    <string name="gamebar_start_stop_fps_logging">Start/Stop FPS Logging</string>
+    <string name="gamebar_length_adjustment_mode">Length Adjustment Mode</string>
+    <string name="gamebar_toggle_full_minimal_format">Toggle Full/Minimal Format</string>
+    <string name="gamebar_open_gamebar_settings">Open GameBar Settings</string>
+    <string name="gamebar_take_screenshot">Take Screenshot</string>
+    <string name="gamebar_start_stop_screen_record">Start/Stop Screen Record</string>
+    <string name="gamebar_load_preset_quick">Load Preset (Quick)</string>
+    <string name="gamebar_0_5_seconds">0.5 seconds</string>
+    <string name="gamebar_1_second">1 second</string>
+    <string name="gamebar_2_seconds">2 seconds</string>
+    <string name="gamebar_3_seconds">3 seconds</string>
+    <string name="gamebar_overlay_features">Overlay Features</string>
+    <string name="gamebar_customization">Customization</string>
+    <string name="gamebar_overlay_features_and_fps_method">Overlay features and FPS method</string>
+    <string name="gamebar_customization_summary">Configure overlay customization, split mode and gesture behavior</string>
+    <string name="gamebar_main_switch">Main Switch</string>
+    <string name="gamebar_enable_gamebar_overlay">Enable GameBar Overlay</string>
+    <string name="gamebar_features">Features</string>
+    <string name="gamebar_stats_methods">Stats &amp; methods</string>
+    <string name="gamebar_ui_style">UI &amp; Style</string>
+    <string name="gamebar_customizations">Customizations</string>
+    <string name="gamebar_records">Records</string>
+    <string name="gamebar_fps_tracking_logs">FPS tracking logs</string>
+    <string name="gamebar_settings">Settings</string>
+    <string name="gamebar_app_configs">App configs</string>
+    <string name="gamebar_fps_overlay">FPS Overlay</string>
+    <string name="gamebar_show_current_fps">Show current FPS</string>
+    <string name="gamebar_fps_display_mode">FPS Display Mode</string>
+    <string name="gamebar_select_fps_method">Select FPS Method</string>
+    <string name="gamebar_estimated_frame_interval">Estimated Frame Interval</string>
+    <string name="gamebar_frame_interval_summary">Estimate average frame interval from sampled FPS; does not measure individual frames</string>
+    <string name="gamebar_device_temperature">Device Temperature</string>
+    <string name="gamebar_show_device_temperature">Show device temperature</string>
+    <string name="gamebar_cpu_usage">CPU Usage</string>
+    <string name="gamebar_show_current_cpu_usage">Show current CPU usage</string>
+    <string name="gamebar_cpu_clock_speeds">CPU Clock Speeds</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Show current CPU clock speeds for each core</string>
+    <string name="gamebar_cpu_temperature">CPU Temperature</string>
+    <string name="gamebar_show_cpu_temperature">Show CPU temperature</string>
+    <string name="gamebar_ram_usage">RAM Usage</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Show current RAM usage in MB</string>
+    <string name="gamebar_ram_frequency">RAM Frequency</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Show current RAM frequency(bus) in GHz</string>
+    <string name="gamebar_ram_temperature">RAM Temperature</string>
+    <string name="gamebar_show_current_ram_temperature">Show current RAM temperature</string>
+    <string name="gamebar_gpu_usage">GPU Usage</string>
+    <string name="gamebar_show_gpu_usage_percentage">Show GPU usage percentage</string>
+    <string name="gamebar_gpu_clock_speed">GPU Clock Speed</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Show current GPU clock frequency</string>
+    <string name="gamebar_gpu_temperature">GPU Temperature</string>
+    <string name="gamebar_show_current_gpu_temperature">Show current GPU temperature</string>
+    <string name="gamebar_text_size">Text Size</string>
+    <string name="gamebar_background_transparency">Background Transparency</string>
+    <string name="gamebar_overlay_background_color">Overlay Background Color</string>
+    <string name="gamebar_overlay_corner_radius">Overlay Corner Radius</string>
+    <string name="gamebar_overlay_padding">Overlay Padding</string>
+    <string name="gamebar_item_spacing">Item Spacing</string>
+    <string name="gamebar_overlay_length">Overlay Length</string>
+    <string name="gamebar_update_interval">Update Interval</string>
+    <string name="gamebar_stat_title_color">Stat Title Color</string>
+    <string name="gamebar_stat_value_color">Stat Value Color</string>
+    <string name="gamebar_overlay_font_style">Overlay Font Style</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Choose custom font for overlay text</string>
+    <string name="gamebar_overlay_format">Overlay Format</string>
+    <string name="gamebar_split_config">Split Config</string>
+    <string name="gamebar_split_mode">Split Mode</string>
+    <string name="gamebar_overlay_gesture_controls">Overlay Gesture Controls</string>
+    <string name="gamebar_enable_single_tap">Enable Single Tap</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Tap once to perform an action</string>
+    <string name="gamebar_single_tap_function">Single Tap Function</string>
+    <string name="gamebar_enable_double_tap">Enable Double Tap</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Double-tap to perform an action</string>
+    <string name="gamebar_double_tap_function">Double Tap Function</string>
+    <string name="gamebar_enable_long_press">Enable Long Press</string>
+    <string name="gamebar_long_press_to_perform_an_action">Long-press to perform an action</string>
+    <string name="gamebar_long_press_function">Long Press Function</string>
+    <string name="gamebar_long_press_duration">Long Press Duration</string>
+    <string name="gamebar_floating_recording_control">Floating Recording Control</string>
+    <string name="gamebar_recording_control_summary">Show draggable play/record control bubble and record without main overlay</string>
+    <string name="gamebar_theme_and_appearance">Theme and Appearance</string>
+    <string name="gamebar_amoled_black_theme">AMOLED Black Theme</string>
+    <string name="gamebar_amoled_theme_summary">Use deeper black surfaces for GameBar cards and pages</string>
+    <string name="gamebar_per_app_gamebar">Per-App GameBar</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Auto-Enable GameBar for Selected Apps</string>
+    <string name="gamebar_auto_enable_summary">If turned on, selected apps will auto-enable GameBar even if the main switch is off</string>
+    <string name="gamebar_configure_apps">Configure Apps</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Choose which apps will auto-enable GameBar</string>
+    <string name="gamebar_launcher_icon">Launcher Icon</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Show or hide GameBar icon in launcher</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">View and manage your saved presets</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Universal real-time performance overlay toolkit for Android devices</string>
+    <string name="gamebar_about_author">Developed by kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Issues</string>
+    <string name="gamebar_support">Support</string>
+    <string name="gamebar_guide">Guide</string>
+    <string name="gamebar_log_started">%1$s GameBar log started</string>
+    <string name="gamebar_log_ended">%1$s GameBar log ended</string>
+    <string name="gamebar_recording_save_failed">Could not save recording. Data retained; free space and retry stopping.</string>
+    <string name="gamebar_select_overlay_font">Select Overlay Font</string>
+    <string name="gamebar_system_default">System Default</string>
+    <string name="gamebar_font_changed_to">Font changed to %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Could not generate graphics</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS Record: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Share FPS graphics</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Battery Temp (°C)</string>
+    <string name="gamebar_battery_temp">Battery Temp</string>
+    <string name="gamebar_estimated_frame_interval_ms">Estimated Frame Interval (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU Usage (%)</string>
+    <string name="gamebar_total">Total</string>
+    <string name="gamebar_cpu_freq_mhz">CPU Freq (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU Temp (°C)</string>
+    <string name="gamebar_temp">Temp</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU Frequency (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Usage(%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU Temp (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM Usage (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM Frequency (MHz)</string>
+    <string name="gamebar_ram_freq">RAM Freq</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM Temp (°C)</string>
+    <string name="gamebar_ram_temp">RAM Temp</string>
+    <string name="gamebar_power_w">Power(W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Capacity %</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Battery Level (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Capacity(%)</string>
+    <string name="gamebar_fps_metrics">FPS METRICS</string>
+    <string name="gamebar_avg_fps">Avg FPS</string>
+    <string name="gamebar_min_fps">Min FPS</string>
+    <string name="gamebar_max_fps">Max FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Sample 1% Low FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Sample 0.1% Low FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">5% Low FPS</string>
+    <string name="gamebar_fps_variance">FPS Variance</string>
+    <string name="gamebar_fps_std_deviation">FPS Std Deviation</string>
+    <string name="gamebar_smoothness">Smoothness</string>
+    <string name="gamebar_frame_interval_section">ESTIMATED FRAME INTERVAL (ms)</string>
+    <string name="gamebar_avg_sample_interval">Avg Sample Interval</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">1% High Sample Interval</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">0.1% High Sample Interval</string>
+    <string name="gamebar_sample_interval_variance">Sample Interval Variance</string>
+    <string name="gamebar_sample_interval_std_deviation">Sample Interval Std Deviation</string>
+    <string name="gamebar_cpu_metrics">CPU METRICS</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Total CPU Usage (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU Temperature (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Device Temp (Battery °C)</string>
+    <string name="gamebar_gpu_metrics">GPU METRICS</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU Usage (%)</string>
+    <string name="gamebar_samples_at_session_peak">Samples at Session Peak</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU Temperature (°C)</string>
+    <string name="gamebar_ram_memory_metrics">RAM / MEMORY METRICS</string>
+    <string name="gamebar_power_metrics">POWER METRICS</string>
+    <string name="gamebar_total_power_consumption">Total Power Consumption</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Total Battery % Dropped</string>
+    <string name="gamebar_average_power_consumption">Average Power Consumption</string>
+    <string name="gamebar_battery_drain_rate">Battery Drain Rate</string>
+    <string name="gamebar_res">Res: %1$s</string>
+    <string name="gamebar_max">MAX</string>
+    <string name="gamebar_min">MIN</string>
+    <string name="gamebar_average">AVERAGE</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">SAMPLE 1% LOW</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">SAMPLE 0.1% LOW</string>
+    <string name="gamebar_5_percent_low" formatted="false">5% LOW</string>
+    <string name="gamebar_temperature">Temperature</string>
+    <string name="gamebar_power_watt">Power(Watt)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">MAX: %1$s</string>
+    <string name="gamebar_chart_min_value">MIN: %1$s</string>
+    <string name="gamebar_chart_avg_value">AVG: %1$s</string>
+    <string name="gamebar_frame_time">Frame Time</string>
+    <string name="gamebar_frequency_mhz">Frequency(MHz)</string>
+    <string name="gamebar_frequency">Frequency</string>
+    <string name="gamebar_power">Power</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Cluster %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max %1$s / Min %2$s / Avg %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Per-cluster Metrics</string>
+    <string name="gamebar_little">Little</string>
+    <string name="gamebar_mid">Mid</string>
+    <string name="gamebar_big">Big</string>
+    <string name="gamebar_cluster_number">Cluster %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (Avg / Observed Peak)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Open your game first, then start recording</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Previous recording is still being saved</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Recording stopped (app minimized/switched)</string>
+    <string name="gamebar_quick_load_preset">Quick Load Preset</string>
+    <string name="gamebar_close">✕ Close</string>
+    <string name="gamebar_created">Created: %1$s</string>
+    <string name="gamebar_loaded">Loaded: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">No saved presets\n\nCreate presets in\nGameBar Settings</string>
+    <string name="gamebar_search_sessions">Search sessions</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Power: %1$s   Time: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">AVG FPS</string>
+    <string name="gamebar_recording_unreadable">This recording has no usable FPS data or could not be read.</string>
+    <string name="gamebar_back_to_recordings">Back to recordings</string>
+    <string name="gamebar_session_csv_saved">Session CSV saved</string>
+    <string name="gamebar_failed_to_save_csv">Failed to save CSV</string>
+    <string name="gamebar_share_options">Share options</string>
+    <string name="gamebar_share_session_log_csv">Share Session Log (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Share Graphics Charts (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Share Graphics Stats (PNG)</string>
+    <string name="gamebar_save_options">Save options</string>
+    <string name="gamebar_save_as_csv">Save as CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Save Graphics Charts (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Graphics saved to Downloads</string>
+    <string name="gamebar_failed_to_save_graphics">Failed to save graphics</string>
+    <string name="gamebar_save_graphics_stats_png">Save Graphics Stats (PNG)</string>
+    <string name="gamebar_description">Description</string>
+    <string name="gamebar_charts">Charts</string>
+    <string name="gamebar_detailed_stats">Detailed Stats</string>
+    <string name="gamebar_app_ram_usage_mb">App RAM Usage (MB)</string>
+    <string name="gamebar_app_ram">App RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS Standard Deviation</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s Cluster</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (Avg / Observed Peak Freq)</string>
+    <string name="gamebar_no_data">No data</string>
+    <string name="gamebar_cluster_core_range">Cluster %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Session log is not readable</string>
+    <string name="gamebar_session_log_share_subject">FPS Session Log</string>
+    <string name="gamebar_session_log_share_text">FPS session log: %1$s</string>
+    <string name="gamebar_share_session_log">Share session log</string>
+    <string name="gamebar_failed_to_share_session_log">Failed to share session log</string>
+    <string name="gamebar_length_edit_mode_enabled">Length edit mode enabled</string>
+    <string name="gamebar_length_edit_mode_disabled">Length edit mode disabled</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Overlay width: %1$sdp (edit mode active)</string>
+    <string name="gamebar_collecting">Collecting...</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Sample 1%% Low: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Sample 0.1%% Low: %1$s</string>
+    <string name="gamebar_est_interval">Est. Interval</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU Temp</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU Freq</string>
+    <string name="gamebar_gpu_temp">GPU Temp</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU Freq "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS Stats "</string>
+    <string name="gamebar_gamebar_preset">GameBar Preset: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Home</string>
+    <string name="gamebar_nav_fps_record">FPS Record</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (Default)"</string>
+    <string name="gamebar_reset_to_default">Reset to default</string>
+    <string name="gamebar_reset">Reset</string>
+    <string name="gamebar_search_fonts">Search fonts...</string>
+    <string name="gamebar_font_name">Font Name</string>
 </resources>

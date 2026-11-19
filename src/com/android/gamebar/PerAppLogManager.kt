@@ -165,9 +165,9 @@ class PerAppLogManager private constructor() {
                     try {
                         val appInfo = pm.getApplicationInfo(packageName, 0)
                         val appName = pm.getApplicationLabel(appInfo).toString()
-                        android.widget.Toast.makeText(it, "$appName GameBar log started", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(it, it.getString(R.string.gamebar_log_started, appName), android.widget.Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
-                        android.widget.Toast.makeText(it, "$packageName GameBar log started", android.widget.Toast.LENGTH_SHORT).show()
+                        android.widget.Toast.makeText(it, it.getString(R.string.gamebar_log_started, packageName), android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
@@ -202,9 +202,9 @@ class PerAppLogManager private constructor() {
                             try {
                                 val appInfo = pm.getApplicationInfo(packageName, 0)
                                 val appName = pm.getApplicationLabel(appInfo).toString()
-                                android.widget.Toast.makeText(it, "$appName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(it, it.getString(R.string.gamebar_log_ended, appName), android.widget.Toast.LENGTH_SHORT).show()
                             } catch (e: Exception) {
-                                android.widget.Toast.makeText(it, "$packageName GameBar log ended", android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(it, it.getString(R.string.gamebar_log_ended, packageName), android.widget.Toast.LENGTH_SHORT).show()
                             }
                         }
                     } catch (e: Exception) {
@@ -273,7 +273,7 @@ class PerAppLogManager private constructor() {
         handler.post {
             android.app.ActivityThread.currentApplication()?.let {
                 android.widget.Toast.makeText(it,
-                    "Could not save recording. Data retained; free space and retry stopping.",
+                    it.getString(R.string.gamebar_recording_save_failed),
                     android.widget.Toast.LENGTH_LONG).show()
             }
         }

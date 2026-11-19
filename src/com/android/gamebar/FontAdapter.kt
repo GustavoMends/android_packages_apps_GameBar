@@ -51,7 +51,7 @@ class FontAdapter(
         val fontItem = fonts[position]
         
         holder.fontName.text = fontItem.displayName
-        holder.fontPreview.text = "AaBbCc 123"
+        holder.fontPreview.text = holder.fontPreview.context.getString(R.string.gamebar_aabbcc_123)
         holder.radioButton.isChecked = (fontItem.path == selectedPath)
 
         // Apply the font to preview
