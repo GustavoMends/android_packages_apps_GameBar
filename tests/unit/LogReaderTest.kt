@@ -29,3 +29,48 @@ fun testLogReaderTimestamps() {
         directory.deleteRecursively()
     }
 }
+
+fun testLogReaderSampleLows() {
+    val directory = Files.createTempDirectory("gamebar-reader-lows").toFile()
+    val previous = Locale.getDefault()
+    try {
+        for (locale in listOf(Locale.US, Locale.forLanguageTag("pt-BR"))) {
+            Locale.setDefault(locale)
+            for (count in listOf(99, 100, 999, 1000, 10001)) {
+                val file = java.io.File(directory, "com.game_GameBar_log_1080x2400_session.csv")
+                val invalid = listOf("N/A", "", "-", "-1", "NaN", "Infinity", "-Infinity",
+                    "1e309", "invalid60")
+                val start = LogTime.parse("2026-11-24 12:00:00.000")!!
+                fun row(index: Int, fps: String, time: String = LogTime.format(start + index * 1500L)) =
+                    CsvCodec.encode(listOf(time, "com.game", fps))
+                // Includes zero, quoted decimal commas and scientific notation. All
+                // are complete numeric fields, regardless of the device locale.
+                val accepted = List(count) { index ->
+                    row(index, when (index) { 0 -> "0"; 1 -> "59,5"; else -> "6e1" })
+                }
+                val rejected = invalid.mapIndexed { index, fps -> row(count + index, fps) } +
+                    listOf(row(count + invalid.size, "60", "invalid timestamp"),
+                        "\"unterminated", "too,few")
+                file.writeText((listOf("DateTime,PackageName,FPS") + accepted + rejected)
+                    .joinToString("\n", postfix = "\n"))
+                val result = PerAppLogReader().analyzeLogFile(file.absolutePath)!!
+                check(result.fpsTimeData.size == count)
+                check(result.fpsTimeData.first().second == 0.0)
+                check(result.fpsTimeData[1].second == 59.5)
+                check(result.fpsTimeData[2].second == 60.0)
+                check(result.fpsTimeData.last().first == (count - 1) * 1500L)
+                val values = result.fpsTimeData.map { it.second }
+                check(result.fpsStats.avgFps == values.average())
+                val low1 = SampleStatistics.low(values, 0.01)
+                val low01 = SampleStatistics.low(values, 0.001)
+                check(result.fpsStats.fps1PercentLow.let { it == low1 || it.isNaN() && low1.isNaN() })
+                check(result.fpsStats.fps0_1PercentLow.let { it == low01 || it.isNaN() && low01.isNaN() })
+                check(result.fpsStats.fps1PercentLow.isNaN() == (count < 100))
+                check(result.fpsStats.fps0_1PercentLow.isNaN() == (count < 1000))
+            }
+        }
+    } finally {
+        Locale.setDefault(previous)
+        directory.deleteRecursively()
+    }
+}

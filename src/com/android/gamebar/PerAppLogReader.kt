@@ -190,7 +190,7 @@ class PerAppLogReader {
                             // Extract FPS
                             val fpsStr = columns[COL_FPS].trim()
                             if (fpsStr.isNotEmpty() && fpsStr != "N/A" && fpsStr != "-") {
-                                val fps = parseNumericValue(fpsStr)
+                                val fps = fpsStr.replace(",", ".").toDoubleOrNull()
                                 if (fps != null && fps.isFinite() && fps >= 0) {
                                     fpsValues.add(fps)
                                     

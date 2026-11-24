@@ -10,6 +10,7 @@ fun main() {
     testFpsMeterLifecycle()
     testFpsReading()
     testLogReaderTimestamps()
+    testLogReaderSampleLows()
     testLogTime()
     testPresetDefaults()
     testPresetValidation()
