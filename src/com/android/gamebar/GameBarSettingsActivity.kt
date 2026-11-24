@@ -12,12 +12,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.fragment.app.FragmentActivity
 import com.android.gamebar.ui.theme.GameBarComposeTheme
 
-class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpicker.ColorPickerDialogListener {
+class GameBarSettingsActivity : ComponentActivity() {
 
     companion object {
         private const val OVERLAY_PERMISSION_REQUEST_CODE = 1234
@@ -72,22 +72,6 @@ class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpic
             }
         }
     }
-
-    override fun onColorSelected(dialogId: Int, color: Int) {
-        val key = when (dialogId) {
-            1001 -> "game_bar_background_color"
-            1002 -> "game_bar_title_color"
-            1003 -> "game_bar_value_color"
-            else -> return
-        }
-        val editor = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
-            .edit().putInt(key, color)
-        if (dialogId == 1001) editor.putInt("game_bar_background_alpha", android.graphics.Color.alpha(color))
-        editor.apply()
-        if (GameBar.isInstanceCreated()) GameBar.getInstance(this).applyPreferences()
-    }
-
-    override fun onDialogDismissed(dialogId: Int) = Unit
 
     private fun setLauncherIconEnabled(enabled: Boolean) {
         val componentName = ComponentName(this, LAUNCHER_ALIAS_NAME)

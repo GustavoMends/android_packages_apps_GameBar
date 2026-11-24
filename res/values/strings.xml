@@ -27,11 +27,7 @@
     <string name="game_bar_user_guide_url">https://github.com/kenway214/packages_apps_GameBar/blob/main/GAMEBAR_USER_GUIDE.md</string>
 
     <!-- ColorPicker -->
-    <string name="gamebar_default_title">Select a color</string>
     <string name="gamebar_presets">Presets</string>
-    <string name="gamebar_custom">Custom</string>
-    <string name="gamebar_select">Select</string>
-    <string name="gamebar_transparency">Transparency</string>
 
     <!-- Toast Messages - Overlay -->
     <string name="toast_overlay_format">Overlay format: %s</string>
@@ -431,7 +427,6 @@
     <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
     <string name="gamebar_default">" (Default)"</string>
     <string name="gamebar_reset_to_default">Reset to default</string>
-    <string name="gamebar_reset">Reset</string>
     <string name="gamebar_search_fonts">Search fonts</string>
     <string name="gamebar_font_name">Font name</string>
     <string name="gamebar_fps_low_insufficient_samples">Sampled FPS lows require %1$d valid samples for 1%% and %2$d for 0.1%%. This recording has %3$d. Unavailable readings do not count.</string>
