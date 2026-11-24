@@ -7,12 +7,14 @@ package com.android.gamebar
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -51,6 +53,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -66,11 +69,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.fragment.app.FragmentActivity
 import androidx.preference.PreferenceManager
-import com.android.gamebar.colorpicker.ColorPickerDialog
-import com.android.gamebar.colorpicker.ColorShape
 import com.android.gamebar.model.GameBarTab
+import com.android.gamebar.ui.components.ExpressiveColorPickerDialog
 import com.android.gamebar.ui.components.SelectOption
 import com.android.gamebar.ui.components.SettingsActionRow
 import com.android.gamebar.ui.components.SettingsCustomSliderRow
@@ -79,6 +80,19 @@ import com.android.gamebar.ui.components.SettingsSelectRow
 import com.android.gamebar.ui.components.SettingsSwitchRow
 import com.android.gamebar.ui.theme.UiStyleController
 import java.io.File
+
+private fun colorLabel(color: Int) = String.format("#%08X", color)
+
+private enum class OverlayColorTarget(
+    val preferenceKey: String,
+    @StringRes val titleRes: Int,
+) {
+    BACKGROUND("game_bar_background_color", R.string.gamebar_overlay_background_color),
+    TITLE("game_bar_title_color", R.string.gamebar_stat_title_color),
+    VALUE("game_bar_value_color", R.string.gamebar_stat_value_color);
+
+    val defaultColor: Int get() = PresetValues.defaults.getValue(preferenceKey) as Int
+}
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
@@ -188,14 +202,21 @@ fun GameBarSettingsScreen(
 
     var textSize by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_text_size", 15)) }
     var bgAlpha by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_background_alpha", 255)) }
-    var bgColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_background_color", 0xFF0D1117.toInt())) }
+    val bgColor = remember(preferenceRevision) {
+        prefs.getInt(OverlayColorTarget.BACKGROUND.preferenceKey, OverlayColorTarget.BACKGROUND.defaultColor)
+    }
+    val currentBackgroundColor = (bgColor and 0x00FFFFFF) or (bgAlpha shl 24)
     var cornerRadius by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_corner_radius", 30)) }
     var paddingValue by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_padding", 4)) }
     var itemSpacing by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_item_spacing", 8)) }
     var overlayWidthDp by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_overlay_width_dp", 280)) }
     var updateInterval by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_update_interval", "1000") ?: "1000") }
-    var titleColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_title_color", 0xFF9FCEDE.toInt())) }
-    var valueColor by remember(preferenceRevision) { mutableStateOf(prefs.getInt("game_bar_value_color", 0xFFFFB347.toInt())) }
+    val titleColor = remember(preferenceRevision) {
+        prefs.getInt(OverlayColorTarget.TITLE.preferenceKey, OverlayColorTarget.TITLE.defaultColor)
+    }
+    val valueColor = remember(preferenceRevision) {
+        prefs.getInt(OverlayColorTarget.VALUE.preferenceKey, OverlayColorTarget.VALUE.defaultColor)
+    }
     var overlayFormat by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_format", "full") ?: "full") }
     var splitMode by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_split_mode", "side_by_side") ?: "side_by_side") }
 
@@ -248,21 +269,12 @@ fun GameBarSettingsScreen(
             option
         }
     }
-    fun colorLabel(color: Int): String = String.format("#%08X", color)
-    fun openColorPicker(dialogId: Int, currentColor: Int, showAlpha: Boolean) {
-        val activity = context as? FragmentActivity ?: return
-        val picker = ColorPickerDialog.newBuilder()
-            .setDialogId(dialogId)
-            .setDialogType(ColorPickerDialog.TYPE_CUSTOM)
-            .setDialogTitle(R.string.gamebar_default_title)
-            .setColorShape(ColorShape.CIRCLE)
-            .setAllowPresets(true)
-            .setAllowCustom(true)
-            .setShowAlphaSlider(showAlpha)
-            .setShowColorShades(true)
-            .setColor(currentColor)
-            .create()
-        picker.show(activity.supportFragmentManager, "gamebar-color-$dialogId")
+    var activeColorPicker by rememberSaveable { mutableStateOf<OverlayColorTarget?>(null) }
+    var initialPickerColor by rememberSaveable { mutableStateOf(0) }
+
+    fun openColorPicker(target: OverlayColorTarget, currentColor: Int) {
+        initialPickerColor = currentColor
+        activeColorPicker = target
     }
 
     val onNavigateBack = {
@@ -418,8 +430,8 @@ fun GameBarSettingsScreen(
                             SettingsSectionCard(title = context.getString(R.string.gamebar_customization)) {
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_text_size), textSize, 5, 50, defaultValue = 15) { textSize = it; putInt("game_bar_text_size", it); applyPrefs() }
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_background_transparency), bgAlpha, 0, 255, defaultValue = 255) { bgAlpha = it; putInt("game_bar_background_alpha", it); applyPrefs() }
-                                SettingsActionRow(context.getString(R.string.gamebar_overlay_background_color), colorLabel(bgColor)) {
-                                    openColorPicker(dialogId = 1001, currentColor = (bgColor and 0x00FFFFFF) or (bgAlpha shl 24), showAlpha = true)
+                                SettingsActionRow(context.getString(R.string.gamebar_overlay_background_color), colorLabel(currentBackgroundColor)) {
+                                    openColorPicker(OverlayColorTarget.BACKGROUND, currentBackgroundColor)
                                 }
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_overlay_corner_radius), cornerRadius, 0, 100, defaultValue = 30) { cornerRadius = it; putInt("game_bar_corner_radius", it); applyPrefs() }
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_overlay_padding), paddingValue, 0, 64, defaultValue = 4) { paddingValue = it; putInt("game_bar_padding", it); applyPrefs() }
@@ -431,10 +443,10 @@ fun GameBarSettingsScreen(
                                 }
                                 SettingsSelectRow(context.getString(R.string.gamebar_update_interval), updateInterval, intervalOptions) { updateInterval = it; putString("game_bar_update_interval", it); applyPrefs() }
                                 SettingsActionRow(context.getString(R.string.gamebar_stat_title_color), colorLabel(titleColor)) {
-                                    openColorPicker(dialogId = 1002, currentColor = titleColor, showAlpha = false)
+                                    openColorPicker(OverlayColorTarget.TITLE, titleColor)
                                 }
                                 SettingsActionRow(context.getString(R.string.gamebar_stat_value_color), colorLabel(valueColor)) {
-                                    openColorPicker(dialogId = 1003, currentColor = valueColor, showAlpha = false)
+                                    openColorPicker(OverlayColorTarget.VALUE, valueColor)
                                 }
                                 SettingsActionRow(context.getString(R.string.gamebar_overlay_font_style), context.getString(R.string.gamebar_choose_custom_font_for_overlay_text), onOpenFontSelector)
                             }
@@ -526,6 +538,26 @@ fun GameBarSettingsScreen(
                     }
                 }
             }
+        }
+    }
+
+    activeColorPicker?.let { target ->
+        key(target) {
+            val showAlpha = target == OverlayColorTarget.BACKGROUND
+            ExpressiveColorPickerDialog(
+                title = stringResource(target.titleRes),
+                initialColor = initialPickerColor,
+                defaultColor = target.defaultColor,
+                showAlpha = showAlpha,
+                onDismiss = { activeColorPicker = null },
+                onApply = { color ->
+                    val editor = prefs.edit().putInt(target.preferenceKey, color)
+                    if (showAlpha) editor.putInt("game_bar_background_alpha", Color.alpha(color))
+                    editor.apply()
+                    applyPrefs()
+                    activeColorPicker = null
+                },
+            )
         }
     }
 
