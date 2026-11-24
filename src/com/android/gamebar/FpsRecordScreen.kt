@@ -279,7 +279,7 @@ private fun FpsRecordSessionRow(
 
     val avgFps = if (session.avgFps > 0f) formatValue(session.avgFps) else "--"
     val power = if (session.avgPower > 0f) "${formatValue(session.avgPower)}W" else "--"
-    val subTextColor = Color(0xFF8B949E)
+    val subTextColor = MaterialTheme.colorScheme.onSurfaceVariant
 
     ElevatedCard(
         modifier = Modifier.fillMaxWidth().clickable { onOpen() },
@@ -1273,7 +1273,7 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
             sections.forEach { (sectionTitle, rows) ->
                 Text(
                     text = sectionTitle,
-                    color = Color(0xFF8B949E),
+                    color = MaterialTheme.colorScheme.primary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -1303,11 +1303,14 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
 }
 
 @Composable
-private fun toneColor(tone: MetricTone): Color = when (tone) {
-    MetricTone.GOOD -> Color(0xFF3FB950)
-    MetricTone.WARN -> Color(0xFFFFB347)
-    MetricTone.BAD -> Color(0xFFFF6B6B)
-    MetricTone.NEUTRAL -> Color(0xFF58A6FF)
+private fun toneColor(tone: MetricTone): Color {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    return when (tone) {
+        MetricTone.GOOD -> if (isDark) Color(0xFF3FB950) else Color(0xFF1B873F)
+        MetricTone.WARN -> if (isDark) Color(0xFFFFB347) else Color(0xFFB54D00)
+        MetricTone.BAD -> if (isDark) Color(0xFFFF6B6B) else Color(0xFFD32F2F)
+        MetricTone.NEUTRAL -> if (isDark) Color(0xFF58A6FF) else Color(0xFF0969DA)
+    }
 }
 
 private fun variance(values: List<Float>): Float {
@@ -1424,9 +1427,9 @@ private fun LineChartCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(title, color = Color(0xFF8B949E), fontWeight = FontWeight.SemiBold)
+                Text(title, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                 if (!rightTitle.isNullOrBlank()) {
-                    Text(rightTitle, color = Color(0xFF8B949E), fontSize = 12.sp)
+                    Text(rightTitle, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                 }
             }
             Box(
@@ -1465,7 +1468,7 @@ private fun LineChart(
     val samplesCount = series.maxOfOrNull { it.values.size } ?: 0
     if (samplesCount == 0) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
@@ -1590,7 +1593,7 @@ private fun ChartLegend(series: List<ChartSeries>) {
                     modifier = Modifier.size(8.dp).background(s.color, CircleShape)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(s.label, color = Color(0xFF8B949E), fontSize = 11.sp)
+                Text(s.label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
             }
         }
     }
@@ -1613,7 +1616,7 @@ private fun ChartFooterRow(stats: ChartFooter) {
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        val textColor = Color(0xFF8B949E)
+        val textColor = MaterialTheme.colorScheme.onSurfaceVariant
         Text(context.getString(R.string.gamebar_chart_max_value, maxText), color = textColor, fontSize = 12.sp)
         Text(context.getString(R.string.gamebar_chart_min_value, minText), color = textColor, fontSize = 12.sp)
         Text(context.getString(R.string.gamebar_chart_avg_value, avgText), color = textColor, fontSize = 12.sp)
@@ -2058,7 +2061,7 @@ private fun AreaChart(
     val points = values.filterNotNull()
     if (points.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
@@ -2154,7 +2157,7 @@ private fun FixedAxisLineChart(
     val samplesCount = series.maxOfOrNull { it.values.size } ?: 0
     if (samplesCount == 0) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text(context.getString(R.string.gamebar_no_data), color = Color(0xFF8B949E))
+            Text(context.getString(R.string.gamebar_no_data), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
