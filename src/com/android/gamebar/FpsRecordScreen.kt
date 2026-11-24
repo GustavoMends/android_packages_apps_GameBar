@@ -420,7 +420,7 @@ private fun FpsRecordDetailScreen(
         buildCpuClusterSeries(context, analytics.cpuClockTimeData, isDark, analytics.durationMs())
     }
 
-    val subTextColor = Color(0xFF8B949E)
+    val subTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     val iconBitmap = remember(session.packageName) {
         runCatching { context.packageManager.getApplicationIcon(session.packageName).toBitmap() }.getOrNull()
     }
@@ -1124,20 +1124,20 @@ private fun SummaryStatTile(
     ) {
         Text(
             text = stat.label,
-            color = Color(0xFF8B949E),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 11.sp,
             fontWeight = FontWeight.Medium,
         )
         Text(
             text = stat.value,
-            color = Color(0xFFE6EDF3),
+            color = MaterialTheme.colorScheme.onSurface,
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
         )
         Text(
             text = stat.unit,
-            color = Color(0xFF8B949E),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 10.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
