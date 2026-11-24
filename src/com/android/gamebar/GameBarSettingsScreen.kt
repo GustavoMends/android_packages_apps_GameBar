@@ -10,60 +10,67 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.preference.PreferenceManager
 import com.android.gamebar.colorpicker.ColorPickerDialog
-import com.android.gamebar.colorpicker.ColorPickerDialogListener
 import com.android.gamebar.colorpicker.ColorShape
-import com.android.gamebar.ui.components.GameBarFloatingBottomNavBar
-import com.android.gamebar.ui.components.GameBarLottieCard
-import com.android.gamebar.ui.components.GameBarNavTab
-import com.android.gamebar.ui.components.HeaderCard
-import com.android.gamebar.ui.components.HomeMenuCard
+import com.android.gamebar.model.GameBarTab
 import com.android.gamebar.ui.components.SelectOption
 import com.android.gamebar.ui.components.SettingsActionRow
 import com.android.gamebar.ui.components.SettingsCustomSliderRow
@@ -74,7 +81,9 @@ import com.android.gamebar.ui.theme.UiStyleController
 import java.io.File
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun GameBarSettingsScreen(
+    onBack: () -> Unit,
     onOpenPerAppConfig: () -> Unit,
     onOpenFpsRecord: () -> Unit,
     onOpenFontSelector: () -> Unit,
@@ -86,7 +95,7 @@ fun GameBarSettingsScreen(
     val amoledBlackEnabled by UiStyleController.amoledBlackEnabled.collectAsState()
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
     val presetManager = remember { PresetManager.getInstance(context) }
-    var selectedTab by remember { mutableStateOf(GameBarNavTab.HOME) }
+    var selectedTab by rememberSaveable { mutableStateOf(GameBarTab.GENERAL) }
     var preferenceRevision by remember { mutableStateOf(0) }
 
     fun putBoolean(key: String, value: Boolean) = prefs.edit().putBoolean(key, value).apply()
@@ -112,9 +121,9 @@ fun GameBarSettingsScreen(
         }
     }
 
-    var showSavePresetDialog by remember { mutableStateOf(false) }
-    var savePresetName by remember { mutableStateOf("") }
-    var showResetDefaultsDialog by remember { mutableStateOf(false) }
+    var showSavePresetDialog by rememberSaveable { mutableStateOf(false) }
+    var savePresetName by rememberSaveable { mutableStateOf("") }
+    var showResetDefaultsDialog by rememberSaveable { mutableStateOf(false) }
     var fpsRecordControlEnabled by remember {
         mutableStateOf(prefs.getBoolean("game_bar_fps_record_control_enabled", false))
     }
@@ -247,45 +256,61 @@ fun GameBarSettingsScreen(
         picker.show(activity.supportFragmentManager, "gamebar-color-$dialogId")
     }
 
-    val pageTitle = when (selectedTab) {
-        GameBarNavTab.HOME -> stringResource(R.string.game_bar_title)
-        GameBarNavTab.FEATURES -> context.getString(R.string.gamebar_overlay_features)
-        GameBarNavTab.CUSTOMIZATION -> context.getString(R.string.gamebar_customization)
-        GameBarNavTab.FPS_RECORD -> stringResource(R.string.fps_record_title)
-        GameBarNavTab.PRESETS -> stringResource(R.string.preset_category_title)
+    val onNavigateBack = {
+        if (selectedTab == GameBarTab.GENERAL) onBack() else selectedTab = GameBarTab.GENERAL
     }
-    val pageSummary = when (selectedTab) {
-        GameBarNavTab.HOME -> stringResource(R.string.game_bar_summary)
-        GameBarNavTab.FEATURES -> context.getString(R.string.gamebar_overlay_features_and_fps_method)
-        GameBarNavTab.CUSTOMIZATION -> context.getString(R.string.gamebar_customization_summary)
-        GameBarNavTab.FPS_RECORD -> stringResource(R.string.fps_record_summary)
-        GameBarNavTab.PRESETS -> stringResource(R.string.preset_category_summary)
-    }
+    BackHandler(enabled = selectedTab != GameBarTab.GENERAL, onBack = onNavigateBack)
 
-    Scaffold(containerColor = MaterialTheme.colorScheme.surface) { scaffoldPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            MaterialTheme.colorScheme.surface,
-                            MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f)
-                        )
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val tabState = rememberSaveableStateHolder()
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        contentWindowInsets = WindowInsets.safeDrawing,
+        containerColor = MaterialTheme.colorScheme.surface,
+        topBar = {
+            LargeTopAppBar(
+                title = {
+                    Text(
+                        stringResource(selectedTab.headingRes),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                )
-                .padding(scaffoldPadding)
-        ) {
+                },
+                navigationIcon = {
+                    FilledTonalIconButton(onClick = onNavigateBack) {
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.gamebar_navigate_back))
+                    }
+                },
+                scrollBehavior = scrollBehavior,
+            )
+        },
+        bottomBar = {
+            NavigationBar {
+                GameBarTab.entries.forEach { tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == tab,
+                        onClick = { selectedTab = tab },
+                        icon = { Icon(painterResource(tab.iconRes), contentDescription = null) },
+                        label = { Text(stringResource(tab.titleRes), maxLines = 2) },
+                    )
+                }
+            }
+        },
+    ) { scaffoldPadding ->
+        tabState.SaveableStateProvider(selectedTab.name) {
             LazyColumn(
-                contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 12.dp, bottom = 110.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(scaffoldPadding)
+                    .consumeWindowInsets(scaffoldPadding),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                item { HeaderCard(pageTitle, pageSummary) }
                 when (selectedTab) {
-                    GameBarNavTab.HOME -> {
-                        item { GameBarLottieCard() }
+                    GameBarTab.GENERAL -> {
                         item {
-                            SettingsSectionCard(title = context.getString(R.string.gamebar_main_switch), showHeader = false) {
+                            SettingsSectionCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
                                 SettingsSwitchRow(
                                     title = context.getString(R.string.gamebar_enable_gamebar_overlay),
                                     summary = stringResource(R.string.game_bar_summary),
@@ -321,58 +346,40 @@ fun GameBarSettingsScreen(
                             }
                         }
                         item {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(14.dp)
-                            ) {
-                                Box(modifier = Modifier.weight(1f)) {
-                                    HomeMenuCard(
-                                        title = context.getString(R.string.gamebar_features),
-                                        summary = context.getString(R.string.gamebar_stats_methods),
-                                        iconRes = GameBarNavTab.FEATURES.iconRes
-                                    ) {
-                                        selectedTab = GameBarNavTab.FEATURES
-                                    }
+                            SettingsSectionCard(title = stringResource(R.string.gamebar_split_config)) {
+                                SettingsSelectRow(stringResource(R.string.gamebar_overlay_format), overlayFormat, overlayFormatOptions) {
+                                    overlayFormat = it
+                                    putString("game_bar_format", it)
+                                    applyPrefs()
                                 }
-                                Box(modifier = Modifier.weight(1f)) {
-                                    HomeMenuCard(
-                                        title = context.getString(R.string.gamebar_ui_style),
-                                        summary = context.getString(R.string.gamebar_customizations),
-                                        iconRes = GameBarNavTab.CUSTOMIZATION.iconRes
-                                    ) {
-                                        selectedTab = GameBarNavTab.CUSTOMIZATION
-                                    }
+                                SettingsSelectRow(stringResource(R.string.gamebar_split_mode), splitMode, splitModeOptions) {
+                                    splitMode = it
+                                    putString("game_bar_split_mode", it)
+                                    applyPrefs()
                                 }
                             }
                         }
                         item {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(14.dp)
-                            ) {
-                                Box(modifier = Modifier.weight(1f)) {
-                                    HomeMenuCard(
-                                        title = context.getString(R.string.gamebar_records),
-                                        summary = context.getString(R.string.gamebar_fps_tracking_logs),
-                                        iconRes = GameBarNavTab.FPS_RECORD.iconRes
-                                    ) {
-                                        selectedTab = GameBarNavTab.FPS_RECORD
+                            SettingsSectionCard(title = stringResource(R.string.fps_record_title)) {
+                                SettingsSwitchRow(
+                                    context.getString(R.string.gamebar_floating_recording_control),
+                                    context.getString(R.string.gamebar_recording_control_summary),
+                                    fpsRecordControlEnabled
+                                ) { enabled ->
+                                    fpsRecordControlEnabled = enabled
+                                    putBoolean("game_bar_fps_record_control_enabled", enabled)
+                                    val svcIntent = Intent(context, FpsRecordControlOverlayService::class.java).apply {
+                                        action = FpsRecordControlOverlayService.ACTION_SET_ENABLED
+                                        putExtra(FpsRecordControlOverlayService.EXTRA_ENABLED, enabled)
                                     }
+                                    context.startService(svcIntent)
                                 }
-                                Box(modifier = Modifier.weight(1f)) {
-                                    HomeMenuCard(
-                                        title = context.getString(R.string.gamebar_settings),
-                                        summary = context.getString(R.string.gamebar_app_configs),
-                                        iconRes = GameBarNavTab.PRESETS.iconRes
-                                    ) {
-                                        selectedTab = GameBarNavTab.PRESETS
-                                    }
-                                }
+                                SettingsActionRow(stringResource(R.string.fps_record_title), stringResource(R.string.fps_record_summary), onOpenFpsRecord)
                             }
                         }
                     }
 
-                    GameBarNavTab.FEATURES -> {
+                    GameBarTab.MONITORS -> {
                         item {
                             SettingsSectionCard(title = context.getString(R.string.gamebar_overlay_features)) {
                                 SettingsSwitchRow(context.getString(R.string.gamebar_fps_overlay), context.getString(R.string.gamebar_show_current_fps), fpsEnable) { fpsEnable = it; putBoolean("game_bar_fps_enable", it); applyPrefs() }
@@ -397,7 +404,7 @@ fun GameBarSettingsScreen(
                         }
                     }
 
-                    GameBarNavTab.CUSTOMIZATION -> {
+                    GameBarTab.STYLE -> {
                         item {
                             SettingsSectionCard(title = context.getString(R.string.gamebar_customization)) {
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_text_size), textSize, 5, 50, defaultValue = 15) { textSize = it; putInt("game_bar_text_size", it); applyPrefs() }
@@ -421,16 +428,11 @@ fun GameBarSettingsScreen(
                                     openColorPicker(dialogId = 1003, currentColor = valueColor, showAlpha = false)
                                 }
                                 SettingsActionRow(context.getString(R.string.gamebar_overlay_font_style), context.getString(R.string.gamebar_choose_custom_font_for_overlay_text), onOpenFontSelector)
-                                SettingsSelectRow(context.getString(R.string.gamebar_overlay_format), overlayFormat, overlayFormatOptions) { overlayFormat = it; putString("game_bar_format", it); applyPrefs() }
                             }
                         }
-                        item {
-                            SettingsSectionCard(title = context.getString(R.string.gamebar_split_config)) {
-                                SettingsSelectRow(context.getString(R.string.gamebar_split_mode), splitMode, splitModeOptions) {
-                                    splitMode = it; putString("game_bar_split_mode", it); applyPrefs()
-                                }
-                            }
-                        }
+                    }
+
+                    GameBarTab.GESTURES -> {
                         item {
                             SettingsSectionCard(title = context.getString(R.string.gamebar_overlay_gesture_controls)) {
                                 SettingsSwitchRow(context.getString(R.string.gamebar_enable_single_tap), context.getString(R.string.gamebar_tap_once_to_perform_an_action), singleTapEnable) { singleTapEnable = it; putBoolean("game_bar_single_tap_enable", it); applyPrefs() }
@@ -444,28 +446,7 @@ fun GameBarSettingsScreen(
                         }
                     }
 
-                    GameBarNavTab.FPS_RECORD -> {
-                        item {
-                            SettingsSectionCard(title = stringResource(R.string.fps_record_title), summary = stringResource(R.string.fps_record_summary)) {
-                                SettingsSwitchRow(
-                                    context.getString(R.string.gamebar_floating_recording_control),
-                                    context.getString(R.string.gamebar_recording_control_summary),
-                                    fpsRecordControlEnabled
-                                ) { enabled ->
-                                    fpsRecordControlEnabled = enabled
-                                    putBoolean("game_bar_fps_record_control_enabled", enabled)
-                                    val svcIntent = Intent(context, FpsRecordControlOverlayService::class.java).apply {
-                                        action = FpsRecordControlOverlayService.ACTION_SET_ENABLED
-                                        putExtra(FpsRecordControlOverlayService.EXTRA_ENABLED, enabled)
-                                    }
-                                    context.startService(svcIntent)
-                                }
-                                SettingsActionRow(stringResource(R.string.fps_record_title), stringResource(R.string.fps_record_summary), onOpenFpsRecord)
-                            }
-                        }
-                    }
-
-                    GameBarNavTab.PRESETS -> {
+                    GameBarTab.PRESETS -> {
                         item {
                             SettingsSectionCard(title = context.getString(R.string.gamebar_theme_and_appearance)) {
                                 SettingsSwitchRow(
@@ -496,7 +477,7 @@ fun GameBarSettingsScreen(
                             }
                         }
                         item {
-                            SettingsSectionCard(title = context.getString(R.string.gamebar_launcher_icon), showHeader = false) {
+                            SettingsSectionCard {
                                 SettingsSwitchRow(
                                     context.getString(R.string.show_launcher_icon),
                                     context.getString(R.string.gamebar_show_or_hide_gamebar_icon_in_launcher),
@@ -510,7 +491,7 @@ fun GameBarSettingsScreen(
                             }
                         }
                         item {
-                            SettingsSectionCard(title = stringResource(R.string.preset_category_title), summary = stringResource(R.string.preset_category_summary)) {
+                            SettingsSectionCard(title = stringResource(R.string.preset_category_title)) {
                                 SettingsActionRow(
                                     title = stringResource(R.string.preset_save_current),
                                     summary = stringResource(R.string.preset_save_current_summary)
@@ -536,12 +517,6 @@ fun GameBarSettingsScreen(
                     }
                 }
             }
-
-            GameBarFloatingBottomNavBar(
-                selected = selectedTab,
-                onTabSelected = { selectedTab = it },
-                modifier = Modifier.align(Alignment.BottomCenter)
-            )
         }
     }
 

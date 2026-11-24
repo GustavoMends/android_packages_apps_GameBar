@@ -13,8 +13,8 @@ import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.fragment.app.FragmentActivity
-import com.android.gamebar.R
 import com.android.gamebar.ui.theme.GameBarComposeTheme
 
 class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpicker.ColorPickerDialogListener {
@@ -28,9 +28,11 @@ class GameBarSettingsActivity : FragmentActivity(), com.android.gamebar.colorpic
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             GameBarComposeTheme {
                 GameBarSettingsScreen(
+                    onBack = ::finish,
                     onOpenPerAppConfig = {
                         startActivity(Intent(this, GameBarPerAppConfigActivity::class.java))
                     },

@@ -425,6 +425,8 @@
     <string name="gamebar_gamebar_preset">GameBar preset: %1$s</string>
     <string name="gamebar_aabbcc_123">AaBbCc 123</string>
     <string name="gamebar_home">Home</string>
+    <string name="gamebar_gestures_tab">Gestures</string>
+    <string name="gamebar_navigate_back">Back</string>
     <string name="gamebar_nav_fps_record">Recordings</string>
     <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
     <string name="gamebar_default">" (Default)"</string>
