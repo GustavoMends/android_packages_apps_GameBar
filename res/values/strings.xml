@@ -432,4 +432,5 @@
     <string name="gamebar_reset">Reset</string>
     <string name="gamebar_search_fonts">Search fonts...</string>
     <string name="gamebar_font_name">Font Name</string>
+    <string name="gamebar_fps_low_insufficient_samples">FPS lows need %1$d valid samples for 1%% and %2$d for 0.1%%; this recording has %3$d. Unavailable FPS readings do not count.</string>
 </resources>

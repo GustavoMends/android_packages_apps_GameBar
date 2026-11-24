@@ -1103,6 +1103,10 @@ private fun StatsGrid(analytics: LogAnalytics) {
                 }
             }
         }
+        fpsLowSampleNotice(context, analytics)?.let { notice ->
+            Text(notice, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 
@@ -1262,6 +1266,10 @@ private fun DetailedStatsCard(analytics: LogAnalytics) {
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            fpsLowSampleNotice(context, analytics)?.let { notice ->
+                Text(notice, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall)
+            }
             sections.forEach { (sectionTitle, rows) ->
                 Text(
                     text = sectionTitle,

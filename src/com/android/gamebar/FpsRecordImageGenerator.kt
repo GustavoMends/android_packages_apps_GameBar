@@ -17,6 +17,9 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
@@ -156,8 +159,10 @@ object FpsRecordImageGenerator {
     private fun generateChartsImage(context: Context, appName: String, analytics: LogAnalytics): Bitmap {
         val dark = isSystemDark(context)
         val p = palette(dark)
+        val notice = createFpsLowNotice(context, analytics, p)
+        val noticeHeight = notice?.let { it.height + 24f } ?: 0f
         val chartCount = 12
-        val headerHeight = 220f
+        val headerHeight = 220f + noticeHeight
         val summaryHeight = 300f
         val totalHeight = (headerHeight + summaryHeight + (chartCount * (CHART_CARD_HEIGHT + CARD_SPACING)) + 120f).toInt()
 
@@ -167,6 +172,7 @@ object FpsRecordImageGenerator {
         var y = PADDING + 20f
 
         y = drawHeader(context, canvas, appName, analytics, y, p)
+        y = drawFpsLowNotice(canvas, notice, y)
         drawSummary(context, canvas, analytics, y, p)
         y += summaryHeight + CARD_SPACING
 
@@ -288,12 +294,14 @@ object FpsRecordImageGenerator {
     private fun generateStatsImage(context: Context, appName: String, analytics: LogAnalytics): Bitmap {
         val dark = isSystemDark(context)
         val p = palette(dark)
+        val notice = createFpsLowNotice(context, analytics, p)
+        val noticeHeight = notice?.let { it.height + 24f } ?: 0f
         val sections = buildDetailedStatsSections(context, analytics, p)
         val sectionHeight = 56f
         val titleHeight = 36f
         val sectionPadding = 20f
         val totalRows = sections.sumOf { it.rows.size }
-        val totalHeight = (PADDING + 200f + (sections.size * (titleHeight + sectionPadding)) + (totalRows * sectionHeight) + 120f).toInt()
+        val totalHeight = (PADDING + 200f + noticeHeight + (sections.size * (titleHeight + sectionPadding)) + (totalRows * sectionHeight) + 120f).toInt()
 
         val bitmap = Bitmap.createBitmap(WIDTH, totalHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -301,6 +309,7 @@ object FpsRecordImageGenerator {
 
         var y = PADDING + 20f
         y = drawHeader(context, canvas, appName, analytics, y, p)
+        y = drawFpsLowNotice(canvas, notice, y)
 
         val cardRect = RectF(PADDING, y, WIDTH - PADDING, totalHeight - PADDING)
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = p.card }
@@ -426,6 +435,32 @@ object FpsRecordImageGenerator {
                 )
             )
         )
+    }
+
+    private fun createFpsLowNotice(
+        context: Context, analytics: LogAnalytics, p: Palette
+    ): StaticLayout? {
+        val text = fpsLowSampleNotice(context, analytics) ?: return null
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = p.text
+            textSize = 24f
+        }
+        return StaticLayout.Builder.obtain(text, 0, text.length, paint,
+            (WIDTH - PADDING * 2).toInt())
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setIncludePad(false)
+            .build()
+    }
+
+    private fun drawFpsLowNotice(
+        canvas: Canvas, notice: StaticLayout?, startY: Float
+    ): Float {
+        if (notice == null) return startY
+        canvas.save()
+        canvas.translate(PADDING, startY)
+        notice.draw(canvas)
+        canvas.restore()
+        return startY + notice.height + 24f
     }
 
     private fun drawHeader(context: Context, canvas: Canvas, appName: String, analytics: LogAnalytics, startY: Float, p: Palette): Float {

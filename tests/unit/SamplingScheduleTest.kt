@@ -15,4 +15,15 @@ fun testSamplingSchedule() {
     check(schedule.shouldCollect(3000, 5000, false))
     check(!schedule.shouldCollect(4000, 5000, false))
     check(schedule.shouldCollect(8000, 5000, false))
+    // HUD display speed and a hidden HUD share the same one-second export gate.
+    for (displayInterval in listOf(500L, 1000L, 5000L)) {
+        val recording = SamplingSchedule()
+        val exported = mutableListOf<Long>()
+        for (now in 0L..999500L step 500L) {
+            if (recording.shouldCollect(now, displayInterval, true) && recording.shouldExport(now)) {
+                exported.add(now)
+            }
+        }
+        check(exported == List(1000) { it * 1000L })
+    }
 }
