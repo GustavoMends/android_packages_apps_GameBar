@@ -6,8 +6,8 @@
 <resources>
     <!-- FPS Overlay -->
     <string-array name="game_bar_fps_method_entries">
-        <item>New API (Default)</item>
-        <item>Legacy Sysfs</item>
+        <item>Android API (default)</item>
+        <item>Direct reading (legacy)</item>
     </string-array>
     <string-array name="game_bar_fps_method_values" translatable="false">
         <item>new</item>
@@ -16,8 +16,8 @@
 
     <!-- FPS Display Mode -->
     <string-array name="fps_display_mode_entries">
-        <item>Basic (Current FPS only)</item>
-        <item>Advanced (Current + 1% + 0.1% Low)</item>
+        <item>Basic (current FPS only)</item>
+        <item>Advanced (current FPS, sampled 1% and 0.1% lows)</item>
     </string-array>
     <string-array name="fps_display_mode_values" translatable="false">
         <item>basic</item>
@@ -26,7 +26,7 @@
     
     <!-- Update Interval -->
     <string-array name="fps_overlay_update_interval_entries">
-        <item>Every 500ms</item>
+        <item>Every 500 ms</item>
         <item>Every second</item>
         <item>Every 2 seconds</item>
         <item>Every 5 seconds</item>
@@ -40,13 +40,13 @@
 
     <!-- Position -->
     <string-array name="fps_overlay_position_entries">
-        <item>Top Left</item>
-        <item>Top Center</item>
-        <item>Top Right</item>
-        <item>Bottom Left</item>
-        <item>Bottom Center</item>
-        <item>Bottom Right</item>
-        <item>Custom Draggable</item>
+        <item>Top left</item>
+        <item>Top center</item>
+        <item>Top right</item>
+        <item>Bottom left</item>
+        <item>Bottom center</item>
+        <item>Bottom right</item>
+        <item>Move freely</item>
     </string-array>
     <string-array name="fps_overlay_position_values" translatable="false">
         <item>top_left</item>
@@ -70,8 +70,8 @@
 
     <!-- Split Mode -->
     <string-array name="game_bar_split_mode_entries">
-        <item>Side-by-Side</item>
-        <item>Stacked</item>
+        <item>Side-by-side</item>
+        <item>Vertical</item>
     </string-array>
     <string-array name="game_bar_split_mode_values" translatable="false">
         <item>side_by_side</item>
@@ -80,13 +80,13 @@
 
     <!-- Gesture Functions -->
     <string-array name="gesture_function_entries">
-        <item>No Action</item>
-        <item>Toggle Full/Minimal Format</item>
-        <item>Start/Stop Log Capture</item>
-        <item>Open GameBar Settings</item>
-        <item>Take Screenshot</item>
-        <item>Start/Stop Screen Record</item>
-        <item>Load Preset (Quick)</item>
+        <item>No action</item>
+        <item>Switch between full and minimal</item>
+        <item>Start or stop log capture</item>
+        <item>Open GameBar settings</item>
+        <item>Take screenshot</item>
+        <item>Start or stop screen recording</item>
+        <item>Apply preset</item>
     </string-array>
     <string-array name="gesture_function_values" translatable="false">
         <item>no_action</item>
