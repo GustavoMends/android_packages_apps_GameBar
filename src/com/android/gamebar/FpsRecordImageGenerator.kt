@@ -60,6 +60,9 @@ object FpsRecordImageGenerator {
         val cpuTempCyan: Int,
         val gpuTempPink: Int,
         val ramUsageYellow: Int,
+        val good: Int,
+        val warning: Int,
+        val bad: Int,
     )
 
     private data class Series(
@@ -374,29 +377,29 @@ object FpsRecordImageGenerator {
         val drop = batteryDropPercent(battery)
         val drainRate = if (hours > 0f) drop / hours else 0f
         val totalWh = totalPowerWh(analytics)
-        val clusterRows = buildClusterFreqRows(context, analytics.cpuClockTimeData)
+        val clusterRows = buildClusterFreqRows(context, analytics.cpuClockTimeData, p.blue)
 
         return listOf(
             StatSection(
                 context.getString(R.string.gamebar_fps_metrics),
                 listOf(
-                    StatEntry(context.getString(R.string.gamebar_avg_fps), formatValue(analytics.fpsStats.avgFps.toFloat()), toneFps(analytics.fpsStats.avgFps.toFloat())),
-                    StatEntry(context.getString(R.string.gamebar_min_fps), formatValue(analytics.fpsStats.minFps.toFloat()), toneFps(analytics.fpsStats.minFps.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_avg_fps), formatValue(analytics.fpsStats.avgFps.toFloat()), p.toneFps(analytics.fpsStats.avgFps.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_min_fps), formatValue(analytics.fpsStats.minFps.toFloat()), p.toneFps(analytics.fpsStats.minFps.toFloat())),
                     StatEntry(context.getString(R.string.gamebar_max_fps), formatValue(analytics.fpsStats.maxFps.toFloat()), p.blue),
-                    StatEntry(context.getString(R.string.gamebar_sample_1_percent_low_fps), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
-                    StatEntry(context.getString(R.string.gamebar_sample_0_1_percent_low_fps), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
-                    StatEntry(context.getString(R.string.gamebar_5_percent_low_fps), formatValue(low5), toneFps(low5)),
+                    StatEntry(context.getString(R.string.gamebar_sample_1_percent_low_fps), formatValue(analytics.fpsStats.fps1PercentLow.toFloat()), p.toneFps(analytics.fpsStats.fps1PercentLow.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_sample_0_1_percent_low_fps), formatValue(analytics.fpsStats.fps0_1PercentLow.toFloat()), p.toneFps(analytics.fpsStats.fps0_1PercentLow.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_5_percent_low_fps), formatValue(low5), p.toneFps(low5)),
                     StatEntry(context.getString(R.string.gamebar_fps_variance), formatValue(analytics.fpsStats.variance.toFloat()), p.blue),
                     StatEntry(context.getString(R.string.gamebar_fps_std_deviation), formatValue(analytics.fpsStats.standardDeviation.toFloat()), p.blue),
-                    StatEntry(context.getString(R.string.gamebar_smoothness), "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", toneSmooth(analytics.fpsStats.smoothnessPercentage.toFloat())),
+                    StatEntry(context.getString(R.string.gamebar_smoothness), "${formatValue(analytics.fpsStats.smoothnessPercentage.toFloat())}%", p.toneSmooth(analytics.fpsStats.smoothnessPercentage.toFloat())),
                 )
             ),
             StatSection(
                 context.getString(R.string.gamebar_frame_interval_section),
                 listOf(
-                    StatEntry(context.getString(R.string.gamebar_avg_sample_interval), formatValue(avg(frame)), toneFrame(avg(frame))),
-                    StatEntry(context.getString(R.string.gamebar_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.01f)), toneFrame(topPercent(frameSortedDesc, 0.01f))),
-                    StatEntry(context.getString(R.string.gamebar_0_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.001f)), toneFrame(topPercent(frameSortedDesc, 0.001f))),
+                    StatEntry(context.getString(R.string.gamebar_avg_sample_interval), formatValue(avg(frame)), p.toneFrame(avg(frame))),
+                    StatEntry(context.getString(R.string.gamebar_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.01f)), p.toneFrame(topPercent(frameSortedDesc, 0.01f))),
+                    StatEntry(context.getString(R.string.gamebar_0_1_percent_high_sample_interval), formatValue(topPercent(frameSortedDesc, 0.001f)), p.toneFrame(topPercent(frameSortedDesc, 0.001f))),
                     StatEntry(context.getString(R.string.gamebar_sample_interval_variance), formatValue(frameVariance), p.blue),
                     StatEntry(context.getString(R.string.gamebar_sample_interval_std_deviation), formatValue(frameStd), p.blue),
                 )
@@ -404,19 +407,19 @@ object FpsRecordImageGenerator {
             StatSection(
                 context.getString(R.string.gamebar_cpu_metrics),
                 buildList {
-                    add(StatEntry(context.getString(R.string.gamebar_total_cpu_usage_percent), rangeTriple(context, cpuUsage), toneCpu(avg(cpuUsage))))
+                    add(StatEntry(context.getString(R.string.gamebar_total_cpu_usage_percent), rangeTriple(context, cpuUsage), p.toneCpu(avg(cpuUsage))))
                     addAll(clusterRows)
-                    add(StatEntry(context.getString(R.string.gamebar_cpu_temperature_degrees_c), rangeTriple(context, cpuTemp), toneTemp(avg(cpuTemp))))
-                    add(StatEntry(context.getString(R.string.gamebar_device_temp_battery_degrees_c), rangeTriple(context, batteryTemp), toneTemp(avg(batteryTemp))))
+                    add(StatEntry(context.getString(R.string.gamebar_cpu_temperature_degrees_c), rangeTriple(context, cpuTemp), p.toneTemp(avg(cpuTemp))))
+                    add(StatEntry(context.getString(R.string.gamebar_device_temp_battery_degrees_c), rangeTriple(context, batteryTemp), p.toneTemp(avg(batteryTemp))))
                 }
             ),
             StatSection(
                 context.getString(R.string.gamebar_gpu_metrics),
                 listOf(
-                    StatEntry(context.getString(R.string.gamebar_gpu_usage_percent), rangeTriple(context, gpuUsage), toneCpu(avg(gpuUsage))),
+                    StatEntry(context.getString(R.string.gamebar_gpu_usage_percent), rangeTriple(context, gpuUsage), p.toneCpu(avg(gpuUsage))),
                     StatEntry(context.getString(R.string.gamebar_gpu_frequency_mhz), rangeTriple(context, gpuFreq), p.blue),
                     StatEntry(context.getString(R.string.gamebar_samples_at_session_peak), "${formatValue(gpuMaxHit)}%", p.blue),
-                    StatEntry(context.getString(R.string.gamebar_gpu_temperature_degrees_c), rangeTriple(context, gpuTemp), toneTemp(avg(gpuTemp))),
+                    StatEntry(context.getString(R.string.gamebar_gpu_temperature_degrees_c), rangeTriple(context, gpuTemp), p.toneTemp(avg(gpuTemp))),
                 )
             ),
             StatSection(
@@ -429,9 +432,9 @@ object FpsRecordImageGenerator {
                 context.getString(R.string.gamebar_power_metrics),
                 listOf(
                     StatEntry(context.getString(R.string.gamebar_total_power_consumption), "${formatValue(totalWh)} Wh", p.blue),
-                    StatEntry(context.getString(R.string.gamebar_total_battery_percent_dropped), "${formatValue(drop)}%", if (drop < 3f) Color.parseColor("#3FB950") else if (drop < 8f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
-                    StatEntry(context.getString(R.string.gamebar_average_power_consumption), "${formatValue(analytics.powerStats.avgPower.toFloat())} W", if (analytics.powerStats.avgPower < 3.0) Color.parseColor("#3FB950") else if (analytics.powerStats.avgPower < 6.0) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
-                    StatEntry(context.getString(R.string.gamebar_battery_drain_rate), "${formatValue(drainRate)} %/h", if (drainRate < 5f) Color.parseColor("#3FB950") else if (drainRate < 12f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")),
+                    StatEntry(context.getString(R.string.gamebar_total_battery_percent_dropped), "${formatValue(drop)}%", if (drop < 3f) p.good else if (drop < 8f) p.warning else p.bad),
+                    StatEntry(context.getString(R.string.gamebar_average_power_consumption), "${formatValue(analytics.powerStats.avgPower.toFloat())} W", if (analytics.powerStats.avgPower < 3.0) p.good else if (analytics.powerStats.avgPower < 6.0) p.warning else p.bad),
+                    StatEntry(context.getString(R.string.gamebar_battery_drain_rate), "${formatValue(drainRate)} %/h", if (drainRate < 5f) p.good else if (drainRate < 12f) p.warning else p.bad),
                 )
             )
         )
@@ -1056,21 +1059,25 @@ object FpsRecordImageGenerator {
         return context.getString(R.string.gamebar_max_min_avg, formatValue(max), formatValue(min), formatValue(avg))
     }
 
-    private fun buildClusterFreqRows(context: Context, cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>): List<StatEntry> {
-        if (cpuClockTimeData.isEmpty()) return listOf(StatEntry(context.getString(R.string.gamebar_per_cluster_metrics), "N/A", Color.parseColor("#58A6FF")))
+    private fun buildClusterFreqRows(
+        context: Context,
+        cpuClockTimeData: Map<Int, List<Pair<Long, Double>>>,
+        color: Int,
+    ): List<StatEntry> {
+        if (cpuClockTimeData.isEmpty()) return listOf(StatEntry(context.getString(R.string.gamebar_per_cluster_metrics), "N/A", color))
         val groups = CpuClusterDetermination.resolveClusters(cpuClockTimeData)
         val labels = listOf(context.getString(R.string.gamebar_little), context.getString(R.string.gamebar_mid), context.getString(R.string.gamebar_big))
         return groups.mapIndexed { index, cores ->
             val merged = mergeCoreSeries(cores, cpuClockTimeData).mapNotNull { it }.filter { it > 0f }
             if (merged.isEmpty()) {
-                StatEntry("${labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }}", "N/A", Color.parseColor("#58A6FF"))
+                StatEntry("${labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }}", "N/A", color)
             } else {
                 val avg = avg(merged)
                 val max = merged.maxOrNull() ?: 0f
                 StatEntry(
                     context.getString(R.string.gamebar_avg_observed_peak, labels.getOrElse(index) { context.getString(R.string.gamebar_cluster_number, index + 1) }),
                     "${formatValue(avg)} MHz / ${formatValue(max)} MHz",
-                    Color.parseColor("#58A6FF")
+                    color
                 )
             }
         }
@@ -1105,20 +1112,20 @@ object FpsRecordImageGenerator {
         return wh
     }
 
-    private fun toneFps(value: Float): Int =
-        if (value >= 55f) Color.parseColor("#3FB950") else if (value >= 35f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
+    private fun Palette.toneFps(value: Float): Int =
+        if (value >= 55f) good else if (value >= 35f) warning else bad
 
-    private fun toneSmooth(value: Float): Int =
-        if (value >= 95f) Color.parseColor("#3FB950") else if (value >= 80f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
+    private fun Palette.toneSmooth(value: Float): Int =
+        if (value >= 95f) good else if (value >= 80f) warning else bad
 
-    private fun toneFrame(ms: Float): Int =
-        if (ms <= 16.67f) Color.parseColor("#3FB950") else if (ms <= 25f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
+    private fun Palette.toneFrame(ms: Float): Int =
+        if (ms <= 16.67f) good else if (ms <= 25f) warning else bad
 
-    private fun toneTemp(c: Float): Int =
-        if (c < 45f) Color.parseColor("#3FB950") else if (c < 55f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
+    private fun Palette.toneTemp(c: Float): Int =
+        if (c < 45f) good else if (c < 55f) warning else bad
 
-    private fun toneCpu(usage: Float): Int =
-        if (usage < 55f) Color.parseColor("#3FB950") else if (usage < 80f) Color.parseColor("#FFB347") else Color.parseColor("#FF6B6B")
+    private fun Palette.toneCpu(usage: Float): Int =
+        if (usage < 55f) good else if (usage < 80f) warning else bad
 
     private fun formatValue(value: Float): String =
         if (!value.isFinite()) "N/A" else if (value <= 0f) "0.0" else String.format(Locale.getDefault(), "%.1f", value)
@@ -1157,6 +1164,9 @@ object FpsRecordImageGenerator {
                 cpuTempCyan = Color.parseColor("#00BCD4"),
                 gpuTempPink = Color.parseColor("#E91E63"),
                 ramUsageYellow = Color.parseColor("#FFC107"),
+                good = Color.parseColor("#3FB950"),
+                warning = Color.parseColor("#FFB347"),
+                bad = Color.parseColor("#FF6B6B"),
             )
         } else {
             Palette(
@@ -1173,6 +1183,9 @@ object FpsRecordImageGenerator {
                 cpuTempCyan = Color.parseColor("#007A99"),
                 gpuTempPink = Color.parseColor("#C2185B"),
                 ramUsageYellow = Color.parseColor("#B54D00"),
+                good = Color.parseColor("#147537"),
+                warning = Color.parseColor("#A94300"),
+                bad = Color.parseColor("#B71C1C"),
             )
         }
     }
