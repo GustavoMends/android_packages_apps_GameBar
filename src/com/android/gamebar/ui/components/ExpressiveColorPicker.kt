@@ -53,6 +53,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
@@ -66,6 +67,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -103,12 +105,12 @@ fun ExpressiveColorPickerDialog(
     var alpha by rememberSaveable { mutableFloatStateOf(if (showAlpha) AndroidColor.alpha(initialColor) / 255f else 1f) }
     var imageMode by rememberSaveable { mutableStateOf(false) }
     var imageUri by rememberSaveable { mutableStateOf<String?>(null) }
-    var imageBitmap by remember { mutableStateOf<Bitmap?>(null) }
-    var imageColors by remember { mutableStateOf<List<Int>>(emptyList()) }
-    var imageLoading by remember { mutableStateOf(false) }
+    var imageBitmap by remember(imageMode, imageUri) { mutableStateOf<Bitmap?>(null) }
+    var imageColors by remember(imageMode, imageUri) { mutableStateOf<List<Int>>(emptyList()) }
+    var imageLoading by remember(imageMode, imageUri) { mutableStateOf(imageMode) }
     var rgbMode by rememberSaveable { mutableStateOf(false) }
 
-    val scroll = rememberScrollState()
+    val scroll = key(imageMode, imageUri) { rememberScrollState() }
     val keyboard = LocalSoftwareKeyboardController.current
 
     val originalHsv = remember(initialColor) {
@@ -174,13 +176,9 @@ fun ExpressiveColorPickerDialog(
     }
 
     LaunchedEffect(imageMode, imageUri) {
-        scroll.scrollTo(0)
         if (!imageMode) return@LaunchedEffect
 
         keyboard?.hide()
-        imageLoading = true
-        imageBitmap = null
-        imageColors = emptyList()
         val uri = imageUri
         val (bitmap, colors) = withContext(Dispatchers.IO) {
             if (uri == null) {
@@ -209,238 +207,241 @@ fun ExpressiveColorPickerDialog(
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             tonalElevation = 6.dp,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 760.dp)
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(
-                    text = if (!imageMode) title
-                           else if (imageUri == null) stringResource(R.string.pick_wallpaper)
-                           else stringResource(R.string.image_palette),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.semantics { heading() },
-                )
-
+            BoxWithConstraints(Modifier.fillMaxWidth().heightIn(max = 760.dp)) {
+                // Give the editor room to scroll when the window is shortened by the IME.
+                val compactHeight = maxHeight < 360.dp
                 Column(
                     modifier = Modifier
-                        .weight(1f, fill = false)
-                        .verticalScroll(scroll),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                        .fillMaxWidth()
+                        .then(if (compactHeight) Modifier.verticalScroll(scroll) else Modifier)
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    PickerColorPreview(
-                        original = initialColor,
-                        selected = color,
-                        showAlpha = showAlpha,
+                    Text(
+                        text = if (!imageMode) title
+                               else if (imageUri == null) stringResource(R.string.pick_wallpaper)
+                               else stringResource(R.string.image_palette),
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.semantics { heading() },
                     )
 
-                    if (imageMode) {
-                        if (imageLoading) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(240.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                CircularProgressIndicator(modifier = Modifier.size(48.dp))
-                            }
-                        }
+                    Column(
+                        modifier = if (compactHeight) Modifier else Modifier
+                            .weight(1f, fill = false)
+                            .verticalScroll(scroll),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        PickerColorPreview(
+                            original = initialColor,
+                            selected = color,
+                            showAlpha = showAlpha,
+                        )
 
-                        imageBitmap?.let { bitmap ->
-                            Text(
-                                text = stringResource(R.string.image_pick_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            PickerImageCanvas(bitmap = bitmap, onColor = { selectColor(it) })
-                        }
-
-                        if (!imageLoading && imageBitmap == null && imageColors.isEmpty()) {
-                            Text(
-                                text = stringResource(
-                                    if (imageUri == null) R.string.wallpaper_image_unavailable
-                                    else R.string.image_load_failed
-                                ),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.error,
-                            )
-                        }
-
-                        if (imageColors.isNotEmpty()) {
-                            Text(
-                                text = stringResource(R.string.wallpaper_extracted_colors),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                imageColors.forEach { seed ->
-                                    val isSelected = (color and 0x00FFFFFF) == (seed and 0x00FFFFFF)
-                                    Box(
-                                        modifier = Modifier
-                                            .size(42.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(seed or 0xFF000000.toInt()))
-                                            .clickable { selectColor(seed) }
-                                            .border(
-                                                width = if (isSelected) 3.dp else 1.dp,
-                                                color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.4f),
-                                                shape = CircleShape,
-                                            ),
-                                    )
+                        if (imageMode) {
+                            if (imageLoading) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(240.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    CircularProgressIndicator(modifier = Modifier.size(48.dp))
                                 }
                             }
-                        }
 
-                        FilledTonalButton(
-                            onClick = { imageMode = false },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                        ) {
-                            Text(stringResource(R.string.adjust_color))
-                        }
+                            imageBitmap?.let { bitmap ->
+                                Text(
+                                    text = stringResource(R.string.image_pick_hint),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                PickerImageCanvas(bitmap = bitmap, onColor = { selectColor(it) })
+                            }
 
-                        OutlinedButton(
-                            onClick = ::openImage,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                        ) {
-                            Text(stringResource(R.string.pick_image))
-                        }
-                    } else {
-                        // 2D Saturation/Brightness Field + Hue Slider
-                        PickerColorField(hsv = hsv, onChange = { s, v ->
-                            changeHsv(floatArrayOf(hsv[0], s, v))
-                        })
+                            if (!imageLoading && imageBitmap == null && imageColors.isEmpty()) {
+                                Text(
+                                    text = stringResource(
+                                        if (imageUri == null) R.string.wallpaper_image_unavailable
+                                        else R.string.image_load_failed
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                            }
 
-                        Text(
-                            text = stringResource(R.string.color_field_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                            if (imageColors.isNotEmpty()) {
+                                Text(
+                                    text = stringResource(R.string.wallpaper_extracted_colors),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    imageColors.forEach { seed ->
+                                        val isSelected = (color and 0x00FFFFFF) == (seed and 0x00FFFFFF)
+                                        val description = stringResource(R.string.sampled_color, "#${formatHex(seed, false)}")
+                                        Box(
+                                            modifier = Modifier
+                                                .size(48.dp)
+                                                .clip(CircleShape)
+                                                .semantics {
+                                                    contentDescription = description
+                                                    selected = isSelected
+                                                }
+                                                .background(Color(seed or 0xFF000000.toInt()))
+                                                .clickable { selectColor(seed) }
+                                                .border(
+                                                    width = if (isSelected) 3.dp else 1.dp,
+                                                    color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.4f),
+                                                    shape = CircleShape,
+                                                ),
+                                        )
+                                    }
+                                }
+                            }
 
-                        PickerChannelSlider(
-                            title = stringResource(R.string.hue),
-                            value = hsv[0],
-                            range = 0f..360f,
-                            valueLabel = stringResource(R.string.degree_value, hsv[0].roundToInt()),
-                            colors = HueSpectrum,
-                            onChange = {
-                                changeHsv(hsv.copyOf().also { c -> c[0] = it })
-                            },
-                        )
+                            FilledTonalButton(
+                                onClick = { imageMode = false },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                            ) {
+                                Text(stringResource(R.string.adjust_color))
+                            }
 
-                        if (showAlpha) {
-                            val alphaPct = (alpha * 100f).roundToInt()
-                            PickerChannelSlider(
-                                title = stringResource(R.string.alpha_channel),
-                                value = alpha * 100f,
-                                range = 0f..100f,
-                                valueLabel = stringResource(R.string.percent_value, alphaPct),
-                                colors = listOf(
-                                    Color(AndroidColor.HSVToColor(hsv)).copy(alpha = 0f),
-                                    Color(AndroidColor.HSVToColor(hsv)).copy(alpha = 1f)
-                                ),
-                                onChange = { changeAlpha(it / 100f) },
+                            OutlinedButton(
+                                onClick = ::openImage,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_image))
+                            }
+                        } else {
+                            // 2D Saturation/Brightness Field + Hue Slider
+                            PickerColorField(hsv = hsv, onChange = { s, v ->
+                                changeHsv(floatArrayOf(hsv[0], s, v))
+                            })
+
+                            Text(
+                                text = stringResource(R.string.color_field_hint),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+
+                            PickerChannelSlider(
+                                title = stringResource(R.string.hue),
+                                value = hsv[0],
+                                range = 0f..360f,
+                                valueLabel = stringResource(R.string.degree_value, hsv[0].roundToInt()),
+                                colors = HueSpectrum,
+                                onChange = {
+                                    changeHsv(hsv.copyOf().also { c -> c[0] = it })
+                                },
+                            )
+
+                            if (showAlpha) {
+                                val alphaPct = (alpha * 100f).roundToInt()
+                                PickerChannelSlider(
+                                    title = stringResource(R.string.alpha_channel),
+                                    value = alpha * 100f,
+                                    range = 0f..100f,
+                                    valueLabel = stringResource(R.string.percent_value, alphaPct),
+                                    colors = listOf(
+                                        Color(AndroidColor.HSVToColor(hsv)).copy(alpha = 0f),
+                                        Color(AndroidColor.HSVToColor(hsv)).copy(alpha = 1f)
+                                    ),
+                                    onChange = { changeAlpha(it / 100f) },
+                                )
+                            }
+
+                            // Hex Text Field
+                            OutlinedTextField(
+                                value = hex,
+                                onValueChange = { input ->
+                                    hex = input.trim().removePrefix("#").uppercase(Locale.ROOT)
+                                    parsePickerHex(hex, showAlpha)?.let { selectColor(it, updateHex = false) }
+                                },
+                                label = { Text(stringResource(R.string.hex_color)) },
+                                prefix = { Text("#") },
+                                singleLine = true,
+                                isError = parsed == null,
+                                supportingText = {
+                                    if (parsed == null) {
+                                        Text(stringResource(if (showAlpha) R.string.hex_invalid_alpha else R.string.hex_invalid))
+                                    }
+                                },
+                                shape = RoundedCornerShape(16.dp),
+                                keyboardOptions = KeyboardOptions(
+                                    capitalization = KeyboardCapitalization.Characters,
+                                    autoCorrectEnabled = false,
+                                    keyboardType = KeyboardType.Ascii,
+                                    imeAction = ImeAction.Done,
+                                ),
+                                keyboardActions = KeyboardActions(onDone = { keyboard?.hide() }),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+
+                            // Fine-tune controls (HSV / RGB)
+                            PickerChannelControls(
+                                hsv = hsv,
+                                color = color,
+                                rgbMode = rgbMode,
+                                onModeChange = { rgbMode = it },
+                                onHsvChange = ::changeHsv,
+                                onRgbChange = ::changeRgb,
+                            )
+
+                            // Reset to original color button
+                            TextButton(
+                                onClick = {
+                                    selectColor(initialColor)
+                                    hsv = originalHsv.copyOf()
+                                },
+                                enabled = color != initialColor || !hsv.contentEquals(originalHsv) || parsed == null,
+                                modifier = Modifier.align(Alignment.End),
+                            ) {
+                                Text(stringResource(R.string.reset_picker_color))
+                            }
+
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+                            // Wallpaper & Image pickers
+                            FilledTonalButton(
+                                onClick = {
+                                    imageUri = null
+                                    hex = formatHex(color, showAlpha)
+                                    imageMode = true
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                shape = RoundedCornerShape(16.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_wallpaper))
+                            }
+
+                            OutlinedButton(
+                                onClick = ::openImage,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                shape = RoundedCornerShape(16.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_image))
+                            }
                         }
+                    }
 
-                        // Hex Text Field
-                        OutlinedTextField(
-                            value = hex,
-                            onValueChange = { input ->
-                                hex = input.trim().removePrefix("#").uppercase(Locale.ROOT)
-                                parsePickerHex(hex, showAlpha)?.let { selectColor(it, updateHex = false) }
-                            },
-                            label = { Text(stringResource(R.string.hex_color)) },
-                            prefix = { Text("#") },
-                            singleLine = true,
-                            isError = parsed == null,
-                            supportingText = {
-                                if (parsed == null) Text(stringResource(R.string.hex_invalid))
-                            },
-                            shape = RoundedCornerShape(16.dp),
-                            keyboardOptions = KeyboardOptions(
-                                capitalization = KeyboardCapitalization.Characters,
-                                autoCorrectEnabled = false,
-                                keyboardType = KeyboardType.Ascii,
-                                imeAction = ImeAction.Done,
-                            ),
-                            keyboardActions = KeyboardActions(onDone = { keyboard?.hide() }),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-
-                        // Fine-tune controls (HSV / RGB)
-                        PickerChannelControls(
-                            hsv = hsv,
-                            color = color,
-                            rgbMode = rgbMode,
-                            onModeChange = { rgbMode = it },
-                            onHsvChange = ::changeHsv,
-                            onRgbChange = ::changeRgb,
-                        )
-
-                        // Reset to original color button
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    ) {
                         TextButton(
-                            onClick = {
-                                selectColor(initialColor)
-                                hsv = originalHsv.copyOf()
-                            },
-                            enabled = color != initialColor || !hsv.contentEquals(originalHsv) || parsed == null,
-                            modifier = Modifier.align(Alignment.End),
+                            onClick = { selectColor(defaultColor) },
+                            enabled = color != defaultColor || parsed == null,
                         ) {
-                            Text(stringResource(R.string.reset_picker_color))
+                            Text(stringResource(R.string.default_color))
                         }
-
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-
-                        // Wallpaper & Image pickers
-                        FilledTonalButton(
-                            onClick = {
-                                imageUri = null
-                                hex = formatHex(color, showAlpha)
-                                imageMode = true
-                            },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            shape = RoundedCornerShape(16.dp),
-                        ) {
-                            Text(stringResource(R.string.pick_wallpaper))
-                        }
-
-                        OutlinedButton(
-                            onClick = ::openImage,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            shape = RoundedCornerShape(16.dp),
-                        ) {
-                            Text(stringResource(R.string.pick_image))
-                        }
-                    }
-                }
-
-                // Dialog Buttons
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(
-                        onClick = { selectColor(defaultColor) },
-                        enabled = color != defaultColor || parsed == null,
-                    ) {
-                        Text(stringResource(R.string.default_color))
-                    }
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
                         TextButton(onClick = onDismiss) {
                             Text(stringResource(android.R.string.cancel))
                         }
@@ -473,6 +474,7 @@ internal fun PickerColorPreview(
         listOf(R.string.original_color to original, R.string.new_color to selected)
             .forEachIndexed { index, (labelRes, argb) ->
                 val displayColor = Color(if (showAlpha) argb else (argb or 0xff000000.toInt()))
+                val previewBackground = displayColor.compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
                 Surface(
                     modifier = Modifier
                         .weight(1f)
@@ -483,7 +485,7 @@ internal fun PickerColorPreview(
                         RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = 20.dp, bottomEnd = 20.dp)
                     },
                     color = displayColor,
-                    contentColor = if (displayColor.luminance() > 0.35f) Color.Black else Color.White,
+                    contentColor = if (previewBackground.luminance() > 0.179f) Color.Black else Color.White,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                 ) {
                     Column(
@@ -522,11 +524,19 @@ private fun PickerColorField(
         label = "handle radius",
     )
     val shape = RoundedCornerShape(24.dp)
+    val fieldDescription = stringResource(R.string.color_field)
+    val fieldValue = stringResource(
+        R.string.color_field_value, (hsv[1] * 100f).roundToInt(), (hsv[2] * 100f).roundToInt()
+    )
 
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
             .height(192.dp)
+            .semantics {
+                contentDescription = fieldDescription
+                stateDescription = fieldValue
+            }
             .clip(shape)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .pointerInput(Unit) {
