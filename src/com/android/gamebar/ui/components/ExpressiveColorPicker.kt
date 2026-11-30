@@ -102,9 +102,9 @@ fun ExpressiveColorPickerDialog(
     onApply: (Int) -> Unit,
 ) {
     val context = LocalContext.current
-    var hex by rememberSaveable { mutableStateOf(formatHex(initialColor, showAlpha)) }
+    var hex by rememberSaveable { mutableStateOf(formatPickerHex(initialColor, showAlpha)) }
     var color by rememberSaveable { mutableIntStateOf(if (showAlpha) initialColor else (initialColor or 0xff000000.toInt())) }
-    var alpha by rememberSaveable { mutableFloatStateOf(if (showAlpha) AndroidColor.alpha(initialColor) / 255f else 1f) }
+    val alpha = AndroidColor.alpha(color) / 255f
     var imageMode by rememberSaveable { mutableStateOf(false) }
     var imageUri by rememberSaveable { mutableStateOf<String?>(null) }
     var imageBitmap by remember(imageMode, imageUri) { mutableStateOf<Bitmap?>(null) }
@@ -120,17 +120,9 @@ fun ExpressiveColorPickerDialog(
     }
     var hsv by rememberSaveable { mutableStateOf(originalHsv.copyOf()) }
 
-    fun buildColor(h: FloatArray, a: Float): Int {
-        val rgb = AndroidColor.HSVToColor(h)
-        val alphaInt = (a * 255f).roundToInt().coerceIn(0, 255)
-        return (alphaInt shl 24) or (rgb and 0x00FFFFFF)
-    }
-
     fun selectColor(value: Int, updateHex: Boolean = true) {
-        val targetAlpha = if (showAlpha) AndroidColor.alpha(value) / 255f else 1f
-        alpha = targetAlpha
-        color = if (showAlpha) value else (value or 0xff000000.toInt())
-        if (updateHex) hex = formatHex(color, showAlpha)
+        color = if (showAlpha) value else (value or 0xFF000000.toInt())
+        if (updateHex) hex = formatPickerHex(color, showAlpha)
         hsv = FloatArray(3).also {
             AndroidColor.colorToHSV(color, it)
             if (it[1] == 0f) it[0] = hsv[0]
@@ -138,27 +130,23 @@ fun ExpressiveColorPickerDialog(
         }
     }
 
+    fun selectRgb(value: Int) {
+        selectColor(replacePickerRgb(color, value))
+    }
+
     fun changeHsv(value: FloatArray) {
         hsv = value
-        color = buildColor(value, alpha)
-        hex = formatHex(color, showAlpha)
+        color = replacePickerRgb(color, AndroidColor.HSVToColor(value))
+        hex = formatPickerHex(color, showAlpha)
     }
 
     fun changeAlpha(newAlpha: Float) {
-        alpha = newAlpha
-        val alphaByte = (newAlpha * 255f).roundToInt().coerceIn(0, 255)
-        color = (color and 0x00FFFFFF) or (alphaByte shl 24)
-        hex = formatHex(color, showAlpha)
+        color = setPickerOpacity(color, newAlpha)
+        hex = formatPickerHex(color, showAlpha)
     }
 
     fun changeRgb(r: Int, g: Int, b: Int) {
-        val newColor = if (showAlpha) {
-            val a = (alpha * 255f).roundToInt().coerceIn(0, 255)
-            AndroidColor.argb(a, r, g, b)
-        } else {
-            AndroidColor.rgb(r, g, b)
-        }
-        selectColor(newColor)
+        selectRgb(AndroidColor.rgb(r, g, b))
     }
 
     val importImageLauncher =
@@ -259,7 +247,7 @@ fun ExpressiveColorPickerDialog(
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
-                                PickerImageCanvas(bitmap = bitmap, onColor = { selectColor(it) })
+                                PickerImageCanvas(bitmap = bitmap, onColor = ::selectRgb)
                             }
 
                             if (!imageLoading && imageBitmap == null && imageColors.isEmpty()) {
@@ -286,7 +274,7 @@ fun ExpressiveColorPickerDialog(
                                 ) {
                                     imageColors.forEach { seed ->
                                         val isSelected = (color and 0x00FFFFFF) == (seed and 0x00FFFFFF)
-                                        val description = stringResource(R.string.sampled_color, "#${formatHex(seed, false)}")
+                                        val description = stringResource(R.string.sampled_color, "#${formatPickerHex(seed, false)}")
                                         Box(
                                             modifier = Modifier
                                                 .size(48.dp)
@@ -296,7 +284,7 @@ fun ExpressiveColorPickerDialog(
                                                     selected = isSelected
                                                 }
                                                 .background(Color(seed or 0xFF000000.toInt()))
-                                                .clickable { selectColor(seed) }
+                                                .clickable { selectRgb(seed) }
                                                 .border(
                                                     width = if (isSelected) 3.dp else 1.dp,
                                                     color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.4f),
@@ -415,7 +403,7 @@ fun ExpressiveColorPickerDialog(
                             FilledTonalButton(
                                 onClick = {
                                     imageUri = null
-                                    hex = formatHex(color, showAlpha)
+                                    hex = formatPickerHex(color, showAlpha)
                                     imageMode = true
                                 },
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -502,7 +490,7 @@ internal fun PickerColorPreview(
                             fontWeight = FontWeight.Medium,
                         )
                         Text(
-                            text = "#" + formatHex(argb, showAlpha),
+                            text = "#" + formatPickerHex(argb, showAlpha),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -838,22 +826,6 @@ private fun PickerImageCanvas(
             }
         }
     }
-}
-
-private fun formatHex(color: Int, showAlpha: Boolean): String {
-    return if (showAlpha) {
-        String.format(Locale.ROOT, "%08X", color)
-    } else {
-        String.format(Locale.ROOT, "%06X", color and 0x00FFFFFF)
-    }
-}
-
-internal fun parsePickerHex(value: String, showAlpha: Boolean): Int? {
-    val clean = value.trim().removePrefix("#")
-    if (clean.length != 6 && !(showAlpha && clean.length == 8)) return null
-    if (!clean.all { it in '0'..'9' || it in 'A'..'F' || it in 'a'..'f' }) return null
-    val bits = clean.toLong(16).toInt()
-    return if (clean.length == 6) bits or 0xFF000000.toInt() else bits
 }
 
 private fun loadWallpaperBitmap(context: Context): Pair<Bitmap?, List<Int>> {

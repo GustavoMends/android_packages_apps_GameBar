@@ -10,6 +10,7 @@ for name in CsvCodec CsvRecording FpsReading TemperatureUnits ProcessOwnership P
     path="src/com/android/gamebar/$name.kt"
     if [ -f "$path" ]; then sources+=("$path"); fi
 done
+sources+=(src/com/android/gamebar/ui/components/PickerColors.kt)
 mapfile -t stub_sources < <(rg --files tests/stubs -g '*.kt')
 if [ -f tests/stubs/android/content/Context.kt ]; then
     sources+=(src/com/android/gamebar/GameBarFpsMeter.kt src/com/android/gamebar/GameBarMemInfo.kt)

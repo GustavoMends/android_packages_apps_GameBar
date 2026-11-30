@@ -12,6 +12,7 @@ fun main() {
     testLogReaderTimestamps()
     testLogReaderSampleLows()
     testLogTime()
+    testPickerOpacity()
     testPresetDefaults()
     testPresetValidation()
     testProcessOwnership()
