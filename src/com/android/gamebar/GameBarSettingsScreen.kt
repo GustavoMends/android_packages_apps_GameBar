@@ -81,7 +81,8 @@ import com.android.gamebar.ui.components.SettingsSwitchRow
 import com.android.gamebar.ui.theme.UiStyleController
 import java.io.File
 
-private fun colorLabel(color: Int) = String.format("#%08X", color)
+private fun colorLabel(color: Int, showAlpha: Boolean = false) =
+    if (showAlpha) "#%08X".format(color) else "#%06X".format(color and 0x00FFFFFF)
 
 private enum class OverlayColorTarget(
     val preferenceKey: String,
@@ -273,7 +274,11 @@ fun GameBarSettingsScreen(
     var initialPickerColor by rememberSaveable { mutableStateOf(0) }
 
     fun openColorPicker(target: OverlayColorTarget, currentColor: Int) {
-        initialPickerColor = currentColor
+        initialPickerColor = if (target == OverlayColorTarget.BACKGROUND) {
+            currentColor
+        } else {
+            currentColor or 0xFF000000.toInt()
+        }
         activeColorPicker = target
     }
 
@@ -430,7 +435,7 @@ fun GameBarSettingsScreen(
                             SettingsSectionCard(title = context.getString(R.string.gamebar_customization)) {
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_text_size), textSize, 5, 50, defaultValue = 15) { textSize = it; putInt("game_bar_text_size", it); applyPrefs() }
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_background_transparency), bgAlpha, 0, 255, defaultValue = 255) { bgAlpha = it; putInt("game_bar_background_alpha", it); applyPrefs() }
-                                SettingsActionRow(context.getString(R.string.gamebar_overlay_background_color), colorLabel(currentBackgroundColor)) {
+                                SettingsActionRow(context.getString(R.string.gamebar_overlay_background_color), colorLabel(currentBackgroundColor, showAlpha = true)) {
                                     openColorPicker(OverlayColorTarget.BACKGROUND, currentBackgroundColor)
                                 }
                                 SettingsCustomSliderRow(context.getString(R.string.gamebar_overlay_corner_radius), cornerRadius, 0, 100, defaultValue = 30) { cornerRadius = it; putInt("game_bar_corner_radius", it); applyPrefs() }
