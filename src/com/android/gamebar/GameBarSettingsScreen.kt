@@ -205,7 +205,10 @@ fun GameBarSettingsScreen(
     var doubleTapFunction by remember(preferenceRevision) { mutableStateOf(readGestureAction("game_bar_doubletap_function", "toggle_fps_logging")) }
     var longPressEnable by remember(preferenceRevision) { mutableStateOf(prefs.getBoolean("game_bar_longpress_enable", true)) }
     var longPressFunction by remember(preferenceRevision) { mutableStateOf(readGestureAction("game_bar_longpress_function", "load_preset")) }
-    var longPressTimeout by remember(preferenceRevision) { mutableStateOf(prefs.getString("game_bar_longpress_timeout", "500") ?: "500") }
+    val defaultLongPressTimeout = PresetValues.defaults.getValue("game_bar_longpress_timeout") as String
+    var longPressTimeout by remember(preferenceRevision) {
+        mutableStateOf(prefs.getString("game_bar_longpress_timeout", defaultLongPressTimeout) ?: defaultLongPressTimeout)
+    }
 
     val fpsDisplayOptions = listOf(
         SelectOption("basic", context.getString(R.string.gamebar_basic_current_fps_only)),
@@ -238,7 +241,13 @@ fun GameBarSettingsScreen(
         SelectOption("1000", context.getString(R.string.gamebar_1_second)),
         SelectOption("2000", context.getString(R.string.gamebar_2_seconds)),
         SelectOption("3000", context.getString(R.string.gamebar_3_seconds)),
-    )
+    ).map { option ->
+        if (option.value == defaultLongPressTimeout) {
+            option.copy(label = option.label + stringResource(R.string.gamebar_default))
+        } else {
+            option
+        }
+    }
     fun colorLabel(color: Int): String = String.format("#%08X", color)
     fun openColorPicker(dialogId: Int, currentColor: Int, showAlpha: Boolean) {
         val activity = context as? FragmentActivity ?: return
