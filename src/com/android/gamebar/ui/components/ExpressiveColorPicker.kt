@@ -18,6 +18,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateDpAsState
@@ -105,7 +106,6 @@ fun ExpressiveColorPickerDialog(
     var imageBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var imageColors by remember { mutableStateOf<List<Int>>(emptyList()) }
     var imageLoading by remember { mutableStateOf(false) }
-    var imageFailed by remember { mutableStateOf(false) }
     var rgbMode by rememberSaveable { mutableStateOf(false) }
 
     val scroll = rememberScrollState()
@@ -164,30 +164,33 @@ fun ExpressiveColorPickerDialog(
             }
         }
 
+    fun openImage() {
+        try {
+            importImageLauncher.launch("image/*")
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.image_load_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     LaunchedEffect(imageMode, imageUri) {
         scroll.scrollTo(0)
-        if (imageMode) {
-            keyboard?.hide()
-            imageLoading = true
-            imageFailed = false
-            withContext(Dispatchers.IO) {
-                if (imageUri == null) {
-                    val (bmp, seeds) = loadWallpaperBitmap(context)
-                    imageBitmap = bmp
-                    imageColors = seeds
-                    imageFailed = bmp == null
-                } else {
-                    val bmp = decodeUriBitmap(context, Uri.parse(imageUri))
-                    imageBitmap = bmp
-                    imageColors = emptyList()
-                    imageFailed = bmp == null
-                }
+        if (!imageMode) return@LaunchedEffect
+
+        keyboard?.hide()
+        imageLoading = true
+        imageBitmap = null
+        imageColors = emptyList()
+        val uri = imageUri
+        val (bitmap, colors) = withContext(Dispatchers.IO) {
+            if (uri == null) {
+                loadWallpaperBitmap(context)
+            } else {
+                decodeUriBitmap(context, Uri.parse(uri)) to emptyList()
             }
-            imageLoading = false
-        } else {
-            imageBitmap = null
-            imageColors = emptyList()
         }
+        imageBitmap = bitmap
+        imageColors = colors
+        imageLoading = false
     }
 
     val parsed = parsePickerHex(hex, showAlpha)
@@ -255,7 +258,7 @@ fun ExpressiveColorPickerDialog(
                             PickerImageCanvas(bitmap = bitmap, onColor = ::selectColor)
                         }
 
-                        if (imageFailed) {
+                        if (!imageLoading && imageBitmap == null && imageColors.isEmpty()) {
                             Text(
                                 text = stringResource(
                                     if (imageUri == null) R.string.wallpaper_image_unavailable
@@ -304,11 +307,7 @@ fun ExpressiveColorPickerDialog(
                         }
 
                         OutlinedButton(
-                            onClick = {
-                                try {
-                                    importImageLauncher.launch("image/*")
-                                } catch (_: ActivityNotFoundException) {}
-                            },
+                            onClick = ::openImage,
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(16.dp),
                         ) {
@@ -415,11 +414,7 @@ fun ExpressiveColorPickerDialog(
                         }
 
                         OutlinedButton(
-                            onClick = {
-                                try {
-                                    importImageLauncher.launch("image/*")
-                                } catch (_: ActivityNotFoundException) {}
-                            },
+                            onClick = ::openImage,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                             shape = RoundedCornerShape(16.dp),
                         ) {
@@ -786,6 +781,7 @@ private fun PickerImageCanvas(
     var bounds by remember { mutableStateOf(IntSize.Zero) }
     var selectedPoint by remember(bitmap) { mutableStateOf<Offset?>(null) }
     val haptic = LocalHapticFeedback.current
+    val currentOnColor by rememberUpdatedState(onColor)
 
     Box(
         modifier = Modifier
@@ -805,7 +801,7 @@ private fun PickerImageCanvas(
                     val y = (point.y - (bounds.height - bitmap.height * scale) / 2) / scale
                     if (x >= 0 && y >= 0 && x < bitmap.width && y < bitmap.height) {
                         selectedPoint = Offset(x / bitmap.width, y / bitmap.height)
-                        onColor(bitmap.getPixel(x.toInt(), y.toInt()))
+                        currentOnColor(bitmap.getPixel(x.toInt(), y.toInt()))
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     }
                 }
@@ -855,33 +851,32 @@ internal fun parsePickerHex(value: String, showAlpha: Boolean): Int? {
 }
 
 private fun loadWallpaperBitmap(context: Context): Pair<Bitmap?, List<Int>> {
-    return try {
-        val wm = WallpaperManager.getInstance(context)
-        val colors = mutableListOf<Int>()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)?.let { wc ->
-                colors.add(wc.primaryColor.toArgb())
-                wc.secondaryColor?.let { colors.add(it.toArgb()) }
-                wc.tertiaryColor?.let { colors.add(it.toArgb()) }
+    val wm = WallpaperManager.getInstance(context)
+    val colors = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+        runCatching { wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) }
+            .getOrNull()?.let { colors ->
+                listOfNotNull(colors.primaryColor, colors.secondaryColor, colors.tertiaryColor)
+                    .map { it.toArgb() }
+                    .distinct()
+            }.orEmpty()
+    } else {
+        emptyList()
+    }
+    // Android can deny access to the drawable while still providing its colors.
+    val bitmap = runCatching {
+        wm.drawable?.let { drawable ->
+            val width = drawable.intrinsicWidth.coerceAtLeast(1)
+            val height = drawable.intrinsicHeight.coerceAtLeast(1)
+            val scale = minOf(1200f / maxOf(width, height), 1f)
+            val targetWidth = (width * scale).toInt().coerceAtLeast(1)
+            val targetHeight = (height * scale).toInt().coerceAtLeast(1)
+            Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888).also {
+                drawable.setBounds(0, 0, targetWidth, targetHeight)
+                drawable.draw(android.graphics.Canvas(it))
             }
         }
-        val drawable = wm.drawable
-        val bmp = if (drawable != null) {
-            val w = drawable.intrinsicWidth.coerceAtLeast(1)
-            val h = drawable.intrinsicHeight.coerceAtLeast(1)
-            val scale = minOf(1200f / maxOf(w, h), 1f)
-            val targetW = (w * scale).toInt().coerceAtLeast(1)
-            val targetH = (h * scale).toInt().coerceAtLeast(1)
-            val bitmap = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
-            val canvas = android.graphics.Canvas(bitmap)
-            drawable.setBounds(0, 0, targetW, targetH)
-            drawable.draw(canvas)
-            bitmap
-        } else null
-        Pair(bmp, colors)
-    } catch (_: Exception) {
-        Pair(null, emptyList())
-    }
+    }.getOrNull()
+    return bitmap to colors
 }
 
 private fun decodeUriBitmap(context: Context, uri: Uri): Bitmap? {
