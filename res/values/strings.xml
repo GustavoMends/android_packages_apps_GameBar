@@ -460,7 +460,10 @@
     <string name="wallpaper_image_unavailable">Wallpaper image unavailable</string>
     <string name="image_load_failed">Failed to load image</string>
     <string name="wallpaper_extracted_colors">Wallpaper colors</string>
-    <string name="sampled_color">Sampled color %s</string>
+    <string name="picker_swatch_color">Color %1$s</string>
+    <string name="show_color_presets">Show preset colors</string>
+    <string name="hide_color_presets">Hide preset colors</string>
+    <string name="color_presets_shades">Shades</string>
     <string name="adjust_color">Adjust color</string>
     <string name="image_palette">Sample from image</string>
     <string name="default_color">Use default</string>

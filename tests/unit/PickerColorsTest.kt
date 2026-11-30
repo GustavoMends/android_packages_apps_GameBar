@@ -2,6 +2,8 @@ package com.android.gamebar
 
 import com.android.gamebar.ui.components.formatPickerHex
 import com.android.gamebar.ui.components.parsePickerHex
+import com.android.gamebar.ui.components.pickerColorShades
+import com.android.gamebar.ui.components.pickerPresetColors
 import com.android.gamebar.ui.components.replacePickerRgb
 import com.android.gamebar.ui.components.setPickerOpacity
 
@@ -33,4 +35,23 @@ fun testPickerOpacity() {
         check(draft ushr 24 == alpha)
         check(parsePickerHex(formatPickerHex(draft, showAlpha = true), showAlpha = true) == draft)
     }
+}
+
+fun testPickerPalette() {
+    check(pickerPresetColors.size == 20)
+    check(pickerPresetColors.distinct() == pickerPresetColors)
+    check(pickerPresetColors.first() == 0xF44336)
+    check(pickerPresetColors.last() == 0x000000)
+
+    val legacyRedShades = listOf(
+        0xFEECEB, 0xFCC7C3, 0xFAA19B, 0xF88279, 0xF66257, 0xD63B2F,
+        0xB73229, 0x992A22, 0x7A221B, 0x4F1612, 0x491410, 0x370F0C,
+    )
+    val draft = setPickerOpacity(0x66112233, 0.25f)
+    val preset = replacePickerRgb(draft, pickerPresetColors.first())
+    check(preset == 0x40F44336)
+    check(pickerColorShades(preset) == legacyRedShades)
+    val shade = replacePickerRgb(preset, legacyRedShades.first())
+    check(shade == 0x40FEECEB)
+    check(formatPickerHex(shade, showAlpha = true) == "40FEECEB")
 }

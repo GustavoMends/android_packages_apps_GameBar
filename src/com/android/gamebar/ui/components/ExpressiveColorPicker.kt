@@ -29,7 +29,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -37,12 +36,15 @@ import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -66,9 +68,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -111,6 +113,8 @@ fun ExpressiveColorPickerDialog(
     var imageColors by remember(imageMode, imageUri) { mutableStateOf<List<Int>>(emptyList()) }
     var imageLoading by remember(imageMode, imageUri) { mutableStateOf(imageMode) }
     var rgbMode by rememberSaveable { mutableStateOf(false) }
+    var showPresets by rememberSaveable { mutableStateOf(false) }
+    var shadeBase by rememberSaveable { mutableStateOf<Int?>(null) }
 
     val scroll = key(imageMode, imageUri) { rememberScrollState() }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -121,6 +125,7 @@ fun ExpressiveColorPickerDialog(
     var hsv by rememberSaveable { mutableStateOf(originalHsv.copyOf()) }
 
     fun selectColor(value: Int, updateHex: Boolean = true) {
+        shadeBase = null
         color = if (showAlpha) value else (value or 0xFF000000.toInt())
         if (updateHex) hex = formatPickerHex(color, showAlpha)
         hsv = FloatArray(3).also {
@@ -135,6 +140,7 @@ fun ExpressiveColorPickerDialog(
     }
 
     fun changeHsv(value: FloatArray) {
+        shadeBase = null
         hsv = value
         color = replacePickerRgb(color, AndroidColor.HSVToColor(value))
         hex = formatPickerHex(color, showAlpha)
@@ -268,31 +274,11 @@ fun ExpressiveColorPickerDialog(
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                                ) {
-                                    imageColors.forEach { seed ->
-                                        val isSelected = (color and 0x00FFFFFF) == (seed and 0x00FFFFFF)
-                                        val description = stringResource(R.string.sampled_color, "#${formatPickerHex(seed, false)}")
-                                        Box(
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(CircleShape)
-                                                .semantics {
-                                                    contentDescription = description
-                                                    selected = isSelected
-                                                }
-                                                .background(Color(seed or 0xFF000000.toInt()))
-                                                .clickable { selectRgb(seed) }
-                                                .border(
-                                                    width = if (isSelected) 3.dp else 1.dp,
-                                                    color = if (isSelected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.4f),
-                                                    shape = CircleShape,
-                                                ),
-                                        )
-                                    }
-                                }
+                                PickerColorSwatches(
+                                    colors = imageColors,
+                                    selectedColor = color,
+                                    onSelect = ::selectRgb,
+                                )
                             }
 
                             FilledTonalButton(
@@ -311,6 +297,44 @@ fun ExpressiveColorPickerDialog(
                                 Text(stringResource(R.string.pick_image))
                             }
                         } else {
+                            OutlinedButton(
+                                onClick = {
+                                    showPresets = !showPresets
+                                    if (showPresets) keyboard?.hide()
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                val label = if (showPresets) R.string.hide_color_presets else R.string.show_color_presets
+                                Text(stringResource(label))
+                            }
+
+                            if (showPresets) {
+                                PickerColorSwatches(
+                                    colors = pickerPresetColors,
+                                    selectedColor = color,
+                                    onSelect = ::selectRgb,
+                                )
+
+                                val baseRgb = (shadeBase ?: color) and 0x00FFFFFF
+                                val shades = remember(baseRgb) {
+                                    pickerColorShades(baseRgb).distinct().filter { it != baseRgb }
+                                }
+                                Text(
+                                    text = stringResource(R.string.color_presets_shades),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    modifier = Modifier.semantics { heading() },
+                                )
+                                PickerColorSwatches(
+                                    colors = shades,
+                                    selectedColor = color,
+                                    onSelect = {
+                                        selectRgb(it)
+                                        // Keep this set available while the user tries its shades.
+                                        shadeBase = baseRgb
+                                    },
+                                )
+                            }
+
                             // 2D Saturation/Brightness Field + Hue Slider
                             PickerColorField(hsv = hsv, onChange = { s, v ->
                                 changeHsv(floatArrayOf(hsv[0], s, v))
@@ -443,6 +467,52 @@ fun ExpressiveColorPickerDialog(
                             Text(stringResource(R.string.use_color))
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PickerColorSwatches(
+    colors: List<Int>,
+    selectedColor: Int,
+    onSelect: (Int) -> Unit,
+) {
+    val selectedRgb = selectedColor and 0x00FFFFFF
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        colors.forEach { swatch ->
+            val isSelected = selectedRgb == (swatch and 0x00FFFFFF)
+            val swatchColor = Color(swatch or 0xFF000000.toInt())
+            val description = stringResource(R.string.picker_swatch_color, "#${formatPickerHex(swatch, false)}")
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(swatchColor)
+                    .border(
+                        width = if (isSelected) 3.dp else 1.dp,
+                        color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                        shape = CircleShape,
+                    )
+                    .selectable(
+                        selected = isSelected,
+                        onClick = { onSelect(swatch) },
+                        role = Role.RadioButton,
+                    )
+                    .semantics { contentDescription = description },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (isSelected) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = if (swatchColor.luminance() > 0.179f) Color.Black else Color.White,
+                    )
                 }
             }
         }
