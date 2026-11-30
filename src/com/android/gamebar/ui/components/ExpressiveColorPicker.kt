@@ -18,6 +18,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -84,6 +85,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.android.gamebar.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.InputStream
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -184,7 +186,7 @@ fun ExpressiveColorPickerDialog(
             if (uri == null) {
                 loadWallpaperBitmap(context)
             } else {
-                decodeUriBitmap(context, Uri.parse(uri)) to emptyList()
+                decodePickerBitmap { context.contentResolver.openInputStream(Uri.parse(uri)) } to emptyList()
             }
         }
         imageBitmap = bitmap
@@ -866,42 +868,27 @@ private fun loadWallpaperBitmap(context: Context): Pair<Bitmap?, List<Int>> {
     } else {
         emptyList()
     }
-    // Android can deny access to the drawable while still providing its colors.
-    val bitmap = runCatching {
-        wm.drawable?.let { drawable ->
-            val width = drawable.intrinsicWidth.coerceAtLeast(1)
-            val height = drawable.intrinsicHeight.coerceAtLeast(1)
-            val scale = minOf(1200f / maxOf(width, height), 1f)
-            val targetWidth = (width * scale).toInt().coerceAtLeast(1)
-            val targetHeight = (height * scale).toInt().coerceAtLeast(1)
-            Bitmap.createBitmap(targetWidth, targetHeight, Bitmap.Config.ARGB_8888).also {
-                drawable.setBounds(0, 0, targetWidth, targetHeight)
-                drawable.draw(android.graphics.Canvas(it))
-            }
-        }
-    }.getOrNull()
+    // A wallpaper drawable can stand in for a live wallpaper with the built-in image.
+    val bitmap = decodePickerBitmap {
+        wm.getWallpaperFile(WallpaperManager.FLAG_SYSTEM)?.let { ParcelFileDescriptor.AutoCloseInputStream(it) }
+    }
     return bitmap to colors
 }
 
-private fun decodeUriBitmap(context: Context, uri: Uri): Bitmap? {
-    return try {
-        context.contentResolver.openInputStream(uri)?.use { stream ->
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeStream(stream, null, bounds)
-            val maxDim = maxOf(bounds.outWidth, bounds.outHeight)
-            var sampleSize = 1
-            while (maxDim / sampleSize > 1200) {
-                sampleSize *= 2
-            }
-            context.contentResolver.openInputStream(uri)?.use { innerStream ->
-                val opts = BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                    inPreferredConfig = Bitmap.Config.ARGB_8888
-                }
-                BitmapFactory.decodeStream(innerStream, null, opts)
-            }
-        }
-    } catch (_: Exception) {
-        null
+private fun decodePickerBitmap(openStream: () -> InputStream?): Bitmap? = runCatching {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    val stream = openStream() ?: return null
+    stream.use { BitmapFactory.decodeStream(it, null, bounds) }
+    val maxDimension = maxOf(bounds.outWidth, bounds.outHeight)
+    if (maxDimension <= 0) return null
+
+    var sampleSize = 1
+    while (maxDimension / sampleSize > 1200) {
+        sampleSize *= 2
     }
-}
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = sampleSize
+        inPreferredConfig = Bitmap.Config.ARGB_8888
+    }
+    openStream()?.use { BitmapFactory.decodeStream(it, null, options) }
+}.getOrNull()
