@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">டைலைச் சேர்</string>
+    <string name="tile_added">டைல் சேர்க்கப்பட்டது</string>
+    <string name="tile_not_added">டைல் சேர்க்கப்படவில்லை</string>
+    <string name="tile_already_added">டைல் ஏற்கெனவே சேர்க்கப்பட்டுள்ளது</string>
+    <string name="tile_on">ஆன்</string>
+    <string name="tile_off">ஆஃப்</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">பிற ஆப்ஸின் மேல் FPS, வெப்பநிலை, வளங்களின் பயன்பாடு ஆகியவற்றைக் காட்டும்</string>
+    <string name="overlay_permission_required">பிற ஆப்ஸின் மேல் தெரிய GameBarஐ அனுமதிக்கவும்</string>
+    <string name="overlay_permission_granted">இப்போது பிற ஆப்ஸின் மேல் GameBarஐக் காட்டலாம்</string>
+    <string name="overlay_permission_denied">பிற ஆப்ஸின் மேல் தெரிய GameBarக்கு அனுமதி தேவை</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">செயல்திறன் பேனலைக் காட்டு அல்லது மறை</string>
+    <string name="game_bar_user_guide">பயனர் வழிகாட்டி</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">முன்னமைவு</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">பேனல் வடிவம்: %s</string>
+    <string name="toast_auto_logging_enabled">இந்த ஆப்ஸின் பதிவுகள் தானாகச் சேமிக்கப்படும்</string>
+    <string name="toast_manual_logging_stopped">கைமுறைப் பதிவு சேமிக்கப்பட்டது</string>
+    <string name="toast_capture_stopped">தரவு சேகரிப்பு நிறுத்தப்பட்டு தரவு ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="toast_capture_started">தரவு சேகரிப்பு தொடங்கியது</string>
+    <string name="toast_screenshot_taken">ஸ்கிரீன்ஷாட் எடுக்கப்பட்டது</string>
+    <string name="toast_screenshot_failed">ஸ்கிரீன்ஷாட் எடுக்க முடியவில்லை</string>
+    <string name="toast_screen_recorder_unavailable">திரைப் பதிவு வசதி கிடைக்கவில்லை</string>
+    <string name="toast_screen_recording_started">திரைப் பதிவு தொடங்கியது</string>
+    <string name="toast_screen_recording_stopped">திரைப் பதிவு நிறுத்தப்பட்டது</string>
+    <string name="toast_screen_recording_failed">திரைப் பதிவைத் தொடங்கவோ நிறுத்தவோ முடியவில்லை</string>
+    <string name="toast_manual_logging_started">%s ஆப்ஸுக்கான கைமுறைப் பதிவு தொடங்கியது</string>
+    <string name="toast_manual_logging_started_pkg">%s ஆப்ஸுக்கான கைமுறைப் பதிவு தொடங்கியது</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">பதிவுகளைக் கண்காணிக்கத் தொடங்குவதில் பிழை: %s</string>
+    <string name="toast_no_manual_logs">கைமுறைப் பதிவுகள் இல்லை</string>
+    <string name="toast_failed_analyze_log">பதிவுக் கோப்பைப் பகுப்பாய்வு செய்ய முடியவில்லை</string>
+    <string name="toast_file_location">கோப்பின் இருப்பிடம்: %s</string>
+    <string name="toast_file_saved_at">கோப்பு சேமிக்கப்பட்ட இடம்: %s</string>
+    <string name="toast_log_deleted">பதிவுக் கோப்பு நீக்கப்பட்டது</string>
+    <string name="toast_log_delete_failed">பதிவுக் கோப்பை நீக்க முடியவில்லை</string>
+    <string name="toast_error_deleting_file">கோப்பை நீக்குவதில் பிழை: %s</string>
+    <string name="toast_error_loading_apps">ஆப்ஸை ஏற்றுவதில் பிழை: %s</string>
+    <string name="toast_error_loading_logs">பதிவுகளை ஏற்றுவதில் பிழை: %s</string>
+    <string name="toast_saved_file">சேமிக்கப்பட்டது: %s</string>
+    <string name="toast_failed_save">சேமிக்க முடியவில்லை: %s</string>
+    <string name="toast_error_generic">பிழை: %s</string>
+    <string name="toast_graphics_ready">படம் பகிரத் தயார்</string>
+    <string name="toast_failed_share">பகிர முடியவில்லை: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">கைமுறைப் பதிவுகள்</string>
+    <string name="dialog_title_analyzing_log">பதிவு பகுப்பாய்வு செய்யப்படுகிறது…</string>
+    <string name="dialog_title_delete_log">பதிவுக் கோப்பை நீக்கவா?</string>
+    <string name="dialog_title_session_analytics">📊 அமர்வுப் பகுப்பாய்வு</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">அமர்வுத் தரவு செயலாக்கப்படுகிறது</string>
+    <string name="dialog_message_delete_log">இந்தச் செயலைச் செயல்தவிர்க்க முடியாது.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">மூடு</string>
+    <string name="button_delete">நீக்கு</string>
+    <string name="button_cancel">ரத்துசெய்</string>
+    <string name="button_actions">⋮ செயல்கள்</string>
+    <string name="button_capturing">தரவு சேகரிக்கப்படுகிறது…</string>
+    <string name="button_start_capture">தரவு சேகரிப்பைத் தொடங்கு</string>
+    <string name="button_enable_per_app">ஆப்ஸ் வாரியாகப் பதிவை இயக்கு</string>
+    <string name="button_no_apps_enabled">ஆப்ஸ் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="button_per_app_active">ஆப்ஸ் வாரியாகப் பதிவு இயக்கப்பட்டுள்ளது</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">பதிவுக் கோப்பைப் பகிர்</string>
+    <string name="chooser_share_graphics">விளக்கப்படங்களைப் பகிர்</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar செயல்திறன் பதிவு</string>
+    <string name="intent_extra_text">GameBar செயல்திறன் பதிவு: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">பதிவுகளைத் தேடு</string>
+    <string name="hint_search_apps">ஆப்ஸைத் தேடு</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">அமைப்புகளும் முன்னமைவுகளும்</string>
+    <string name="preset_category_summary">தோற்றம், ஆப்ஸ் அமைப்புகள், முன்னமைவுகள் ஆகியவற்றை நிர்வகிக்கலாம்</string>
+    <string name="preset_save_current">தற்போதைய அமைப்புகளைச் சேமி</string>
+    <string name="preset_save_current_summary">இந்த அமைப்புகளை மீண்டும் பயன்படுத்த முன்னமைவை உருவாக்கும்</string>
+    <string name="preset_import">முன்னமைவை இறக்குமதி செய்</string>
+    <string name="preset_import_summary">ஏற்றுமதி செய்த முன்னமைவைச் சேமித்த பட்டியலில் சேர்க்கும்</string>
+    <string name="preset_reset_default">அமைப்புகளை மீட்டமை</string>
+    <string name="preset_reset_default_summary">பேனலின் அளவீடுகள், தோற்றம், சைகைகளை இயல்புநிலைக்கு மீட்டமைக்கும்</string>
+    <string name="preset_saved_presets">சேமித்த முன்னமைவுகள்</string>
+    <string name="preset_no_presets">முன்னமைவுகள் எதுவும் சேமிக்கப்படவில்லை</string>
+    <string name="preset_no_presets_desc">முன்னமைவை உருவாக்கத் தற்போதைய அமைப்புகளைச் சேமிக்கவும்</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">முன்னமைவைச் சேமி</string>
+    <string name="dialog_title_rename_preset">முன்னமைவின் பெயரை மாற்று</string>
+    <string name="dialog_title_delete_preset">முன்னமைவை நீக்கவா?</string>
+    <string name="dialog_title_preset_options">முன்னமைவு விருப்பங்கள்</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">முன்னமைவுக்குப் பெயரிடவும்</string>
+    <string name="dialog_message_delete_preset">இந்தச் செயலைச் செயல்தவிர்க்க முடியாது.\n\n%s</string>
+    <string name="dialog_message_load_preset">தற்போதைய அமைப்புகளுக்குப் பதிலாக இந்த முன்னமைவைப் பயன்படுத்தவா?</string>
+    <string name="dialog_message_reset_default">பேனலின் தற்போதைய அமைப்புகள் மாற்றப்படும்.\n\nசேமித்த முன்னமைவுகள் அப்படியே இருக்கும்.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">பயன்படுத்து</string>
+    <string name="preset_action_export">ஏற்றுமதி செய்</string>
+    <string name="preset_action_rename">பெயர் மாற்று</string>
+    <string name="preset_action_delete">நீக்கு</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">முன்னமைவு சேமிக்கப்பட்டது: %s</string>
+    <string name="toast_preset_loaded">முன்னமைவு பயன்படுத்தப்பட்டது: %s</string>
+    <string name="toast_preset_deleted">முன்னமைவு நீக்கப்பட்டது</string>
+    <string name="toast_preset_renamed">முன்னமைவின் பெயர் மாற்றப்பட்டது</string>
+    <string name="toast_preset_exported">முன்னமைவு ஏற்றுமதி செய்யப்பட்ட இடம்: %s</string>
+    <string name="toast_preset_imported">முன்னமைவு இறக்குமதி செய்யப்பட்டது</string>
+    <string name="toast_preset_save_failed">முன்னமைவைச் சேமிக்க முடியவில்லை</string>
+    <string name="toast_preset_load_failed">முன்னமைவைப் பயன்படுத்த முடியவில்லை</string>
+    <string name="toast_preset_delete_failed">முன்னமைவை நீக்க முடியவில்லை</string>
+    <string name="toast_preset_export_failed">முன்னமைவை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="toast_preset_import_failed">முன்னமைவை இறக்குமதி செய்ய முடியவில்லை</string>
+    <string name="toast_preset_name_empty">முன்னமைவுக்குப் பெயரிடவும்</string>
+    <string name="toast_preset_reset_success">இயல்புநிலை அமைப்புகள் மீட்டமைக்கப்பட்டன</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">முன்னமைவின் பெயர்</string>
+    <string name="preset_created">உருவாக்கிய தேதி: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">முன்னமைவுகளுக்கான ஷார்ட்கட்டை மாற்றவா?</string>
+    <string name="warning_longpress_change_message">பேனலைத் தொட்டுப் பிடித்தால் இனி வேறு செயல் நடக்கும்.\n\nமுன்னமைவுகளை இன்னும் இரு வழிகளில் பயன்படுத்தலாம்:\n• GameBar இல் உள்ள முன்னமைவு தாவலில் இருந்து\n• பேனலில் வேறொரு சைகை மூலம்\n\nஷார்ட்கட்டை மாற்றவா?</string>
+    <string name="warning_longpress_checkbox">மீண்டும் காட்டாதே</string>
+    <string name="warning_proceed">மாற்று</string>
+    <string name="warning_cancel">ரத்துசெய்</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">ஆப்ஸ் பட்டியலில் ஐகான்</string>
+    <string name="fps_record_title">FPS பதிவுகள்</string>
+    <string name="fps_record_summary">ஒவ்வொரு அமர்வின் விளக்கப்படங்களையும் புள்ளிவிவரங்களையும் காட்டும்</string>
+    <string name="fps_record_empty">பதிவுசெய்த அமர்வுகள் இல்லை</string>
+    <string name="fps_record_stats_title">அமர்வுச் சுருக்கம்</string>
+
+    <string name="gamebar_configure_per_app_gamebar">தேர்ந்தெடுத்த ஆப்ஸில் GameBar</string>
+    <string name="gamebar_basic_current_fps_only">அடிப்படை (தற்போதைய FPS மட்டும்)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">மேம்பட்டது (தற்போதைய FPS மற்றும் குறைந்த 1%, 0.1% மாதிரிகளின் சராசரி)</string>
+    <string name="gamebar_new_api_default">Android API (இயல்பு)</string>
+    <string name="gamebar_legacy_sysfs">நேரடி அளவீடு (பழைய முறை)</string>
+    <string name="gamebar_every_500ms">500 ms இடைவெளியில்</string>
+    <string name="gamebar_every_second">ஒவ்வொரு வினாடியும்</string>
+    <string name="gamebar_every_2_seconds">2 வினாடிகளுக்கு ஒருமுறை</string>
+    <string name="gamebar_every_5_seconds">5 வினாடிகளுக்கு ஒருமுறை</string>
+    <string name="gamebar_full">முழுமையானது</string>
+    <string name="gamebar_minimal">சுருக்கமானது</string>
+    <string name="gamebar_side_by_side">அடுத்தடுத்து</string>
+    <string name="gamebar_stacked">செங்குத்தாக</string>
+    <string name="gamebar_no_action">செயல் ஏதுமில்லை</string>
+    <string name="gamebar_start_stop_fps_logging">FPS பதிவைத் தொடங்கு அல்லது நிறுத்து</string>
+    <string name="gamebar_length_adjustment_mode">பேனல் அகலத்தை மாற்று</string>
+    <string name="gamebar_toggle_full_minimal_format">முழு வடிவத்திற்கும் சுருக்கமான வடிவத்திற்கும் இடையே மாறு</string>
+    <string name="gamebar_open_gamebar_settings">GameBar அமைப்புகளைத் திற</string>
+    <string name="gamebar_take_screenshot">ஸ்கிரீன்ஷாட் எடுத்தல்</string>
+    <string name="gamebar_start_stop_screen_record">திரைப் பதிவைத் தொடங்கு அல்லது நிறுத்து</string>
+    <string name="gamebar_load_preset_quick">முன்னமைவைப் பயன்படுத்து</string>
+    <string name="gamebar_0_5_seconds">0.5 வி.</string>
+    <string name="gamebar_1_second">1 வி.</string>
+    <string name="gamebar_2_seconds">2 வி.</string>
+    <string name="gamebar_3_seconds">3 வி.</string>
+    <string name="gamebar_overlay_features">பேனல் அளவீடுகள்</string>
+    <string name="gamebar_customization">தனிப்பயனாக்கம்</string>
+    <string name="gamebar_overlay_features_and_fps_method">காட்ட வேண்டிய அளவீடுகளையும் FPS அளவிடும் முறையையும் அமைக்கலாம்</string>
+    <string name="gamebar_customization_summary">நிறங்கள், அளவீடுகளின் அமைப்பு, சைகை ஷார்ட்கட்டுகளை மாற்றலாம்</string>
+    <string name="gamebar_main_switch">முதன்மை சுவிட்ச்</string>
+    <string name="gamebar_enable_gamebar_overlay">செயல்திறன் பேனல்</string>
+    <string name="gamebar_features">அளவீடுகள்</string>
+    <string name="gamebar_stats_methods">FPS, பயன்பாடு, வெப்பநிலை</string>
+    <string name="gamebar_ui_style">தோற்றம்</string>
+    <string name="gamebar_customizations">நிறங்கள், எழுத்துருக்கள், சைகைகள்</string>
+    <string name="gamebar_records">பதிவுகள்</string>
+    <string name="gamebar_fps_tracking_logs">பதிவுசெய்த அமர்வுகள்</string>
+    <string name="gamebar_settings">அமைப்புகள்</string>
+    <string name="gamebar_app_configs">ஆப்ஸும் முன்னமைவுகளும்</string>
+    <string name="gamebar_fps_overlay">FPS கவுன்டர்</string>
+    <string name="gamebar_show_current_fps">ஆப்ஸ் வினாடிக்கு எத்தனை ஃபிரேம்களைக் காட்டுகிறது எனத் தெரிவிக்கும்</string>
+    <string name="gamebar_fps_display_mode">கவுன்டர் விவரங்கள்</string>
+    <string name="gamebar_select_fps_method">FPS அளவிடும் முறை</string>
+    <string name="gamebar_estimated_frame_interval">மதிப்பிடப்பட்ட ஃபிரேம் இடைவெளி</string>
+    <string name="gamebar_frame_interval_summary">ஒவ்வொரு FPS மாதிரியிலிருந்தும் ஒரு ஃபிரேமுக்கான நேரத்தை மில்லிவினாடிகளில் கணக்கிடும்</string>
+    <string name="gamebar_device_temperature">சாதனத்தின் வெப்பநிலை</string>
+    <string name="gamebar_show_device_temperature">பேட்டரியின் வெப்பநிலை சென்சாரைப் பயன்படுத்தும்</string>
+    <string name="gamebar_cpu_usage">CPU பயன்பாடு</string>
+    <string name="gamebar_show_current_cpu_usage">பயன்பாட்டில் உள்ள செயலாக்கத் திறனைச் சதவீதமாகக் காட்டும்</string>
+    <string name="gamebar_cpu_clock_speeds">CPU அதிர்வெண்</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">ஒவ்வொரு கோரின் அதிர்வெண்ணையும் MHz இல் காட்டும்</string>
+    <string name="gamebar_cpu_temperature">CPU வெப்பநிலை</string>
+    <string name="gamebar_show_cpu_temperature">செயலியின் சென்சார் அளவீட்டை °C இல் காட்டும்</string>
+    <string name="gamebar_ram_usage">RAM பயன்பாடு</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">சாதனத்தில் பயன்படுத்தப்படும் மொத்த நினைவகத்தை MB இல் காட்டும்</string>
+    <string name="gamebar_ram_frequency">RAM அதிர்வெண்</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">நினைவக பஸ் அதிர்வெண்ணை MHz அல்லது GHz இல் காட்டும்</string>
+    <string name="gamebar_ram_temperature">RAM வெப்பநிலை</string>
+    <string name="gamebar_show_current_ram_temperature">நினைவக சென்சாரின் அளவீட்டை °C இல் காட்டும்</string>
+    <string name="gamebar_gpu_usage">GPU பயன்பாடு</string>
+    <string name="gamebar_show_gpu_usage_percentage">பயன்பாட்டில் உள்ள கிராஃபிக்ஸ் திறனைச் சதவீதமாகக் காட்டும்</string>
+    <string name="gamebar_gpu_clock_speed">GPU அதிர்வெண்</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">கிராஃபிக்ஸ் செயலியின் அதிர்வெண்ணை MHz இல் காட்டும்</string>
+    <string name="gamebar_gpu_temperature">GPU வெப்பநிலை</string>
+    <string name="gamebar_show_current_gpu_temperature">கிராஃபிக்ஸ் செயலியின் சென்சார் அளவீட்டை °C இல் காட்டும்</string>
+    <string name="gamebar_text_size">உரை அளவு</string>
+    <string name="gamebar_background_transparency">பின்னணி ஒளிபுகாத்தன்மை</string>
+    <string name="gamebar_overlay_background_color">பின்னணி நிறம்</string>
+    <string name="gamebar_overlay_corner_radius">மூலை வளைவு</string>
+    <string name="gamebar_overlay_padding">ஓர இடைவெளி</string>
+    <string name="gamebar_item_spacing">அளவீடுகளுக்கு இடையிலான இடைவெளி</string>
+    <string name="gamebar_overlay_length">பேனல் அகலம்</string>
+    <string name="gamebar_update_interval">புதுப்பிப்பு இடைவெளி</string>
+    <string name="gamebar_stat_title_color">லேபிள் நிறம்</string>
+    <string name="gamebar_stat_value_color">மதிப்புகளின் நிறம்</string>
+    <string name="gamebar_overlay_font_style">பேனல் எழுத்துரு</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">தேர்ந்தெடுக்கும் முன் ஒவ்வொரு எழுத்துருவையும் முன்னோட்டமிடலாம்</string>
+    <string name="gamebar_overlay_format">பேனல் வடிவம்</string>
+    <string name="gamebar_split_config">அளவீடுகளின் அமைப்பு</string>
+    <string name="gamebar_split_mode">திசை</string>
+    <string name="gamebar_overlay_gesture_controls">பேனல் சைகைகள்</string>
+    <string name="gamebar_enable_single_tap">ஒருமுறை தட்டுதல்</string>
+    <string name="gamebar_tap_once_to_perform_an_action">பேனலை ஒருமுறை தட்டினால் ஷார்ட்கட் இயங்கும்</string>
+    <string name="gamebar_single_tap_function">ஒருமுறை தட்டினால் நடக்கும் செயல்</string>
+    <string name="gamebar_enable_double_tap">இருமுறை தட்டுதல்</string>
+    <string name="gamebar_double_tap_to_perform_an_action">பேனலை இருமுறை தட்டினால் ஷார்ட்கட் இயங்கும்</string>
+    <string name="gamebar_double_tap_function">இருமுறை தட்டினால் நடக்கும் செயல்</string>
+    <string name="gamebar_enable_long_press">தொட்டுப் பிடித்தல்</string>
+    <string name="gamebar_long_press_to_perform_an_action">கீழே அமைத்த நேரத்திற்குப் பிறகு ஷார்ட்கட் இயங்கும்</string>
+    <string name="gamebar_long_press_function">தொட்டுப் பிடித்தால் நடக்கும் செயல்</string>
+    <string name="gamebar_long_press_duration">தொட்டுப் பிடிக்கும் நேரம்</string>
+    <string name="gamebar_floating_recording_control">மிதக்கும் பதிவுப் பட்டன்</string>
+    <string name="gamebar_recording_control_summary">பேனல் மறைந்திருந்தாலும் FPSஐப் பதிவுசெய்யும். பட்டனை இழுத்து நகர்த்தலாம்</string>
+    <string name="gamebar_theme_and_appearance">ஆப்ஸின் தோற்றம்</string>
+    <string name="gamebar_amoled_black_theme">AMOLED கருப்பு தீம்</string>
+    <string name="gamebar_amoled_theme_summary">GameBar பக்கங்களிலும் கார்டுகளிலும் கருப்புப் பின்னணியைப் பயன்படுத்தும்</string>
+    <string name="gamebar_per_app_gamebar">ஆப்ஸ் வாரியாக GameBar</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">தானியங்கிப் பேனல்</string>
+    <string name="gamebar_auto_enable_summary">முதன்மை சுவிட்ச் ஆஃபில் இருந்தாலும் தேர்ந்தெடுத்த ஆப்ஸில் பேனலைக் காட்டும்</string>
+    <string name="gamebar_configure_apps">ஆப்ஸைத் தேர்வுசெய்</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">பேனல் தானாகத் தோன்ற வேண்டிய ஆப்ஸைத் தேர்ந்தெடுக்கலாம்</string>
+    <string name="gamebar_launcher_icon">GameBar ஐகான்</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">ஆப்ஸ் பட்டியலில் இருந்து GameBarஐத் திறக்கலாம்</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">முன்னமைவைப் பயன்படுத்தலாம், பெயர் மாற்றலாம், ஏற்றுமதி செய்யலாம் அல்லது நீக்கலாம்</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">கேம் விளையாடும்போதும் பிற ஆப்ஸைப் பயன்படுத்தும்போதும் சாதனத்தின் செயல்திறனை உடனுக்குடன் பார்க்கலாம்</string>
+    <string name="gamebar_about_author">உருவாக்கியவர்: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">சிக்கலைப் புகாரளி</string>
+    <string name="gamebar_support">ஆதரவு</string>
+    <string name="gamebar_guide">வழிகாட்டி</string>
+    <string name="gamebar_log_started">%1$s ஆப்ஸுக்கான பதிவு தொடங்கியது</string>
+    <string name="gamebar_log_ended">%1$s ஆப்ஸுக்கான பதிவு நிறுத்தப்பட்டது</string>
+    <string name="gamebar_recording_save_failed">பதிவைச் சேமிக்க முடியவில்லை. தரவு பாதுகாப்பாக உள்ளது. சேமிப்பிடத்தைக் காலிசெய்துவிட்டு மீண்டும் பதிவை நிறுத்த முயலவும்.</string>
+    <string name="gamebar_select_overlay_font">பேனல் எழுத்துருவைத் தேர்வுசெய்</string>
+    <string name="gamebar_system_default">சிஸ்டத்தின் இயல்பு</string>
+    <string name="gamebar_font_changed_to">புதிய எழுத்துரு: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">படத்தை உருவாக்க முடியவில்லை</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS பதிவு: %1$s</string>
+    <string name="gamebar_share_fps_graphics">அமர்வின் படத்தைப் பகிர்</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">பேட்டரி வெப்பநிலை (°C)</string>
+    <string name="gamebar_battery_temp">பேட்டரி வெப்பநிலை</string>
+    <string name="gamebar_estimated_frame_interval_ms">மதிப்பிடப்பட்ட ஃபிரேம் இடைவெளி (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU பயன்பாடு (%)</string>
+    <string name="gamebar_total">மொத்தம்</string>
+    <string name="gamebar_cpu_freq_mhz">CPU அதிர்வெண் (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU வெப்பநிலை (°C)</string>
+    <string name="gamebar_temp">வெப்பநிலை</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU அதிர்வெண் (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">பயன்பாடு (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU வெப்பநிலை (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM பயன்பாடு (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM அதிர்வெண் (MHz)</string>
+    <string name="gamebar_ram_freq">RAM அதிர்வெண்</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM வெப்பநிலை (°C)</string>
+    <string name="gamebar_ram_temp">RAM வெப்பநிலை</string>
+    <string name="gamebar_power_w">மின்திறன் (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">சார்ஜ் (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">பேட்டரி அளவு (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">சார்ஜ் (%)</string>
+    <string name="gamebar_fps_metrics">FPS புள்ளிவிவரங்கள்</string>
+    <string name="gamebar_avg_fps">சராசரி FPS</string>
+    <string name="gamebar_min_fps">குறைந்தபட்ச FPS</string>
+    <string name="gamebar_max_fps">அதிகபட்ச FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">குறைந்த 1% FPS மாதிரிகளின் சராசரி</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">குறைந்த 0.1% FPS மாதிரிகளின் சராசரி</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">குறைந்த 5% FPS மாதிரிகளின் சராசரி</string>
+    <string name="gamebar_fps_variance">FPS மாறுபாடு</string>
+    <string name="gamebar_fps_std_deviation">FPS திட்டவிலக்கம்</string>
+    <string name="gamebar_smoothness">சீரான இயக்கம்</string>
+    <string name="gamebar_frame_interval_section">மதிப்பிடப்பட்ட ஃபிரேம் இடைவெளி (ms)</string>
+    <string name="gamebar_avg_sample_interval">சராசரி இடைவெளி</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">நீண்ட 1% இடைவெளிகளின் சராசரி</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">நீண்ட 0.1% இடைவெளிகளின் சராசரி</string>
+    <string name="gamebar_sample_interval_variance">இடைவெளி மாறுபாடு</string>
+    <string name="gamebar_sample_interval_std_deviation">இடைவெளி திட்டவிலக்கம்</string>
+    <string name="gamebar_cpu_metrics">CPU புள்ளிவிவரங்கள்</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">மொத்த CPU பயன்பாடு (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU வெப்பநிலை (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">பேட்டரி வெப்பநிலை (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU புள்ளிவிவரங்கள்</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU பயன்பாடு (%)</string>
+    <string name="gamebar_samples_at_session_peak">உச்ச அதிர்வெண்ணில் எடுத்த மாதிரிகள்</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU வெப்பநிலை (°C)</string>
+    <string name="gamebar_ram_memory_metrics">நினைவகப் புள்ளிவிவரங்கள்</string>
+    <string name="gamebar_power_metrics">ஆற்றல் பயன்பாடு</string>
+    <string name="gamebar_total_power_consumption">செலவான ஆற்றல்</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">பேட்டரி அளவு குறைவு (%)</string>
+    <string name="gamebar_average_power_consumption">சராசரி மின்திறன்</string>
+    <string name="gamebar_battery_drain_rate">மணிநேர பேட்டரி நுகர்வு</string>
+    <string name="gamebar_res">தெளிவுத்திறன்: %1$s</string>
+    <string name="gamebar_max">அதிகம்</string>
+    <string name="gamebar_min">குறைவு</string>
+    <string name="gamebar_average">சராசரி</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">குறைந்த 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">குறைந்த 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">குறைந்த 5%</string>
+    <string name="gamebar_temperature">வெப்பநிலை</string>
+    <string name="gamebar_power_watt">மின்திறன் (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">அதிகம்: %1$s</string>
+    <string name="gamebar_chart_min_value">குறைவு: %1$s</string>
+    <string name="gamebar_chart_avg_value">சராசரி: %1$s</string>
+    <string name="gamebar_frame_time">தோராய இடைவெளி</string>
+    <string name="gamebar_frequency_mhz">அதிர்வெண் (MHz)</string>
+    <string name="gamebar_frequency">அதிர்வெண்</string>
+    <string name="gamebar_power">மின்திறன்</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">குழு %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">அதிகம் %1$s / குறைவு %2$s / சராசரி %3$s</string>
+    <string name="gamebar_per_cluster_metrics">CPU கோர் குழு விவரங்கள்</string>
+    <string name="gamebar_little">குழு 1</string>
+    <string name="gamebar_mid">குழு 2</string>
+    <string name="gamebar_big">குழு 3</string>
+    <string name="gamebar_cluster_number">குழு %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (சராசரி, பதிவான உச்சம்)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">முதலில் கேமைத் திறந்து பதிவைத் தொடங்கவும்</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">முந்தைய பதிவு சேமிக்கப்படும் வரை காத்திருக்கவும்</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">ஆப்ஸிலிருந்து வெளியேறியதால் பதிவு நிறுத்தப்பட்டது</string>
+    <string name="gamebar_quick_load_preset">முன்னமைவைப் பயன்படுத்து</string>
+    <string name="gamebar_close">✕ மூடு</string>
+    <string name="gamebar_created">உருவாக்கிய தேதி: %1$s</string>
+    <string name="gamebar_loaded">முன்னமைவு பயன்படுத்தப்பட்டது: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">முன்னமைவுகள் இல்லை\n\nGameBar அமைப்புகளில்\nஒன்றை உருவாக்கவும்</string>
+    <string name="gamebar_search_sessions">அமர்வுகளைத் தேடு</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"சராசரி மின்திறன்: %1$s   காலம்: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">சராசரி FPS</string>
+    <string name="gamebar_recording_unreadable">பதிவை ஆய்வு செய்ய முடியவில்லை. கோப்பைப் படிக்க முடியவில்லை அல்லது செல்லுபடியாகும் FPS தரவு இல்லை.</string>
+    <string name="gamebar_back_to_recordings">பதிவுகளுக்குத் திரும்பு</string>
+    <string name="gamebar_session_csv_saved">அமர்வு CSV ஆகச் சேமிக்கப்பட்டது</string>
+    <string name="gamebar_failed_to_save_csv">CSV கோப்பைச் சேமிக்க முடியவில்லை</string>
+    <string name="gamebar_share_options">பகிர்வு விருப்பங்கள்</string>
+    <string name="gamebar_share_session_log_csv">பதிவைப் பகிர் (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">விளக்கப்படங்களைப் பகிர் (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">புள்ளிவிவரங்களைப் பகிர் (PNG)</string>
+    <string name="gamebar_save_options">சேமிப்பு விருப்பங்கள்</string>
+    <string name="gamebar_save_as_csv">CSV ஆகச் சேமி</string>
+    <string name="gamebar_save_graphics_charts_png">விளக்கப்படங்களைச் சேமி (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">பதிவிறக்கங்களில் படம் சேமிக்கப்பட்டது</string>
+    <string name="gamebar_failed_to_save_graphics">படத்தைச் சேமிக்க முடியவில்லை</string>
+    <string name="gamebar_save_graphics_stats_png">புள்ளிவிவரங்களைச் சேமி (PNG)</string>
+    <string name="gamebar_description">அமர்வு விளக்கம்</string>
+    <string name="gamebar_charts">விளக்கப்படங்கள்</string>
+    <string name="gamebar_detailed_stats">விரிவான புள்ளிவிவரங்கள்</string>
+    <string name="gamebar_app_ram_usage_mb">ஆப்ஸின் RAM பயன்பாடு (MB)</string>
+    <string name="gamebar_app_ram">ஆப்ஸின் RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS திட்டவிலக்கம்</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (சராசரி, உச்ச அதிர்வெண்)</string>
+    <string name="gamebar_no_data">தரவு இல்லை</string>
+    <string name="gamebar_cluster_core_range">குழு %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">அமர்வுப் பதிவைப் படிக்க முடியவில்லை</string>
+    <string name="gamebar_session_log_share_subject">அமர்வின் FPS பதிவு</string>
+    <string name="gamebar_session_log_share_text">அமர்வின் FPS பதிவு: %1$s</string>
+    <string name="gamebar_share_session_log">அமர்வுப் பதிவைப் பகிர்</string>
+    <string name="gamebar_failed_to_share_session_log">அமர்வுப் பதிவைப் பகிர முடியவில்லை</string>
+    <string name="gamebar_length_edit_mode_enabled">அகலத்தை மாற்றப் பக்கவாட்டில் இழுக்கவும்</string>
+    <string name="gamebar_length_edit_mode_disabled">அகலத்தை மாற்றும் பயன்முறை முடிந்தது</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">பேனல் அகலம்: %1$s dp (மாற்றப்படுகிறது)</string>
+    <string name="gamebar_collecting">சேகரிக்கப்படுகிறது…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">குறைந்த 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">குறைந்த 0.1%%: %1$s</string>
+    <string name="gamebar_est_interval">தோராய இடைவெளி</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU வெப்பநிலை</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU அதிர்வெண்</string>
+    <string name="gamebar_gpu_temp">GPU வெப்பநிலை</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU அதிர்வெண் "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS விவரம் "</string>
+    <string name="gamebar_gamebar_preset">GameBar முன்னமைவு: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">முகப்பு</string>
+    <string name="gamebar_gestures_tab">சைகைகள்</string>
+    <string name="gamebar_navigate_back">பின்செல்</string>
+    <string name="gamebar_nav_fps_record">பதிவுகள்</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (இயல்புநிலை)"</string>
+    <string name="gamebar_reset_to_default">இயல்புநிலைக்கு மீட்டமை</string>
+    <string name="gamebar_search_fonts">எழுத்துருக்களைத் தேடு</string>
+    <string name="gamebar_font_name">எழுத்துருவின் பெயர்</string>
+    <string name="gamebar_fps_low_insufficient_samples">குறைந்த FPS சராசரியைக் கணக்கிட 1%%க்கு %1$d, 0.1%%க்கு %2$d செல்லுபடியாகும் மாதிரிகள் தேவை. இந்தப் பதிவில் %3$d உள்ளன. கிடைக்காத அளவீடுகள் கணக்கில் சேராது.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">அசல் நிறம்</string>
+    <string name="new_color">புதிய நிறம்</string>
+    <string name="reset_picker_color">அசல் நிறத்திற்கு மீட்டமை</string>
+    <string name="color_field">நிறச்செறிவும் பிரகாசமும்</string>
+    <string name="color_field_hint">நிறச்சாயலைத் தேர்வுசெய்ய இழுக்கவும். கீழே நிறத்தை மாற்றலாம்.</string>
+    <string name="color_field_value">நிறச்செறிவு %1$d%%, பிரகாசம் %2$d%%</string>
+    <string name="fine_tune_color">நிறத்தை நுட்பமாக மாற்று</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">சிவப்பு</string>
+    <string name="green_channel">பச்சை</string>
+    <string name="blue_channel">நீலம்</string>
+    <string name="alpha_channel">ஒளிபுகாத்தன்மை</string>
+    <string name="hex_color">ஹெக்ஸ் நிறக் குறியீடு</string>
+    <string name="hex_invalid">6750A4 போன்ற சரியான ஹெக்ஸ் நிறக் குறியீட்டை உள்ளிடவும்.</string>
+    <string name="hex_invalid_alpha">RGBக்கு 6 அல்லது ARGBக்கு 8 ஹெக்ஸ் இலக்கங்களை உள்ளிடவும். எடுத்துக்காட்டு: 806750A4.</string>
+    <string name="hue">நிறம்</string>
+    <string name="saturation">நிறச்செறிவு</string>
+    <string name="brightness">பிரகாசம்</string>
+    <string name="pick_wallpaper">வால்பேப்பரிலிருந்து தேர்வுசெய்</string>
+    <string name="pick_image">படத்தை இறக்குமதி செய்</string>
+    <string name="use_color">இந்த நிறத்தைப் பயன்படுத்து</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">நிறத்தை எடுக்கப் படத்தில் தட்டவும்.</string>
+    <string name="wallpaper_image_unavailable">வால்பேப்பர் கிடைக்கவில்லை</string>
+    <string name="image_load_failed">படத்தை ஏற்ற முடியவில்லை</string>
+    <string name="wallpaper_extracted_colors">வால்பேப்பர் நிறங்கள்</string>
+    <string name="picker_swatch_color">நிறம் %1$s</string>
+    <string name="show_color_presets">முன்னமைத்த நிறங்களைக் காட்டு</string>
+    <string name="hide_color_presets">முன்னமைத்த நிறங்களை மறை</string>
+    <string name="color_presets_shades">நிறச்சாயல்கள்</string>
+    <string name="adjust_color">நிறத்தை மாற்று</string>
+    <string name="image_palette">படத்திலிருந்து நிறத்தை எடு</string>
+    <string name="default_color">இயல்பு அமைப்பைப் பயன்படுத்து</string>
+</resources>

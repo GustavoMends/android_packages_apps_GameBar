@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>API de Android (predeterminado)</item>
+        <item>Lectura directa (método antiguo)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Básico (solo FPS actuales)</item>
+        <item>Avanzado (FPS actuales y el 1% y el 0,1% más bajos)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Cada 500 ms</item>
+        <item>Cada segundo</item>
+        <item>Cada 2 segundos</item>
+        <item>Cada 5 segundos</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Arriba a la izquierda</item>
+        <item>Arriba en el centro</item>
+        <item>Arriba a la derecha</item>
+        <item>Abajo a la izquierda</item>
+        <item>Abajo en el centro</item>
+        <item>Abajo a la derecha</item>
+        <item>Mover libremente</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Completo</item>
+        <item>Compacto</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>En paralelo</item>
+        <item>Vertical</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Ninguna acción</item>
+        <item>Alternar entre completo y compacto</item>
+        <item>Iniciar o detener el registro de FPS</item>
+        <item>Abrir los ajustes de GameBar</item>
+        <item>Hacer captura de pantalla</item>
+        <item>Iniciar o detener la grabación de pantalla</item>
+        <item>Aplicar perfil</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 s</item>
+        <item>1 s</item>
+        <item>2 s</item>
+        <item>3 s</item>
+    </string-array>
+</resources>

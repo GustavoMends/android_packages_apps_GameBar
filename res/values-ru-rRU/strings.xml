@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Добавить плитку</string>
+    <string name="tile_added">Плитка добавлена</string>
+    <string name="tile_not_added">Плитка не добавлена</string>
+    <string name="tile_already_added">Плитка уже добавлена</string>
+    <string name="tile_on">Включено</string>
+    <string name="tile_off">Выключено</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Показывает FPS, температуру и нагрузку поверх других приложений</string>
+    <string name="overlay_permission_required">Разрешите GameBar отображаться поверх других приложений</string>
+    <string name="overlay_permission_granted">Теперь GameBar может отображаться поверх других приложений</string>
+    <string name="overlay_permission_denied">GameBar нужно разрешение на показ поверх других приложений</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Показать или скрыть панель производительности</string>
+    <string name="game_bar_user_guide">Руководство пользователя</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Профили</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Формат панели: %s</string>
+    <string name="toast_auto_logging_enabled">Журналы этого приложения сохраняются автоматически</string>
+    <string name="toast_manual_logging_stopped">Ручная запись сохранена</string>
+    <string name="toast_capture_stopped">Сбор данных завершён, данные экспортированы</string>
+    <string name="toast_capture_started">Сбор данных начат</string>
+    <string name="toast_screenshot_taken">Снимок экрана сделан</string>
+    <string name="toast_screenshot_failed">Не удалось сделать снимок экрана</string>
+    <string name="toast_screen_recorder_unavailable">Запись экрана недоступна</string>
+    <string name="toast_screen_recording_started">Запись экрана начата</string>
+    <string name="toast_screen_recording_stopped">Запись экрана остановлена</string>
+    <string name="toast_screen_recording_failed">Не удалось начать или остановить запись экрана</string>
+    <string name="toast_manual_logging_started">Начата запись вручную: %s</string>
+    <string name="toast_manual_logging_started_pkg">Начата запись вручную: %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Ошибка запуска мониторинга журналов: %s</string>
+    <string name="toast_no_manual_logs">Нет записей, сделанных вручную</string>
+    <string name="toast_failed_analyze_log">Не удалось проанализировать журнал</string>
+    <string name="toast_file_location">Путь к файлу: %s</string>
+    <string name="toast_file_saved_at">Файл сохранён в %s</string>
+    <string name="toast_log_deleted">Журнал удалён</string>
+    <string name="toast_log_delete_failed">Не удалось удалить журнал</string>
+    <string name="toast_error_deleting_file">Ошибка удаления файла: %s</string>
+    <string name="toast_error_loading_apps">Ошибка загрузки приложений: %s</string>
+    <string name="toast_error_loading_logs">Ошибка загрузки журналов: %s</string>
+    <string name="toast_saved_file">Сохранено: %s</string>
+    <string name="toast_failed_save">Не удалось сохранить: %s</string>
+    <string name="toast_error_generic">Ошибка: %s</string>
+    <string name="toast_graphics_ready">Изображение готово к отправке</string>
+    <string name="toast_failed_share">Не удалось поделиться: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Записи вручную</string>
+    <string name="dialog_title_analyzing_log">Анализ журнала…</string>
+    <string name="dialog_title_delete_log">Удалить журнал?</string>
+    <string name="dialog_title_session_analytics">📊 Анализ сеанса</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Обработка данных сеанса</string>
+    <string name="dialog_message_delete_log">Это действие нельзя отменить.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Закрыть</string>
+    <string name="button_delete">Удалить</string>
+    <string name="button_cancel">Отмена</string>
+    <string name="button_actions">⋮ Действия</string>
+    <string name="button_capturing">Сбор данных…</string>
+    <string name="button_start_capture">Начать сбор данных</string>
+    <string name="button_enable_per_app">Включить запись по приложениям</string>
+    <string name="button_no_apps_enabled">Приложения не выбраны</string>
+    <string name="button_per_app_active">Запись по приложениям включена</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Поделиться журналом</string>
+    <string name="chooser_share_graphics">Поделиться графиками</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Журнал производительности GameBar</string>
+    <string name="intent_extra_text">Журнал производительности GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Поиск по журналам</string>
+    <string name="hint_search_apps">Поиск приложений</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Настройки и профили</string>
+    <string name="preset_category_summary">Настройте внешний вид, приложения и профили</string>
+    <string name="preset_save_current">Сохранить текущие настройки</string>
+    <string name="preset_save_current_summary">Создаёт профиль для повторного использования настроек</string>
+    <string name="preset_import">Импортировать профиль</string>
+    <string name="preset_import_summary">Добавляет ранее экспортированный профиль в список сохранённых</string>
+    <string name="preset_reset_default">Сбросить настройки</string>
+    <string name="preset_reset_default_summary">Восстанавливает исходные показатели, оформление и жесты панели</string>
+    <string name="preset_saved_presets">Сохранённые профили</string>
+    <string name="preset_no_presets">Нет сохранённых профилей</string>
+    <string name="preset_no_presets_desc">Сохраните текущие настройки, чтобы создать профиль</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Сохранить профиль</string>
+    <string name="dialog_title_rename_preset">Переименовать профиль</string>
+    <string name="dialog_title_delete_preset">Удалить профиль?</string>
+    <string name="dialog_title_preset_options">Параметры профиля</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Введите название профиля</string>
+    <string name="dialog_message_delete_preset">Это действие нельзя отменить.\n\n%s</string>
+    <string name="dialog_message_load_preset">Заменить текущие настройки настройками профиля?</string>
+    <string name="dialog_message_reset_default">Текущие настройки панели будут заменены.\n\nСохранённые профили останутся без изменений.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Применить</string>
+    <string name="preset_action_export">Экспортировать</string>
+    <string name="preset_action_rename">Переименовать</string>
+    <string name="preset_action_delete">Удалить</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Профиль сохранён: %s</string>
+    <string name="toast_preset_loaded">Профиль применён: %s</string>
+    <string name="toast_preset_deleted">Профиль удалён</string>
+    <string name="toast_preset_renamed">Профиль переименован</string>
+    <string name="toast_preset_exported">Профиль экспортирован в %s</string>
+    <string name="toast_preset_imported">Профиль импортирован</string>
+    <string name="toast_preset_save_failed">Не удалось сохранить профиль</string>
+    <string name="toast_preset_load_failed">Не удалось применить профиль</string>
+    <string name="toast_preset_delete_failed">Не удалось удалить профиль</string>
+    <string name="toast_preset_export_failed">Не удалось экспортировать профиль</string>
+    <string name="toast_preset_import_failed">Не удалось импортировать профиль</string>
+    <string name="toast_preset_name_empty">Введите название профиля</string>
+    <string name="toast_preset_reset_success">Настройки сброшены</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Название профиля</string>
+    <string name="preset_created">Создан: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Изменить жест для выбора профиля?</string>
+    <string name="warning_longpress_change_message">При нажатии и удержании панели будет выполняться другое действие.\n\nВы по-прежнему сможете выбрать профиль двумя способами:\n• На вкладке «Профили» в GameBar\n• Другим жестом на панели\n\nИзменить жест?</string>
+    <string name="warning_longpress_checkbox">Больше не показывать</string>
+    <string name="warning_proceed">Изменить</string>
+    <string name="warning_cancel">Отмена</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Значок в списке приложений</string>
+    <string name="fps_record_title">Записи FPS</string>
+    <string name="fps_record_summary">Показывает графики и статистику каждого сеанса</string>
+    <string name="fps_record_empty">Нет записанных сеансов</string>
+    <string name="fps_record_stats_title">Сводка сеанса</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar в выбранных приложениях</string>
+    <string name="gamebar_basic_current_fps_only">Простой (только текущий FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Расширенный (текущий FPS и средние для худших 1% и 0,1% замеров)</string>
+    <string name="gamebar_new_api_default">API Android (по умолчанию)</string>
+    <string name="gamebar_legacy_sysfs">Прямое чтение (старый метод)</string>
+    <string name="gamebar_every_500ms">Каждые 500 мс</string>
+    <string name="gamebar_every_second">Каждую секунду</string>
+    <string name="gamebar_every_2_seconds">Каждые 2 секунды</string>
+    <string name="gamebar_every_5_seconds">Каждые 5 секунд</string>
+    <string name="gamebar_full">Полный</string>
+    <string name="gamebar_minimal">Компактный</string>
+    <string name="gamebar_side_by_side">Рядом</string>
+    <string name="gamebar_stacked">По вертикали</string>
+    <string name="gamebar_no_action">Нет действия</string>
+    <string name="gamebar_start_stop_fps_logging">Начать или остановить запись FPS</string>
+    <string name="gamebar_length_adjustment_mode">Изменить ширину панели</string>
+    <string name="gamebar_toggle_full_minimal_format">Переключить полный и компактный режимы</string>
+    <string name="gamebar_open_gamebar_settings">Открыть настройки GameBar</string>
+    <string name="gamebar_take_screenshot">Сделать скриншот</string>
+    <string name="gamebar_start_stop_screen_record">Начать или остановить запись экрана</string>
+    <string name="gamebar_load_preset_quick">Применить профиль</string>
+    <string name="gamebar_0_5_seconds">0,5 с</string>
+    <string name="gamebar_1_second">1 с</string>
+    <string name="gamebar_2_seconds">2 с</string>
+    <string name="gamebar_3_seconds">3 с</string>
+    <string name="gamebar_overlay_features">Показатели на панели</string>
+    <string name="gamebar_customization">Персонализация</string>
+    <string name="gamebar_overlay_features_and_fps_method">Определяет видимые показатели и способ измерения FPS</string>
+    <string name="gamebar_customization_summary">Настройте цвета, расположение показателей и жесты</string>
+    <string name="gamebar_main_switch">Главный переключатель</string>
+    <string name="gamebar_enable_gamebar_overlay">Панель производительности</string>
+    <string name="gamebar_features">Метрики</string>
+    <string name="gamebar_stats_methods">FPS, нагрузка и температура</string>
+    <string name="gamebar_ui_style">Вид</string>
+    <string name="gamebar_customizations">Цвета, шрифты и жесты</string>
+    <string name="gamebar_records">Записи</string>
+    <string name="gamebar_fps_tracking_logs">Записанные сеансы</string>
+    <string name="gamebar_settings">Настройки</string>
+    <string name="gamebar_app_configs">Приложения и профили</string>
+    <string name="gamebar_fps_overlay">Счётчик FPS</string>
+    <string name="gamebar_show_current_fps">Показывает, сколько кадров в секунду выводит приложение</string>
+    <string name="gamebar_fps_display_mode">Данные счётчика</string>
+    <string name="gamebar_select_fps_method">Метод измерения FPS</string>
+    <string name="gamebar_estimated_frame_interval">Расчётный интервал между кадрами</string>
+    <string name="gamebar_frame_interval_summary">Рассчитывает время кадра в миллисекундах по каждому замеру FPS</string>
+    <string name="gamebar_device_temperature">Температура устройства</string>
+    <string name="gamebar_show_device_temperature">Использует датчик температуры батареи</string>
+    <string name="gamebar_cpu_usage">Загрузка CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Показывает долю используемой мощности процессора в процентах</string>
+    <string name="gamebar_cpu_clock_speeds">Частота CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Показывает частоту каждого ядра в MHz</string>
+    <string name="gamebar_cpu_temperature">Температура CPU</string>
+    <string name="gamebar_show_cpu_temperature">Выводит показания датчика процессора в °C</string>
+    <string name="gamebar_ram_usage">Использование RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Показывает объём занятой памяти на устройстве в MB</string>
+    <string name="gamebar_ram_frequency">Частота RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Показывает частоту шины памяти в MHz или GHz</string>
+    <string name="gamebar_ram_temperature">Температура RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Выводит показания датчика памяти в °C</string>
+    <string name="gamebar_gpu_usage">Загрузка GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Показывает нагрузку на графический процессор в процентах</string>
+    <string name="gamebar_gpu_clock_speed">Частота GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Показывает частоту графического процессора в MHz</string>
+    <string name="gamebar_gpu_temperature">Температура GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Выводит показания датчика графического процессора в °C</string>
+    <string name="gamebar_text_size">Размер текста</string>
+    <string name="gamebar_background_transparency">Непрозрачность фона</string>
+    <string name="gamebar_overlay_background_color">Цвет фона</string>
+    <string name="gamebar_overlay_corner_radius">Скругление углов</string>
+    <string name="gamebar_overlay_padding">Отступ от краёв</string>
+    <string name="gamebar_item_spacing">Расстояние между показателями</string>
+    <string name="gamebar_overlay_length">Ширина панели</string>
+    <string name="gamebar_update_interval">Интервал обновления</string>
+    <string name="gamebar_stat_title_color">Цвет подписей</string>
+    <string name="gamebar_stat_value_color">Цвет значений</string>
+    <string name="gamebar_overlay_font_style">Шрифт панели</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Показывает образец каждого шрифта перед выбором</string>
+    <string name="gamebar_overlay_format">Формат панели</string>
+    <string name="gamebar_split_config">Расположение показателей</string>
+    <string name="gamebar_split_mode">Ориентация</string>
+    <string name="gamebar_overlay_gesture_controls">Жесты на панели</string>
+    <string name="gamebar_enable_single_tap">Одно нажатие</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Выполняет выбранное действие по одному нажатию на панель</string>
+    <string name="gamebar_single_tap_function">Действие при нажатии</string>
+    <string name="gamebar_enable_double_tap">Двойное нажатие</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Выполняет выбранное действие по двойному нажатию на панель</string>
+    <string name="gamebar_double_tap_function">Действие при двойном нажатии</string>
+    <string name="gamebar_enable_long_press">Нажатие и удержание</string>
+    <string name="gamebar_long_press_to_perform_an_action">Выполняет действие через указанное ниже время</string>
+    <string name="gamebar_long_press_function">Действие при удержании</string>
+    <string name="gamebar_long_press_duration">Время удержания</string>
+    <string name="gamebar_floating_recording_control">Плавающая кнопка записи</string>
+    <string name="gamebar_recording_control_summary">Позволяет записывать FPS при скрытой панели. Перетащите кнопку, чтобы переместить её</string>
+    <string name="gamebar_theme_and_appearance">Оформление приложения</string>
+    <string name="gamebar_amoled_black_theme">Чёрная тема AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Использует чёрный фон для страниц и карточек GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar для приложений</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Автопоказ панели</string>
+    <string name="gamebar_auto_enable_summary">Показывает панель в выбранных приложениях, даже если главный переключатель выключен</string>
+    <string name="gamebar_configure_apps">Выбрать приложения</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Определяет, в каких приложениях панель появится автоматически</string>
+    <string name="gamebar_launcher_icon">Значок GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Позволяет открывать GameBar из списка приложений</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Позволяет применять, переименовывать, экспортировать и удалять профили</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Следите за производительностью устройства в реальном времени в играх и других приложениях</string>
+    <string name="gamebar_about_author">Разработчик: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Сообщить о проблеме</string>
+    <string name="gamebar_support">Поддержка</string>
+    <string name="gamebar_guide">Справка</string>
+    <string name="gamebar_log_started">Начата запись для %1$s</string>
+    <string name="gamebar_log_ended">Запись для %1$s остановлена</string>
+    <string name="gamebar_recording_save_failed">Не удалось сохранить запись. Данные не потеряны. Освободите место и попробуйте снова остановить запись.</string>
+    <string name="gamebar_select_overlay_font">Выберите шрифт панели</string>
+    <string name="gamebar_system_default">Системный шрифт</string>
+    <string name="gamebar_font_changed_to">Выбран шрифт: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Не удалось создать изображение</string>
+    <string name="gamebar_fps_graphics_share_subject">Запись FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Поделиться изображением сеанса</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Температура батареи (°C)</string>
+    <string name="gamebar_battery_temp">Темп. батареи</string>
+    <string name="gamebar_estimated_frame_interval_ms">Расчётный интервал между кадрами (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Загрузка CPU (%)</string>
+    <string name="gamebar_total">Всего</string>
+    <string name="gamebar_cpu_freq_mhz">Частота CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Температура CPU (°C)</string>
+    <string name="gamebar_temp">Темп.</string>
+    <string name="gamebar_gpu_frequency_mhz">Частота GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Загрузка (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Температура GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Использование RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Частота RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Част. RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Температура RAM (°C)</string>
+    <string name="gamebar_ram_temp">Темп. RAM</string>
+    <string name="gamebar_power_w">Мощность (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Заряд (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Уровень заряда (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Заряд (%)</string>
+    <string name="gamebar_fps_metrics">Статистика FPS</string>
+    <string name="gamebar_avg_fps">Средний FPS</string>
+    <string name="gamebar_min_fps">Минимальный FPS</string>
+    <string name="gamebar_max_fps">Максимальный FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Среднее по 1% самых низких значений FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Среднее по 0,1% самых низких значений FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Среднее по 5% самых низких значений FPS</string>
+    <string name="gamebar_fps_variance">Дисперсия FPS</string>
+    <string name="gamebar_fps_std_deviation">Стандартное отклонение FPS</string>
+    <string name="gamebar_smoothness">Плавность</string>
+    <string name="gamebar_frame_interval_section">Расчётный интервал между кадрами (ms)</string>
+    <string name="gamebar_avg_sample_interval">Средний интервал</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Среднее по 1% самых длинных интервалов</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Среднее по 0,1% самых длинных интервалов</string>
+    <string name="gamebar_sample_interval_variance">Дисперсия интервалов</string>
+    <string name="gamebar_sample_interval_std_deviation">Стандартное отклонение интервалов</string>
+    <string name="gamebar_cpu_metrics">Показатели CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Общая загрузка CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Температура CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Температура батареи (°C)</string>
+    <string name="gamebar_gpu_metrics">Показатели GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Загрузка GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Замеры на пиковой частоте сеанса</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Температура GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Показатели памяти</string>
+    <string name="gamebar_power_metrics">Энергопотребление</string>
+    <string name="gamebar_total_power_consumption">Затраченная энергия</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Падение уровня заряда (%)</string>
+    <string name="gamebar_average_power_consumption">Средняя мощность</string>
+    <string name="gamebar_battery_drain_rate">Расход заряда в час</string>
+    <string name="gamebar_res">Разрешение: %1$s</string>
+    <string name="gamebar_max">Макс.</string>
+    <string name="gamebar_min">Мин.</string>
+    <string name="gamebar_average">Сред.</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">Худшие 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">Худшие 0,1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">Худшие 5%</string>
+    <string name="gamebar_temperature">Температура</string>
+    <string name="gamebar_power_watt">Мощность (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Макс.: %1$s</string>
+    <string name="gamebar_chart_min_value">Мин.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Сред.: %1$s</string>
+    <string name="gamebar_frame_time">Расчётный интервал</string>
+    <string name="gamebar_frequency_mhz">Частота (MHz)</string>
+    <string name="gamebar_frequency">Частота</string>
+    <string name="gamebar_power">Мощность</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Группа %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Макс. %1$s / Мин. %2$s / Сред. %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Показатели по группам ядер CPU</string>
+    <string name="gamebar_little">Группа 1</string>
+    <string name="gamebar_mid">Группа 2</string>
+    <string name="gamebar_big">Группа 3</string>
+    <string name="gamebar_cluster_number">Группа %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (среднее и измеренный пик)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Перед началом записи откройте игру</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Дождитесь сохранения предыдущей записи</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Запись остановлена после выхода из приложения</string>
+    <string name="gamebar_quick_load_preset">Применить профиль</string>
+    <string name="gamebar_close">✕ Закрыть</string>
+    <string name="gamebar_created">Создан: %1$s</string>
+    <string name="gamebar_loaded">Профиль применён: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Нет профилей\n\nСоздайте профиль\nв настройках GameBar</string>
+    <string name="gamebar_search_sessions">Поиск сеансов</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Средняя мощность: %1$s   Длительность: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Средний FPS</string>
+    <string name="gamebar_recording_unreadable">Не удалось проанализировать запись. Файл не читается или не содержит корректных замеров FPS.</string>
+    <string name="gamebar_back_to_recordings">К списку записей</string>
+    <string name="gamebar_session_csv_saved">Сеанс сохранён в CSV</string>
+    <string name="gamebar_failed_to_save_csv">Не удалось сохранить CSV</string>
+    <string name="gamebar_share_options">Параметры отправки</string>
+    <string name="gamebar_share_session_log_csv">Поделиться записью (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Поделиться графиками (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Поделиться статистикой (PNG)</string>
+    <string name="gamebar_save_options">Параметры сохранения</string>
+    <string name="gamebar_save_as_csv">Сохранить как CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Сохранить графики (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Изображение сохранено в папке «Загрузки»</string>
+    <string name="gamebar_failed_to_save_graphics">Не удалось сохранить изображение</string>
+    <string name="gamebar_save_graphics_stats_png">Сохранить статистику (PNG)</string>
+    <string name="gamebar_description">Описание сеанса</string>
+    <string name="gamebar_charts">Графики</string>
+    <string name="gamebar_detailed_stats">Подробная статистика</string>
+    <string name="gamebar_app_ram_usage_mb">Использование RAM приложением (MB)</string>
+    <string name="gamebar_app_ram">RAM приложения</string>
+    <string name="gamebar_fps_standard_deviation">Стандартное отклонение FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (средняя и пиковая частота за сеанс)</string>
+    <string name="gamebar_no_data">Нет данных</string>
+    <string name="gamebar_cluster_core_range">Группа %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Не удалось прочитать журнал сеанса</string>
+    <string name="gamebar_session_log_share_subject">Журнал FPS за сеанс</string>
+    <string name="gamebar_session_log_share_text">Журнал FPS за сеанс: %1$s</string>
+    <string name="gamebar_share_session_log">Поделиться журналом сеанса</string>
+    <string name="gamebar_failed_to_share_session_log">Не удалось поделиться журналом</string>
+    <string name="gamebar_length_edit_mode_enabled">Проведите в сторону, чтобы изменить ширину</string>
+    <string name="gamebar_length_edit_mode_disabled">Настройка ширины завершена</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Ширина панели: %1$s dp (настройка)</string>
+    <string name="gamebar_collecting">Сбор данных…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Худшие 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Худшие 0,1%%: %1$s</string>
+    <string name="gamebar_est_interval">Расч. интервал</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Темп. CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Част. GPU</string>
+    <string name="gamebar_gpu_temp">Темп. GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Част. CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Статистика FPS "</string>
+    <string name="gamebar_gamebar_preset">Профиль GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Главная</string>
+    <string name="gamebar_gestures_tab">Жесты</string>
+    <string name="gamebar_navigate_back">Назад</string>
+    <string name="gamebar_nav_fps_record">Записи</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (по умолчанию)"</string>
+    <string name="gamebar_reset_to_default">Сбросить настройки</string>
+    <string name="gamebar_search_fonts">Поиск шрифтов</string>
+    <string name="gamebar_font_name">Название шрифта</string>
+    <string name="gamebar_fps_low_insufficient_samples">Для расчёта худших 1%% нужно %1$d корректных замеров FPS, а для 0,1%% — %2$d. В этой записи их %3$d. Пропуски не учитываются.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Исходный</string>
+    <string name="new_color">Новый цвет</string>
+    <string name="reset_picker_color">Вернуть исходный цвет</string>
+    <string name="color_field">Насыщенность и яркость</string>
+    <string name="color_field_hint">Проведите пальцем, чтобы выбрать оттенок. Тон можно изменить ниже.</string>
+    <string name="color_field_value">Насыщенность %1$d%%, яркость %2$d%%</string>
+    <string name="fine_tune_color">Точная настройка цвета</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Красный</string>
+    <string name="green_channel">Зеленый</string>
+    <string name="blue_channel">Синий</string>
+    <string name="alpha_channel">Непрозрачность</string>
+    <string name="hex_color">HEX-код цвета</string>
+    <string name="hex_invalid">Введите правильный HEX-код цвета, например 6750A4.</string>
+    <string name="hex_invalid_alpha">Введите 6 шестнадцатеричных цифр для RGB или 8 для ARGB, например 806750A4.</string>
+    <string name="hue">Тон</string>
+    <string name="saturation">Насыщенность</string>
+    <string name="brightness">Яркость</string>
+    <string name="pick_wallpaper">Выбрать на обоях</string>
+    <string name="pick_image">Импортировать изображение</string>
+    <string name="use_color">Использовать цвет</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Нажмите на изображение, чтобы выбрать цвет.</string>
+    <string name="wallpaper_image_unavailable">Обои недоступны</string>
+    <string name="image_load_failed">Не удалось загрузить изображение</string>
+    <string name="wallpaper_extracted_colors">Цвета обоев</string>
+    <string name="picker_swatch_color">Цвет %1$s</string>
+    <string name="show_color_presets">Показать готовые цвета</string>
+    <string name="hide_color_presets">Скрыть готовые цвета</string>
+    <string name="color_presets_shades">Оттенки</string>
+    <string name="adjust_color">Настроить цвет</string>
+    <string name="image_palette">Взять цвет с изображения</string>
+    <string name="default_color">По умолчанию</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android-API (Standard)</item>
+        <item>Direktes Auslesen (alte Methode)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Einfach (nur aktuelle FPS)</item>
+        <item>Erweitert (aktuelle FPS und niedrigste 1 % und 0,1 %)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Alle 500 ms</item>
+        <item>Jede Sekunde</item>
+        <item>Alle 2 Sekunden</item>
+        <item>Alle 5 Sekunden</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Oben links</item>
+        <item>Oben mittig</item>
+        <item>Oben rechts</item>
+        <item>Unten links</item>
+        <item>Unten mittig</item>
+        <item>Unten rechts</item>
+        <item>Frei verschieben</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Vollständig</item>
+        <item>Kompakt</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Nebeneinander</item>
+        <item>Untereinander</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Keine Aktion</item>
+        <item>Zwischen Voll- und Kompaktansicht wechseln</item>
+        <item>FPS-Aufzeichnung starten oder beenden</item>
+        <item>GameBar-Einstellungen öffnen</item>
+        <item>Screenshot erstellen</item>
+        <item>Bildschirmaufnahme starten oder beenden</item>
+        <item>Profil anwenden</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 s</item>
+        <item>1 s</item>
+        <item>2 s</item>
+        <item>3 s</item>
+    </string-array>
+</resources>

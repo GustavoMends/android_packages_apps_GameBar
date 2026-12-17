@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Rozhranie Android API (predvolené)</item>
+        <item>Priame čítanie (starší spôsob)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Základné (iba aktuálne FPS)</item>
+        <item>Rozšírené (aktuálne FPS a najnižších 1 % a 0,1 % hodnôt)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Každých 500 ms</item>
+        <item>Každú sekundu</item>
+        <item>Každé 2 sekundy</item>
+        <item>Každých 5 sekúnd</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Vľavo hore</item>
+        <item>V strede hore</item>
+        <item>Vpravo hore</item>
+        <item>Vľavo dole</item>
+        <item>V strede dole</item>
+        <item>Vpravo dole</item>
+        <item>Voľne presúvať</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Úplný</item>
+        <item>Kompaktný</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Vedľa seba</item>
+        <item>Pod sebou</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Žiadna akcia</item>
+        <item>Prepnúť medzi úplným a kompaktným formátom</item>
+        <item>Spustiť alebo zastaviť záznam FPS</item>
+        <item>Otvoriť nastavenia GameBar</item>
+        <item>Vytvoriť snímku obrazovky</item>
+        <item>Spustiť alebo zastaviť nahrávanie obrazovky</item>
+        <item>Použiť profil</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 s</item>
+        <item>1 s</item>
+        <item>2 s</item>
+        <item>3 s</item>
+    </string-array>
+</resources>

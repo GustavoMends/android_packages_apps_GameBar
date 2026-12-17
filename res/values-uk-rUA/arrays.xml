@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>API Android (за умовчанням)</item>
+        <item>Пряме зчитування (старий метод)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Базовий (лише поточний FPS)</item>
+        <item>Розширений (поточний FPS і найнижчі 1% та 0,1% вимірів)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Кожні 500 мс</item>
+        <item>Щосекунди</item>
+        <item>Кожні 2 секунди</item>
+        <item>Кожні 5 секунд</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Угорі ліворуч</item>
+        <item>Угорі по центру</item>
+        <item>Угорі праворуч</item>
+        <item>Унизу ліворуч</item>
+        <item>Унизу по центру</item>
+        <item>Унизу праворуч</item>
+        <item>Переміщувати вільно</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Повний</item>
+        <item>Компактний</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Поруч</item>
+        <item>Вертикально</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Без дії</item>
+        <item>Перемикати повний і компактний формати</item>
+        <item>Почати або зупинити запис FPS</item>
+        <item>Відкрити налаштування GameBar</item>
+        <item>Зробити знімок екрана</item>
+        <item>Почати або зупинити запис екрана</item>
+        <item>Застосувати профіль</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 с</item>
+        <item>1 с</item>
+        <item>2 с</item>
+        <item>3 с</item>
+    </string-array>
+</resources>

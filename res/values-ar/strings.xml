@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">إضافة المربّع</string>
+    <string name="tile_added">تمت إضافة المربّع</string>
+    <string name="tile_not_added">لم تتم إضافة المربّع</string>
+    <string name="tile_already_added">المربّع مُضاف من قبل</string>
+    <string name="tile_on">مفعّل</string>
+    <string name="tile_off">غير مفعّل</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">يعرض معدّل الإطارات ودرجة الحرارة واستخدام الموارد فوق التطبيقات الأخرى</string>
+    <string name="overlay_permission_required">اسمح لتطبيق GameBar بالظهور فوق التطبيقات الأخرى</string>
+    <string name="overlay_permission_granted">يمكن الآن لتطبيق GameBar الظهور فوق التطبيقات الأخرى</string>
+    <string name="overlay_permission_denied">يحتاج GameBar إلى إذن للظهور فوق التطبيقات الأخرى</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">إظهار لوحة الأداء أو إخفاؤها</string>
+    <string name="game_bar_user_guide">دليل المستخدم</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">الإعدادات المسبقة</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">تنسيق اللوحة: \u2068%s\u2069</string>
+    <string name="toast_auto_logging_enabled">يتم حفظ سجلّات هذا التطبيق تلقائيًا</string>
+    <string name="toast_manual_logging_stopped">تم حفظ السجلّ اليدوي</string>
+    <string name="toast_capture_stopped">توقّف جمع البيانات وتم تصديرها</string>
+    <string name="toast_capture_started">بدأ جمع البيانات</string>
+    <string name="toast_screenshot_taken">تم التقاط لقطة شاشة</string>
+    <string name="toast_screenshot_failed">تعذّر التقاط لقطة شاشة</string>
+    <string name="toast_screen_recorder_unavailable">مسجّل الشاشة غير متاح</string>
+    <string name="toast_screen_recording_started">بدأ تسجيل الشاشة</string>
+    <string name="toast_screen_recording_stopped">توقّف تسجيل الشاشة</string>
+    <string name="toast_screen_recording_failed">تعذّر بدء تسجيل الشاشة أو إيقافه</string>
+    <string name="toast_manual_logging_started">بدأ التسجيل اليدوي لتطبيق \u2068%s\u2069</string>
+    <string name="toast_manual_logging_started_pkg">بدأ التسجيل اليدوي لتطبيق \u2068%s\u2069</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">خطأ في بدء مراقبة السجلّات: \u2068%s\u2069</string>
+    <string name="toast_no_manual_logs">ما مِن سجلّات يدوية</string>
+    <string name="toast_failed_analyze_log">تعذّر تحليل ملف السجلّ</string>
+    <string name="toast_file_location">موقع الملف: \u2068%s\u2069</string>
+    <string name="toast_file_saved_at">تم حفظ الملف في \u2068%s\u2069</string>
+    <string name="toast_log_deleted">تم حذف ملف السجلّ</string>
+    <string name="toast_log_delete_failed">تعذّر حذف ملف السجلّ</string>
+    <string name="toast_error_deleting_file">خطأ في حذف الملف: \u2068%s\u2069</string>
+    <string name="toast_error_loading_apps">خطأ في تحميل التطبيقات: \u2068%s\u2069</string>
+    <string name="toast_error_loading_logs">خطأ في تحميل السجلّات: \u2068%s\u2069</string>
+    <string name="toast_saved_file">تم الحفظ: \u2068%s\u2069</string>
+    <string name="toast_failed_save">تعذّر الحفظ: \u2068%s\u2069</string>
+    <string name="toast_error_generic">خطأ: \u2068%s\u2069</string>
+    <string name="toast_graphics_ready">الصورة جاهزة للمشاركة</string>
+    <string name="toast_failed_share">تعذّرت المشاركة: \u2068%s\u2069</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">السجلّات اليدوية</string>
+    <string name="dialog_title_analyzing_log">جارٍ تحليل السجلّ…</string>
+    <string name="dialog_title_delete_log">هل تريد حذف ملف السجلّ؟</string>
+    <string name="dialog_title_session_analytics">📊 تحليل الجلسة</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">جارٍ معالجة بيانات الجلسة</string>
+    <string name="dialog_message_delete_log">لا يمكن التراجع عن هذا الإجراء.\n\n\u2068%s\u2069</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">إغلاق</string>
+    <string name="button_delete">حذف</string>
+    <string name="button_cancel">إلغاء</string>
+    <string name="button_actions">⋮ الإجراءات</string>
+    <string name="button_capturing">جارٍ جمع البيانات…</string>
+    <string name="button_start_capture">بدء جمع البيانات</string>
+    <string name="button_enable_per_app">تفعيل التسجيل لكل تطبيق</string>
+    <string name="button_no_apps_enabled">لم يتم اختيار أي تطبيقات</string>
+    <string name="button_per_app_active">التسجيل مفعّل لكل تطبيق</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">مشاركة ملف السجلّ</string>
+    <string name="chooser_share_graphics">مشاركة الرسوم البيانية</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">سجلّ أداء GameBar</string>
+    <string name="intent_extra_text">سجلّ أداء GameBar: \u2068%s\u2069</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">البحث في السجلّات</string>
+    <string name="hint_search_apps">البحث عن تطبيقات</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">الإعدادات والملفات المحفوظة</string>
+    <string name="preset_category_summary">إدارة المظهر وإعدادات التطبيقات وملفات الإعدادات</string>
+    <string name="preset_save_current">حفظ الإعدادات الحالية</string>
+    <string name="preset_save_current_summary">ينشئ ملفًا لإعادة استخدام هذه الإعدادات لاحقًا</string>
+    <string name="preset_import">استيراد ملف إعدادات</string>
+    <string name="preset_import_summary">يضيف ملف إعدادات سبق تصديره إلى الملفات المحفوظة</string>
+    <string name="preset_reset_default">إعادة ضبط الإعدادات</string>
+    <string name="preset_reset_default_summary">يعيد مؤشرات اللوحة ومظهرها وإيماءاتها إلى الإعدادات التلقائية</string>
+    <string name="preset_saved_presets">ملفات الإعدادات المحفوظة</string>
+    <string name="preset_no_presets">ما مِن ملفات إعدادات محفوظة</string>
+    <string name="preset_no_presets_desc">احفظ الإعدادات الحالية لإنشاء ملف إعدادات</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">حفظ ملف الإعدادات</string>
+    <string name="dialog_title_rename_preset">إعادة تسمية ملف الإعدادات</string>
+    <string name="dialog_title_delete_preset">هل تريد حذف ملف الإعدادات؟</string>
+    <string name="dialog_title_preset_options">خيارات ملف الإعدادات</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">أدخِل اسمًا لملف الإعدادات</string>
+    <string name="dialog_message_delete_preset">لا يمكن التراجع عن هذا الإجراء.\n\n\u2068%s\u2069</string>
+    <string name="dialog_message_load_preset">هل تريد تطبيق هذا الملف بدلاً من الإعدادات الحالية؟</string>
+    <string name="dialog_message_reset_default">سيتم استبدال إعدادات اللوحة الحالية.\n\nسيتم الاحتفاظ بملفات الإعدادات المحفوظة.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">تطبيق</string>
+    <string name="preset_action_export">تصدير</string>
+    <string name="preset_action_rename">إعادة التسمية</string>
+    <string name="preset_action_delete">حذف</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">تم حفظ ملف الإعدادات: \u2068%s\u2069</string>
+    <string name="toast_preset_loaded">تم تطبيق ملف الإعدادات: \u2068%s\u2069</string>
+    <string name="toast_preset_deleted">تم حذف ملف الإعدادات</string>
+    <string name="toast_preset_renamed">تم تغيير اسم ملف الإعدادات</string>
+    <string name="toast_preset_exported">تم تصدير ملف الإعدادات إلى \u2068%s\u2069</string>
+    <string name="toast_preset_imported">تم استيراد ملف الإعدادات</string>
+    <string name="toast_preset_save_failed">تعذّر حفظ ملف الإعدادات</string>
+    <string name="toast_preset_load_failed">تعذّر تطبيق ملف الإعدادات</string>
+    <string name="toast_preset_delete_failed">تعذّر حذف ملف الإعدادات</string>
+    <string name="toast_preset_export_failed">تعذّر تصدير ملف الإعدادات</string>
+    <string name="toast_preset_import_failed">تعذّر استيراد ملف الإعدادات</string>
+    <string name="toast_preset_name_empty">أدخِل اسمًا لملف الإعدادات</string>
+    <string name="toast_preset_reset_success">تمت استعادة الإعدادات التلقائية</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">اسم ملف الإعدادات</string>
+    <string name="preset_created">تاريخ الإنشاء: \u2068%s\u2069</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">هل تريد تغيير اختصار ملفات الإعدادات؟</string>
+    <string name="warning_longpress_change_message">سيؤدي النقر مع الاستمرار على اللوحة إلى تنفيذ إجراء آخر.\n\nلا يزال بإمكانك تطبيق ملفات الإعدادات بإحدى الطريقتين:\n• من علامة التبويب «الإعدادات المسبقة» في GameBar\n• باستخدام إيماءة أخرى على اللوحة\n\nهل تريد تغيير الاختصار؟</string>
+    <string name="warning_longpress_checkbox">عدم العرض مرة أخرى</string>
+    <string name="warning_proceed">تغيير</string>
+    <string name="warning_cancel">إلغاء</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">رمز التطبيق في درج التطبيقات</string>
+    <string name="fps_record_title">تسجيلات معدّل الإطارات</string>
+    <string name="fps_record_summary">يعرض الرسوم البيانية والإحصاءات لكل جلسة</string>
+    <string name="fps_record_empty">ما مِن جلسات مسجّلة</string>
+    <string name="fps_record_stats_title">ملخّص الجلسة</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar للتطبيقات المحدّدة</string>
+    <string name="gamebar_basic_current_fps_only">أساسي (معدّل الإطارات الحالي فقط)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">متقدّم (المعدّل الحالي وأدنى 1% و0.1% من العيّنات)</string>
+    <string name="gamebar_new_api_default">واجهة Android البرمجية (تلقائي)</string>
+    <string name="gamebar_legacy_sysfs">قراءة مباشرة (الطريقة القديمة)</string>
+    <string name="gamebar_every_500ms">كل 500 ملّي ثانية</string>
+    <string name="gamebar_every_second">كل ثانية</string>
+    <string name="gamebar_every_2_seconds">كل ثانيتين</string>
+    <string name="gamebar_every_5_seconds">كل 5 ثوانٍ</string>
+    <string name="gamebar_full">كامل</string>
+    <string name="gamebar_minimal">مختصر</string>
+    <string name="gamebar_side_by_side">جنبًا إلى جنب</string>
+    <string name="gamebar_stacked">عمودي</string>
+    <string name="gamebar_no_action">بلا إجراء</string>
+    <string name="gamebar_start_stop_fps_logging">بدء تسجيل معدّل الإطارات أو إيقافه</string>
+    <string name="gamebar_length_adjustment_mode">ضبط عرض اللوحة</string>
+    <string name="gamebar_toggle_full_minimal_format">التبديل بين العرض الكامل والمختصر</string>
+    <string name="gamebar_open_gamebar_settings">فتح إعدادات GameBar</string>
+    <string name="gamebar_take_screenshot">أخذ لقطة شاشة</string>
+    <string name="gamebar_start_stop_screen_record">بدء تسجيل الشاشة أو إيقافه</string>
+    <string name="gamebar_load_preset_quick">تطبيق ملف إعدادات</string>
+    <string name="gamebar_0_5_seconds">0.5 ث</string>
+    <string name="gamebar_1_second">1 ث</string>
+    <string name="gamebar_2_seconds">2 ث</string>
+    <string name="gamebar_3_seconds">3 ث</string>
+    <string name="gamebar_overlay_features">مؤشرات اللوحة</string>
+    <string name="gamebar_customization">التخصيص</string>
+    <string name="gamebar_overlay_features_and_fps_method">يحدّد المؤشرات الظاهرة وطريقة قياس معدّل الإطارات</string>
+    <string name="gamebar_customization_summary">ضبط الألوان وترتيب المؤشرات واختصارات الإيماءات</string>
+    <string name="gamebar_main_switch">المفتاح الرئيسي</string>
+    <string name="gamebar_enable_gamebar_overlay">لوحة الأداء</string>
+    <string name="gamebar_features">المؤشرات</string>
+    <string name="gamebar_stats_methods">معدّل الإطارات والاستخدام والحرارة</string>
+    <string name="gamebar_ui_style">المظهر</string>
+    <string name="gamebar_customizations">الألوان والخطوط والإيماءات</string>
+    <string name="gamebar_records">التسجيلات</string>
+    <string name="gamebar_fps_tracking_logs">الجلسات المسجّلة</string>
+    <string name="gamebar_settings">الإعدادات</string>
+    <string name="gamebar_app_configs">التطبيقات وملفات الإعدادات</string>
+    <string name="gamebar_fps_overlay">عدّاد الإطارات</string>
+    <string name="gamebar_show_current_fps">يوضّح عدد الإطارات التي يعرضها التطبيق في الثانية</string>
+    <string name="gamebar_fps_display_mode">تفاصيل العدّاد</string>
+    <string name="gamebar_select_fps_method">طريقة قياس معدّل الإطارات</string>
+    <string name="gamebar_estimated_frame_interval">الفاصل التقديري بين الإطارات</string>
+    <string name="gamebar_frame_interval_summary">يحسب زمن الإطار بالملّي ثانية من كل عيّنة لمعدّل الإطارات</string>
+    <string name="gamebar_device_temperature">درجة حرارة الجهاز</string>
+    <string name="gamebar_show_device_temperature">يستخدم مستشعر حرارة البطارية</string>
+    <string name="gamebar_cpu_usage">استخدام CPU</string>
+    <string name="gamebar_show_current_cpu_usage">يعرض النسبة المئوية لقدرة المعالجة المستخدمة</string>
+    <string name="gamebar_cpu_clock_speeds">تردّد CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">يعرض تردّد كل نواة بوحدة MHz</string>
+    <string name="gamebar_cpu_temperature">حرارة CPU</string>
+    <string name="gamebar_show_cpu_temperature">يعرض قراءة مستشعر المعالج بوحدة °C</string>
+    <string name="gamebar_ram_usage">استخدام RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">يعرض إجمالي الذاكرة المستخدمة على الجهاز بوحدة MB</string>
+    <string name="gamebar_ram_frequency">تردّد RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">يعرض تردّد ناقل الذاكرة بوحدة MHz أو GHz</string>
+    <string name="gamebar_ram_temperature">حرارة RAM</string>
+    <string name="gamebar_show_current_ram_temperature">يعرض قراءة مستشعر الذاكرة بوحدة °C</string>
+    <string name="gamebar_gpu_usage">استخدام GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">يعرض النسبة المستخدمة من قدرة معالجة الرسومات</string>
+    <string name="gamebar_gpu_clock_speed">تردّد GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">يعرض تردّد معالج الرسومات بوحدة MHz</string>
+    <string name="gamebar_gpu_temperature">حرارة GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">يعرض قراءة مستشعر معالج الرسومات بوحدة °C</string>
+    <string name="gamebar_text_size">حجم النص</string>
+    <string name="gamebar_background_transparency">تعتيم الخلفية</string>
+    <string name="gamebar_overlay_background_color">لون الخلفية</string>
+    <string name="gamebar_overlay_corner_radius">استدارة الزوايا</string>
+    <string name="gamebar_overlay_padding">المسافة من الحواف</string>
+    <string name="gamebar_item_spacing">المسافة بين المؤشرات</string>
+    <string name="gamebar_overlay_length">عرض اللوحة</string>
+    <string name="gamebar_update_interval">الفاصل بين التحديثات</string>
+    <string name="gamebar_stat_title_color">لون التسميات</string>
+    <string name="gamebar_stat_value_color">لون القيم</string>
+    <string name="gamebar_overlay_font_style">خط اللوحة</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">يتيح معاينة كل خط قبل اختياره</string>
+    <string name="gamebar_overlay_format">تنسيق اللوحة</string>
+    <string name="gamebar_split_config">ترتيب المؤشرات</string>
+    <string name="gamebar_split_mode">الاتجاه</string>
+    <string name="gamebar_overlay_gesture_controls">إيماءات اللوحة</string>
+    <string name="gamebar_enable_single_tap">نقرة واحدة</string>
+    <string name="gamebar_tap_once_to_perform_an_action">يشغّل الاختصار عند النقر على اللوحة مرة واحدة</string>
+    <string name="gamebar_single_tap_function">إجراء النقرة الواحدة</string>
+    <string name="gamebar_enable_double_tap">النقر مرّتين</string>
+    <string name="gamebar_double_tap_to_perform_an_action">يشغّل الاختصار عند النقر على اللوحة مرّتين</string>
+    <string name="gamebar_double_tap_function">إجراء النقر مرّتين</string>
+    <string name="gamebar_enable_long_press">النقر مع الاستمرار</string>
+    <string name="gamebar_long_press_to_perform_an_action">يشغّل الاختصار بعد انقضاء المدّة المحدّدة أدناه</string>
+    <string name="gamebar_long_press_function">إجراء النقر مع الاستمرار</string>
+    <string name="gamebar_long_press_duration">مدّة النقر مع الاستمرار</string>
+    <string name="gamebar_floating_recording_control">زر تسجيل عائم</string>
+    <string name="gamebar_recording_control_summary">يتيح تسجيل معدّل الإطارات واللوحة مخفية. اسحب الزر لنقله</string>
+    <string name="gamebar_theme_and_appearance">مظهر التطبيق</string>
+    <string name="gamebar_amoled_black_theme">مظهر أسود لشاشات AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">يستخدم خلفيات سوداء لصفحات GameBar وبطاقاته</string>
+    <string name="gamebar_per_app_gamebar">GameBar حسب التطبيق</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">إظهار اللوحة تلقائيًا</string>
+    <string name="gamebar_auto_enable_summary">يعرض اللوحة في التطبيقات المحدّدة حتى عند إيقاف المفتاح الرئيسي</string>
+    <string name="gamebar_configure_apps">اختيار التطبيقات</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">يحدّد التطبيقات التي تظهر فيها اللوحة تلقائيًا</string>
+    <string name="gamebar_launcher_icon">رمز GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">يتيح فتح GameBar من درج التطبيقات</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">يمكنك تطبيق ملف إعدادات أو إعادة تسميته أو تصديره أو حذفه</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">تابِع أداء الجهاز في الوقت الفعلي أثناء اللعب أو استخدام تطبيقات أخرى</string>
+    <string name="gamebar_about_author">طوّره kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">الإبلاغ عن مشكلة</string>
+    <string name="gamebar_support">الدعم</string>
+    <string name="gamebar_guide">الدليل</string>
+    <string name="gamebar_log_started">بدأ التسجيل لتطبيق \u2068%1$s\u2069</string>
+    <string name="gamebar_log_ended">توقّف التسجيل لتطبيق \u2068%1$s\u2069</string>
+    <string name="gamebar_recording_save_failed">تعذّر حفظ التسجيل. تم الاحتفاظ بالبيانات. أفرِغ بعض المساحة ثم حاوِل إيقاف التسجيل مجددًا.</string>
+    <string name="gamebar_select_overlay_font">اختيار خط اللوحة</string>
+    <string name="gamebar_system_default">خط النظام</string>
+    <string name="gamebar_font_changed_to">تم تغيير الخط إلى \u2068%1$s\u2069</string>
+    <string name="gamebar_could_not_generate_graphics">تعذّر إنشاء الصورة</string>
+    <string name="gamebar_fps_graphics_share_subject">تسجيل معدّل الإطارات: \u2068%1$s\u2069</string>
+    <string name="gamebar_share_fps_graphics">مشاركة صورة الجلسة</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">درجة حرارة البطارية (°C)</string>
+    <string name="gamebar_battery_temp">حرارة البطارية</string>
+    <string name="gamebar_estimated_frame_interval_ms">الفاصل التقديري بين الإطارات (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">استخدام CPU (%)</string>
+    <string name="gamebar_total">المجموع</string>
+    <string name="gamebar_cpu_freq_mhz">تردّد CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">حرارة CPU (°C)</string>
+    <string name="gamebar_temp">الحرارة</string>
+    <string name="gamebar_gpu_frequency_mhz">تردّد GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">الاستخدام (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">حرارة GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">استخدام RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">تردّد RAM (MHz)</string>
+    <string name="gamebar_ram_freq">تردّد RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">حرارة RAM (°C)</string>
+    <string name="gamebar_ram_temp">حرارة RAM</string>
+    <string name="gamebar_power_w">القدرة (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">الشحن (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">مستوى شحن البطارية (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">الشحن (%)</string>
+    <string name="gamebar_fps_metrics">مؤشرات معدّل الإطارات</string>
+    <string name="gamebar_avg_fps">متوسّط FPS</string>
+    <string name="gamebar_min_fps">أدنى FPS</string>
+    <string name="gamebar_max_fps">أعلى FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">متوسّط أدنى 1% من عيّنات FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">متوسّط أدنى 0.1% من عيّنات FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">متوسّط أدنى 5% من عيّنات FPS</string>
+    <string name="gamebar_fps_variance">تباين معدّل الإطارات</string>
+    <string name="gamebar_fps_std_deviation">الانحراف المعياري لمعدّل الإطارات</string>
+    <string name="gamebar_smoothness">السلاسة</string>
+    <string name="gamebar_frame_interval_section">الفاصل التقديري بين الإطارات (ms)</string>
+    <string name="gamebar_avg_sample_interval">متوسّط الفاصل الزمني</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">متوسّط أطول 1% من الفواصل الزمنية</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">متوسّط أطول 0.1% من الفواصل الزمنية</string>
+    <string name="gamebar_sample_interval_variance">تباين الفواصل الزمنية</string>
+    <string name="gamebar_sample_interval_std_deviation">الانحراف المعياري للفواصل الزمنية</string>
+    <string name="gamebar_cpu_metrics">مؤشرات CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">إجمالي استخدام CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">حرارة CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">درجة حرارة البطارية (°C)</string>
+    <string name="gamebar_gpu_metrics">مؤشرات GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">استخدام GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">نسبة العيّنات عند أعلى تردّد في الجلسة</string>
+    <string name="gamebar_gpu_temperature_degrees_c">حرارة GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">مؤشرات الذاكرة</string>
+    <string name="gamebar_power_metrics">استخدام الطاقة</string>
+    <string name="gamebar_total_power_consumption">الطاقة المستهلكة</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">انخفاض مستوى الشحن (%)</string>
+    <string name="gamebar_average_power_consumption">متوسّط القدرة</string>
+    <string name="gamebar_battery_drain_rate">استهلاك البطارية في الساعة</string>
+    <string name="gamebar_res">الدقّة: \u2068%1$s\u2069</string>
+    <string name="gamebar_max">الأعلى</string>
+    <string name="gamebar_min">الأدنى</string>
+    <string name="gamebar_average">المتوسّط</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">أدنى 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">أدنى 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">أدنى 5%</string>
+    <string name="gamebar_temperature">الحرارة</string>
+    <string name="gamebar_power_watt">القدرة (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">الأعلى: \u2068%1$s\u2069</string>
+    <string name="gamebar_chart_min_value">الأدنى: \u2068%1$s\u2069</string>
+    <string name="gamebar_chart_avg_value">المتوسّط: \u2068%1$s\u2069</string>
+    <string name="gamebar_frame_time">الفاصل التقديري</string>
+    <string name="gamebar_frequency_mhz">التردد (MHz)</string>
+    <string name="gamebar_frequency">التردد</string>
+    <string name="gamebar_power">القدرة</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">المجموعة \u2068%1$s\u2069 (\u2068%2$s\u2069)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">الأعلى \u2068%1$s\u2069 / الأدنى \u2068%2$s\u2069 / المتوسّط \u2068%3$s\u2069</string>
+    <string name="gamebar_per_cluster_metrics">مؤشرات مجموعات أنوية CPU</string>
+    <string name="gamebar_little">المجموعة 1</string>
+    <string name="gamebar_mid">المجموعة 2</string>
+    <string name="gamebar_big">المجموعة 3</string>
+    <string name="gamebar_cluster_number">المجموعة \u2068%1$s\u2069</string>
+    <string name="gamebar_avg_observed_peak">\u2068%1$s\u2069 (المتوسّط وأعلى قيمة مرصودة)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">افتح اللعبة أولاً ثم ابدأ التسجيل</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">انتظِر حتى يتم حفظ التسجيل السابق</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">توقّف التسجيل عند مغادرة التطبيق</string>
+    <string name="gamebar_quick_load_preset">تطبيق ملف إعدادات</string>
+    <string name="gamebar_close">✕ إغلاق</string>
+    <string name="gamebar_created">تاريخ الإنشاء: \u2068%1$s\u2069</string>
+    <string name="gamebar_loaded">تم تطبيق ملف الإعدادات: \u2068%1$s\u2069</string>
+    <string name="gamebar_preset_quick_loader_empty">ما مِن ملفات محفوظة\n\nأنشئ ملفًا من\nإعدادات GameBar</string>
+    <string name="gamebar_search_sessions">البحث في الجلسات</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"متوسّط القدرة: \u2068%1$s\u2069   المدّة: \u2068%2$s\u2069"</string>
+    <string name="gamebar_avg_fps_badge">متوسّط FPS</string>
+    <string name="gamebar_recording_unreadable">تعذّر تحليل التسجيل. يتعذّر قراءة الملف أو لا يتضمّن بيانات صالحة لمعدّل الإطارات.</string>
+    <string name="gamebar_back_to_recordings">العودة إلى التسجيلات</string>
+    <string name="gamebar_session_csv_saved">تم حفظ الجلسة بتنسيق CSV</string>
+    <string name="gamebar_failed_to_save_csv">تعذّر حفظ ملف CSV</string>
+    <string name="gamebar_share_options">خيارات المشاركة</string>
+    <string name="gamebar_share_session_log_csv">مشاركة التسجيل (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">مشاركة الرسوم البيانية (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">مشاركة الإحصاءات (PNG)</string>
+    <string name="gamebar_save_options">خيارات الحفظ</string>
+    <string name="gamebar_save_as_csv">الحفظ بتنسيق CSV</string>
+    <string name="gamebar_save_graphics_charts_png">حفظ الرسوم البيانية (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">تم حفظ الصورة في «عمليات التنزيل»</string>
+    <string name="gamebar_failed_to_save_graphics">تعذّر حفظ الصورة</string>
+    <string name="gamebar_save_graphics_stats_png">حفظ الإحصاءات (PNG)</string>
+    <string name="gamebar_description">وصف الجلسة</string>
+    <string name="gamebar_charts">الرسوم البيانية</string>
+    <string name="gamebar_detailed_stats">إحصاءات مفصّلة</string>
+    <string name="gamebar_app_ram_usage_mb">استخدام التطبيق لذاكرة RAM (MB)</string>
+    <string name="gamebar_app_ram">ذاكرة RAM للتطبيق</string>
+    <string name="gamebar_fps_standard_deviation">الانحراف المعياري لمعدّل الإطارات</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">\u2068%1$s\u2069</string>
+    <string name="gamebar_avg_observed_peak_freq">\u2068%1$s\u2069 (متوسّط التردّد وأعلى تردّد مرصود)</string>
+    <string name="gamebar_no_data">ما مِن بيانات</string>
+    <string name="gamebar_cluster_core_range">المجموعة \u2068%1$s\u2069 \u2068%2$s\u2069</string>
+    <string name="gamebar_session_log_is_not_readable">تعذّرت قراءة سجلّ الجلسة</string>
+    <string name="gamebar_session_log_share_subject">سجلّ معدّل الإطارات للجلسة</string>
+    <string name="gamebar_session_log_share_text">سجلّ معدّل الإطارات للجلسة: \u2068%1$s\u2069</string>
+    <string name="gamebar_share_session_log">مشاركة سجلّ الجلسة</string>
+    <string name="gamebar_failed_to_share_session_log">تعذّرت مشاركة سجلّ الجلسة</string>
+    <string name="gamebar_length_edit_mode_enabled">اسحب أفقيًا لضبط العرض</string>
+    <string name="gamebar_length_edit_mode_disabled">انتهى ضبط العرض</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">عرض اللوحة: \u2068%1$s\u2069 dp (جارٍ الضبط)</string>
+    <string name="gamebar_collecting">جارٍ جمع البيانات…</string>
+    <string name="gamebar_current_fps">FPS: \u2068%1$s\u2069</string>
+    <string name="gamebar_sample_1_percent_percent_low">أدنى 1%%: \u2068%1$s\u2069</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">أدنى 0.1%%: \u2068%1$s\u2069</string>
+    <string name="gamebar_est_interval">الفاصل التقديري</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">حرارة CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">تردّد GPU</string>
+    <string name="gamebar_gpu_temp">حرارة GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"تردّد CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"إحصاءات FPS "</string>
+    <string name="gamebar_gamebar_preset">ملف إعدادات GameBar: \u2068%1$s\u2069</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">الرئيسية</string>
+    <string name="gamebar_gestures_tab">الإيماءات</string>
+    <string name="gamebar_navigate_back">رجوع</string>
+    <string name="gamebar_nav_fps_record">التسجيلات</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (تلقائي)"</string>
+    <string name="gamebar_reset_to_default">إعادة الضبط على الإعداد التلقائي</string>
+    <string name="gamebar_search_fonts">البحث عن خط</string>
+    <string name="gamebar_font_name">اسم الخط</string>
+    <string name="gamebar_fps_low_insufficient_samples">لحساب متوسّط أدنى معدّلات الإطارات، يلزم توفّر %1$d عيّنة صالحة لنسبة 1%% و%2$d لنسبة 0.1%%. يتضمّن هذا التسجيل %3$d عيّنة صالحة. لا تُحتسب القراءات غير المتاحة.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">اللون الأصلي</string>
+    <string name="new_color">اللون الجديد</string>
+    <string name="reset_picker_color">استعادة اللون الأصلي</string>
+    <string name="color_field">التشبّع والسطوع</string>
+    <string name="color_field_hint">اسحب لاختيار درجة اللون. يمكنك تغيير الصبغة أدناه.</string>
+    <string name="color_field_value">التشبّع %1$d%%، السطوع %2$d%%</string>
+    <string name="fine_tune_color">ضبط اللون بدقّة</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">أحمر</string>
+    <string name="green_channel">أخضر</string>
+    <string name="blue_channel">أزرق</string>
+    <string name="alpha_channel">التعتيم</string>
+    <string name="hex_color">رمز اللون الست عشري</string>
+    <string name="hex_invalid">أدخِل رمز لون ست عشري صالحًا، مثل 6750A4.</string>
+    <string name="hex_invalid_alpha">أدخِل 6 أرقام ست عشرية لتنسيق RGB أو 8 لتنسيق ARGB، مثل 806750A4.</string>
+    <string name="hue">الصبغة</string>
+    <string name="saturation">التشبّع</string>
+    <string name="brightness">السطوع</string>
+    <string name="pick_wallpaper">اختيار من الخلفية</string>
+    <string name="pick_image">استيراد صورة</string>
+    <string name="use_color">استخدام اللون</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">انقر على الصورة لاختيار لون.</string>
+    <string name="wallpaper_image_unavailable">صورة الخلفية غير متاحة</string>
+    <string name="image_load_failed">تعذّر تحميل الصورة</string>
+    <string name="wallpaper_extracted_colors">ألوان الخلفية</string>
+    <string name="picker_swatch_color">اللون \u2068%1$s\u2069</string>
+    <string name="show_color_presets">إظهار الألوان الجاهزة</string>
+    <string name="hide_color_presets">إخفاء الألوان الجاهزة</string>
+    <string name="color_presets_shades">درجات اللون</string>
+    <string name="adjust_color">ضبط اللون</string>
+    <string name="image_palette">اختيار لون من صورة</string>
+    <string name="default_color">استخدام الخيار التلقائي</string>
+</resources>

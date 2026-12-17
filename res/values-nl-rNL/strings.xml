@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Tegel toevoegen</string>
+    <string name="tile_added">Tegel toegevoegd</string>
+    <string name="tile_not_added">Tegel niet toegevoegd</string>
+    <string name="tile_already_added">Tegel al toegevoegd</string>
+    <string name="tile_on">Aan</string>
+    <string name="tile_off">Uit</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Toont FPS, temperatuur en systeemgebruik boven andere apps</string>
+    <string name="overlay_permission_required">Sta toe dat GameBar boven andere apps wordt getoond</string>
+    <string name="overlay_permission_granted">GameBar kan nu boven andere apps worden getoond</string>
+    <string name="overlay_permission_denied">GameBar heeft toestemming nodig om boven andere apps te verschijnen</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Prestatiepaneel tonen of verbergen</string>
+    <string name="game_bar_user_guide">Gebruikershandleiding</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Profielen</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Paneelindeling: %s</string>
+    <string name="toast_auto_logging_enabled">Logboeken voor deze app worden automatisch opgeslagen</string>
+    <string name="toast_manual_logging_stopped">Handmatig logboek opgeslagen</string>
+    <string name="toast_capture_stopped">Meting gestopt en gegevens geëxporteerd</string>
+    <string name="toast_capture_started">Meting gestart</string>
+    <string name="toast_screenshot_taken">Screenshot gemaakt</string>
+    <string name="toast_screenshot_failed">Screenshot maken mislukt</string>
+    <string name="toast_screen_recorder_unavailable">Schermrecorder niet beschikbaar</string>
+    <string name="toast_screen_recording_started">Schermopname gestart</string>
+    <string name="toast_screen_recording_stopped">Schermopname gestopt</string>
+    <string name="toast_screen_recording_failed">Schermopname starten of stoppen mislukt</string>
+    <string name="toast_manual_logging_started">Handmatige registratie gestart voor %s</string>
+    <string name="toast_manual_logging_started_pkg">Handmatige registratie gestart voor %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Fout bij starten van logboekmonitor: %s</string>
+    <string name="toast_no_manual_logs">Geen handmatige logboeken</string>
+    <string name="toast_failed_analyze_log">Analyse van logboek mislukt</string>
+    <string name="toast_file_location">Bestandslocatie: %s</string>
+    <string name="toast_file_saved_at">Bestand opgeslagen in %s</string>
+    <string name="toast_log_deleted">Logboek verwijderd</string>
+    <string name="toast_log_delete_failed">Logboek verwijderen mislukt</string>
+    <string name="toast_error_deleting_file">Fout bij verwijderen van bestand: %s</string>
+    <string name="toast_error_loading_apps">Fout bij laden van apps: %s</string>
+    <string name="toast_error_loading_logs">Fout bij laden van logboeken: %s</string>
+    <string name="toast_saved_file">Opgeslagen: %s</string>
+    <string name="toast_failed_save">Opslaan mislukt: %s</string>
+    <string name="toast_error_generic">Fout: %s</string>
+    <string name="toast_graphics_ready">Afbeelding klaar om te delen</string>
+    <string name="toast_failed_share">Delen mislukt: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Handmatige logboeken</string>
+    <string name="dialog_title_analyzing_log">Logboek analyseren…</string>
+    <string name="dialog_title_delete_log">Logboek verwijderen?</string>
+    <string name="dialog_title_session_analytics">📊 Sessieanalyse</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Sessiegegevens verwerken</string>
+    <string name="dialog_message_delete_log">Je kunt dit niet ongedaan maken.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Sluiten</string>
+    <string name="button_delete">Verwijderen</string>
+    <string name="button_cancel">Annuleren</string>
+    <string name="button_actions">⋮ Acties</string>
+    <string name="button_capturing">Bezig met meten…</string>
+    <string name="button_start_capture">Meting starten</string>
+    <string name="button_enable_per_app">Registratie per app aanzetten</string>
+    <string name="button_no_apps_enabled">Geen apps geselecteerd</string>
+    <string name="button_per_app_active">Registratie per app staat aan</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Logboek delen</string>
+    <string name="chooser_share_graphics">Grafieken delen</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Prestatielogboek van GameBar</string>
+    <string name="intent_extra_text">Prestatielogboek van GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Logboeken zoeken</string>
+    <string name="hint_search_apps">Apps zoeken</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Instellingen en profielen</string>
+    <string name="preset_category_summary">Beheer het uiterlijk, app-instellingen en profielen</string>
+    <string name="preset_save_current">Huidige instellingen opslaan</string>
+    <string name="preset_save_current_summary">Maakt een profiel om deze instellingen later opnieuw te gebruiken</string>
+    <string name="preset_import">Profiel importeren</string>
+    <string name="preset_import_summary">Voegt een geëxporteerd profiel toe aan je opgeslagen profielen</string>
+    <string name="preset_reset_default">Instellingen resetten</string>
+    <string name="preset_reset_default_summary">Herstelt de standaardwaarden voor metingen, uiterlijk en gebaren</string>
+    <string name="preset_saved_presets">Opgeslagen profielen</string>
+    <string name="preset_no_presets">Nog geen profielen opgeslagen</string>
+    <string name="preset_no_presets_desc">Sla je huidige instellingen op als profiel</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Profiel opslaan</string>
+    <string name="dialog_title_rename_preset">Profielnaam wijzigen</string>
+    <string name="dialog_title_delete_preset">Profiel verwijderen?</string>
+    <string name="dialog_title_preset_options">Profielopties</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Geef het profiel een naam</string>
+    <string name="dialog_message_delete_preset">Je kunt dit niet ongedaan maken.\n\n%s</string>
+    <string name="dialog_message_load_preset">Huidige instellingen vervangen door dit profiel?</string>
+    <string name="dialog_message_reset_default">De huidige paneelinstellingen worden vervangen.\n\nJe opgeslagen profielen blijven behouden.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Toepassen</string>
+    <string name="preset_action_export">Exporteren</string>
+    <string name="preset_action_rename">Naam wijzigen</string>
+    <string name="preset_action_delete">Verwijderen</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Profiel opgeslagen: %s</string>
+    <string name="toast_preset_loaded">Profiel toegepast: %s</string>
+    <string name="toast_preset_deleted">Profiel verwijderd</string>
+    <string name="toast_preset_renamed">Profielnaam gewijzigd</string>
+    <string name="toast_preset_exported">Profiel geëxporteerd naar %s</string>
+    <string name="toast_preset_imported">Profiel geïmporteerd</string>
+    <string name="toast_preset_save_failed">Profiel opslaan mislukt</string>
+    <string name="toast_preset_load_failed">Profiel toepassen mislukt</string>
+    <string name="toast_preset_delete_failed">Profiel verwijderen mislukt</string>
+    <string name="toast_preset_export_failed">Profiel exporteren mislukt</string>
+    <string name="toast_preset_import_failed">Profiel importeren mislukt</string>
+    <string name="toast_preset_name_empty">Geef het profiel een naam</string>
+    <string name="toast_preset_reset_success">Standaardinstellingen hersteld</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Profielnaam</string>
+    <string name="preset_created">Gemaakt: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Snelkoppeling voor profielen wijzigen?</string>
+    <string name="warning_longpress_change_message">Als je je vinger op het paneel houdt, voer je straks een andere actie uit.\n\nJe kunt profielen nog steeds op twee manieren toepassen:\n• Via het tabblad Profielen in GameBar\n• Met een ander gebaar op het paneel\n\nSnelkoppeling wijzigen?</string>
+    <string name="warning_longpress_checkbox">Niet meer tonen</string>
+    <string name="warning_proceed">Wijzigen</string>
+    <string name="warning_cancel">Annuleren</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Icoon in de app-lade</string>
+    <string name="fps_record_title">FPS-metingen</string>
+    <string name="fps_record_summary">Toont grafieken en statistieken per sessie</string>
+    <string name="fps_record_empty">Geen sessies vastgelegd</string>
+    <string name="fps_record_stats_title">Sessieoverzicht</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar voor geselecteerde apps</string>
+    <string name="gamebar_basic_current_fps_only">Basis (alleen huidige FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Uitgebreid (huidige FPS en laagste 1% en 0,1%)</string>
+    <string name="gamebar_new_api_default">Android-API (standaard)</string>
+    <string name="gamebar_legacy_sysfs">Direct uitlezen (oude methode)</string>
+    <string name="gamebar_every_500ms">Elke 500 ms</string>
+    <string name="gamebar_every_second">Elke seconde</string>
+    <string name="gamebar_every_2_seconds">Elke 2 seconden</string>
+    <string name="gamebar_every_5_seconds">Elke 5 seconden</string>
+    <string name="gamebar_full">Volledig</string>
+    <string name="gamebar_minimal">Compact</string>
+    <string name="gamebar_side_by_side">Naast elkaar</string>
+    <string name="gamebar_stacked">Onder elkaar</string>
+    <string name="gamebar_no_action">Geen actie</string>
+    <string name="gamebar_start_stop_fps_logging">FPS-meting starten of stoppen</string>
+    <string name="gamebar_length_adjustment_mode">Paneelbreedte aanpassen</string>
+    <string name="gamebar_toggle_full_minimal_format">Wisselen tussen volledig en compact</string>
+    <string name="gamebar_open_gamebar_settings">GameBar-instellingen openen</string>
+    <string name="gamebar_take_screenshot">Screenshot maken</string>
+    <string name="gamebar_start_stop_screen_record">Schermopname starten of stoppen</string>
+    <string name="gamebar_load_preset_quick">Profiel toepassen</string>
+    <string name="gamebar_0_5_seconds">0,5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Metingen op het paneel</string>
+    <string name="gamebar_customization">Personalisatie</string>
+    <string name="gamebar_overlay_features_and_fps_method">Bepaalt welke waarden je ziet en hoe FPS wordt gemeten</string>
+    <string name="gamebar_customization_summary">Pas kleuren, indeling en snelkoppelingen voor gebaren aan</string>
+    <string name="gamebar_main_switch">Hoofdschakelaar</string>
+    <string name="gamebar_enable_gamebar_overlay">Prestatiepaneel</string>
+    <string name="gamebar_features">Metingen</string>
+    <string name="gamebar_stats_methods">FPS, gebruik en temperatuur</string>
+    <string name="gamebar_ui_style">Uiterlijk</string>
+    <string name="gamebar_customizations">Kleuren, lettertypen en gebaren</string>
+    <string name="gamebar_records">Metingen</string>
+    <string name="gamebar_fps_tracking_logs">Vastgelegde sessies</string>
+    <string name="gamebar_settings">Instellingen</string>
+    <string name="gamebar_app_configs">Apps en profielen</string>
+    <string name="gamebar_fps_overlay">FPS-teller</string>
+    <string name="gamebar_show_current_fps">Toont hoeveel beelden de app per seconde weergeeft</string>
+    <string name="gamebar_fps_display_mode">Tellerdetails</string>
+    <string name="gamebar_select_fps_method">Meetmethode voor FPS</string>
+    <string name="gamebar_estimated_frame_interval">Geschatte tijd per beeld</string>
+    <string name="gamebar_frame_interval_summary">Berekent het aantal milliseconden per beeld uit elke FPS-meting</string>
+    <string name="gamebar_device_temperature">Apparaattemperatuur</string>
+    <string name="gamebar_show_device_temperature">Gebruikt de temperatuursensor van de batterij</string>
+    <string name="gamebar_cpu_usage">CPU-gebruik</string>
+    <string name="gamebar_show_current_cpu_usage">Toont het percentage gebruikte rekenkracht</string>
+    <string name="gamebar_cpu_clock_speeds">CPU-frequentie</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Toont de frequentie per kern in MHz</string>
+    <string name="gamebar_cpu_temperature">CPU-temperatuur</string>
+    <string name="gamebar_show_cpu_temperature">Toont de meting van de processorsensor in °C</string>
+    <string name="gamebar_ram_usage">RAM-gebruik</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Toont het totale geheugengebruik in MB</string>
+    <string name="gamebar_ram_frequency">RAM-frequentie</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Toont de frequentie van de geheugenbus in MHz of GHz</string>
+    <string name="gamebar_ram_temperature">RAM-temperatuur</string>
+    <string name="gamebar_show_current_ram_temperature">Toont de meting van de geheugensensor in °C</string>
+    <string name="gamebar_gpu_usage">GPU-gebruik</string>
+    <string name="gamebar_show_gpu_usage_percentage">Toont het percentage gebruikte grafische rekenkracht</string>
+    <string name="gamebar_gpu_clock_speed">GPU-frequentie</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Toont de frequentie van de grafische processor in MHz</string>
+    <string name="gamebar_gpu_temperature">GPU-temperatuur</string>
+    <string name="gamebar_show_current_gpu_temperature">Toont de sensormeting van de grafische processor in °C</string>
+    <string name="gamebar_text_size">Tekstgrootte</string>
+    <string name="gamebar_background_transparency">Dekking van achtergrond</string>
+    <string name="gamebar_overlay_background_color">Achtergrondkleur</string>
+    <string name="gamebar_overlay_corner_radius">Afronding van hoeken</string>
+    <string name="gamebar_overlay_padding">Afstand tot de rand</string>
+    <string name="gamebar_item_spacing">Ruimte tussen waarden</string>
+    <string name="gamebar_overlay_length">Paneelbreedte</string>
+    <string name="gamebar_update_interval">Update-interval</string>
+    <string name="gamebar_stat_title_color">Labelkleur</string>
+    <string name="gamebar_stat_value_color">Kleur van waarden</string>
+    <string name="gamebar_overlay_font_style">Lettertype van paneel</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Toont een voorbeeld van elk lettertype voordat je kiest</string>
+    <string name="gamebar_overlay_format">Paneelindeling</string>
+    <string name="gamebar_split_config">Indeling van metingen</string>
+    <string name="gamebar_split_mode">Stand</string>
+    <string name="gamebar_overlay_gesture_controls">Gebaren op het paneel</string>
+    <string name="gamebar_enable_single_tap">Eén keer tikken</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Voert de snelkoppeling uit als je één keer op het paneel tikt</string>
+    <string name="gamebar_single_tap_function">Actie bij één tik</string>
+    <string name="gamebar_enable_double_tap">Dubbeltikken</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Voert de snelkoppeling uit als je twee keer op het paneel tikt</string>
+    <string name="gamebar_double_tap_function">Actie bij dubbeltikken</string>
+    <string name="gamebar_enable_long_press">Tikken en vasthouden</string>
+    <string name="gamebar_long_press_to_perform_an_action">Voert de snelkoppeling uit na de ingestelde wachttijd</string>
+    <string name="gamebar_long_press_function">Actie bij vasthouden</string>
+    <string name="gamebar_long_press_duration">Duur van vasthouden</string>
+    <string name="gamebar_floating_recording_control">Zwevende meetknop</string>
+    <string name="gamebar_recording_control_summary">Meet FPS als het paneel verborgen is. Sleep de knop om deze te verplaatsen</string>
+    <string name="gamebar_theme_and_appearance">Uiterlijk van de app</string>
+    <string name="gamebar_amoled_black_theme">Zwart AMOLED-thema</string>
+    <string name="gamebar_amoled_theme_summary">Gebruikt zwarte achtergronden voor pagina’s en kaarten in GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar per app</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Automatisch paneel</string>
+    <string name="gamebar_auto_enable_summary">Toont het paneel in gekozen apps, ook als de hoofdschakelaar uitstaat</string>
+    <string name="gamebar_configure_apps">Apps kiezen</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Bepaalt in welke apps het paneel automatisch verschijnt</string>
+    <string name="gamebar_launcher_icon">GameBar-icoon</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Laat je GameBar openen vanuit de app-lade</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Pas een profiel toe, wijzig de naam, exporteer of verwijder het</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Volg de prestaties van je apparaat in realtime tijdens het gamen of in andere apps</string>
+    <string name="gamebar_about_author">Ontwikkeld door kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Probleem melden</string>
+    <string name="gamebar_support">Support</string>
+    <string name="gamebar_guide">Handleiding</string>
+    <string name="gamebar_log_started">Meting gestart voor %1$s</string>
+    <string name="gamebar_log_ended">Meting gestopt voor %1$s</string>
+    <string name="gamebar_recording_save_failed">Meting opslaan mislukt. Je gegevens zijn bewaard. Maak ruimte vrij en probeer de meting opnieuw te stoppen.</string>
+    <string name="gamebar_select_overlay_font">Lettertype voor paneel kiezen</string>
+    <string name="gamebar_system_default">Systeemstandaard</string>
+    <string name="gamebar_font_changed_to">Nieuw lettertype: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Afbeelding maken mislukt</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS-meting: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Sessieafbeelding delen</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Batterijtemperatuur (°C)</string>
+    <string name="gamebar_battery_temp">Batterijtemp.</string>
+    <string name="gamebar_estimated_frame_interval_ms">Geschatte tijd per beeld (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU-gebruik (%)</string>
+    <string name="gamebar_total">Totaal</string>
+    <string name="gamebar_cpu_freq_mhz">CPU-frequentie (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU-temperatuur (°C)</string>
+    <string name="gamebar_temp">Temp.</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU-frequentie (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Gebruik (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU-temperatuur (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM-gebruik (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM-frequentie (MHz)</string>
+    <string name="gamebar_ram_freq">RAM-freq.</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM-temperatuur (°C)</string>
+    <string name="gamebar_ram_temp">RAM-temp.</string>
+    <string name="gamebar_power_w">Vermogen (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Lading (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Batterijniveau (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Lading (%)</string>
+    <string name="gamebar_fps_metrics">FPS-metingen</string>
+    <string name="gamebar_avg_fps">Gemiddelde FPS</string>
+    <string name="gamebar_min_fps">Minimum-FPS</string>
+    <string name="gamebar_max_fps">Maximum-FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Gemiddelde van laagste 1% FPS-metingen</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Gemiddelde van laagste 0,1% FPS-metingen</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Gemiddelde van laagste 5% FPS-metingen</string>
+    <string name="gamebar_fps_variance">FPS-variantie</string>
+    <string name="gamebar_fps_std_deviation">Standaardafwijking van FPS</string>
+    <string name="gamebar_smoothness">Vloeiendheid</string>
+    <string name="gamebar_frame_interval_section">Geschatte tijd per beeld (ms)</string>
+    <string name="gamebar_avg_sample_interval">Gemiddeld interval</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Gemiddelde van langste 1% intervallen</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Gemiddelde van langste 0,1% intervallen</string>
+    <string name="gamebar_sample_interval_variance">Variantie van intervallen</string>
+    <string name="gamebar_sample_interval_std_deviation">Standaardafwijking van intervallen</string>
+    <string name="gamebar_cpu_metrics">CPU-metingen</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Totaal CPU-gebruik (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU-temperatuur (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Batterijtemperatuur (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU-metingen</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU-gebruik (%)</string>
+    <string name="gamebar_samples_at_session_peak">Metingen op de piekfrequentie van de sessie</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU-temperatuur (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Geheugenmetingen</string>
+    <string name="gamebar_power_metrics">Energieverbruik</string>
+    <string name="gamebar_total_power_consumption">Verbruikte energie</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Daling batterijniveau (%)</string>
+    <string name="gamebar_average_power_consumption">Gemiddeld vermogen</string>
+    <string name="gamebar_battery_drain_rate">Batterijverbruik per uur</string>
+    <string name="gamebar_res">Resolutie: %1$s</string>
+    <string name="gamebar_max">Max.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Gem.</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">Laagste 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">Laagste 0,1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">Laagste 5%</string>
+    <string name="gamebar_temperature">Temperatuur</string>
+    <string name="gamebar_power_watt">Vermogen (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Max.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Gem.: %1$s</string>
+    <string name="gamebar_frame_time">Geschat interval</string>
+    <string name="gamebar_frequency_mhz">Frequentie (MHz)</string>
+    <string name="gamebar_frequency">Frequentie</string>
+    <string name="gamebar_power">Vermogen</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Groep %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max. %1$s / Min. %2$s / Gem. %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Metingen per CPU-kerngroep</string>
+    <string name="gamebar_little">Groep 1</string>
+    <string name="gamebar_mid">Groep 2</string>
+    <string name="gamebar_big">Groep 3</string>
+    <string name="gamebar_cluster_number">Groep %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (gemiddelde en gemeten piek)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Open je game voordat je de meting start</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Wacht tot de vorige meting is opgeslagen</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Meting gestopt bij verlaten van de app</string>
+    <string name="gamebar_quick_load_preset">Profiel toepassen</string>
+    <string name="gamebar_close">✕ Sluiten</string>
+    <string name="gamebar_created">Gemaakt: %1$s</string>
+    <string name="gamebar_loaded">Profiel toegepast: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Geen opgeslagen profielen\n\nMaak een profiel in de\ninstellingen van GameBar</string>
+    <string name="gamebar_search_sessions">Sessies zoeken</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Gem. vermogen: %1$s   Duur: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Gemiddelde FPS</string>
+    <string name="gamebar_recording_unreadable">Analyse mislukt. Het bestand is onleesbaar of bevat geen geldige FPS-metingen.</string>
+    <string name="gamebar_back_to_recordings">Terug naar metingen</string>
+    <string name="gamebar_session_csv_saved">Sessie opgeslagen als CSV</string>
+    <string name="gamebar_failed_to_save_csv">CSV opslaan mislukt</string>
+    <string name="gamebar_share_options">Opties voor delen</string>
+    <string name="gamebar_share_session_log_csv">Meting delen (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Grafieken delen (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Statistieken delen (PNG)</string>
+    <string name="gamebar_save_options">Opslagopties</string>
+    <string name="gamebar_save_as_csv">Opslaan als CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Grafieken opslaan (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Afbeelding opgeslagen in Downloads</string>
+    <string name="gamebar_failed_to_save_graphics">Afbeelding opslaan mislukt</string>
+    <string name="gamebar_save_graphics_stats_png">Statistieken opslaan (PNG)</string>
+    <string name="gamebar_description">Sessiebeschrijving</string>
+    <string name="gamebar_charts">Grafieken</string>
+    <string name="gamebar_detailed_stats">Uitgebreide statistieken</string>
+    <string name="gamebar_app_ram_usage_mb">RAM-gebruik van app (MB)</string>
+    <string name="gamebar_app_ram">App-RAM</string>
+    <string name="gamebar_fps_standard_deviation">Standaardafwijking van FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (gemiddelde en gemeten piekfrequentie)</string>
+    <string name="gamebar_no_data">Geen gegevens</string>
+    <string name="gamebar_cluster_core_range">Groep %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Sessielogboek niet leesbaar</string>
+    <string name="gamebar_session_log_share_subject">FPS-logboek van sessie</string>
+    <string name="gamebar_session_log_share_text">FPS-logboek van sessie: %1$s</string>
+    <string name="gamebar_share_session_log">Sessielogboek delen</string>
+    <string name="gamebar_failed_to_share_session_log">Sessielogboek delen mislukt</string>
+    <string name="gamebar_length_edit_mode_enabled">Sleep zijwaarts om de breedte aan te passen</string>
+    <string name="gamebar_length_edit_mode_disabled">Breedte aanpassen uit</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Paneelbreedte: %1$s dp (aanpassen)</string>
+    <string name="gamebar_collecting">Gegevens verzamelen…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Laagste 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Laagste 0,1%%: %1$s</string>
+    <string name="gamebar_est_interval">Geschat interval</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU-temp.</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU-freq.</string>
+    <string name="gamebar_gpu_temp">GPU-temp.</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU-freq. "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS-statistieken "</string>
+    <string name="gamebar_gamebar_preset">GameBar-profiel: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Home</string>
+    <string name="gamebar_gestures_tab">Gebaren</string>
+    <string name="gamebar_navigate_back">Terug</string>
+    <string name="gamebar_nav_fps_record">Metingen</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (standaard)"</string>
+    <string name="gamebar_reset_to_default">Standaardinstellingen herstellen</string>
+    <string name="gamebar_search_fonts">Lettertypen zoeken</string>
+    <string name="gamebar_font_name">Naam lettertype</string>
+    <string name="gamebar_fps_low_insufficient_samples">Voor de laagste 1%% zijn %1$d geldige FPS-metingen nodig en voor de laagste 0,1%% zijn dat er %2$d. Deze sessie bevat er %3$d. Ontbrekende waarden tellen niet mee.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Origineel</string>
+    <string name="new_color">Nieuwe kleur</string>
+    <string name="reset_picker_color">Origineel herstellen</string>
+    <string name="color_field">Verzadiging en helderheid</string>
+    <string name="color_field_hint">Sleep om een tint te kiezen. Pas de kleurtoon hieronder aan.</string>
+    <string name="color_field_value">Verzadiging %1$d%%, helderheid %2$d%%</string>
+    <string name="fine_tune_color">Kleur verfijnen</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Rood</string>
+    <string name="green_channel">Groen</string>
+    <string name="blue_channel">Blauw</string>
+    <string name="alpha_channel">Dekking</string>
+    <string name="hex_color">Hex-kleur</string>
+    <string name="hex_invalid">Voer een geldige hex-kleur in, zoals 6750A4.</string>
+    <string name="hex_invalid_alpha">Gebruik 6 hex-cijfers voor RGB of 8 voor ARGB, zoals 806750A4.</string>
+    <string name="hue">Kleurtoon</string>
+    <string name="saturation">Verzadiging</string>
+    <string name="brightness">Helderheid</string>
+    <string name="pick_wallpaper">Kiezen uit achtergrond</string>
+    <string name="pick_image">Afbeelding importeren</string>
+    <string name="use_color">Kleur gebruiken</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Tik op de afbeelding om een kleur te kiezen.</string>
+    <string name="wallpaper_image_unavailable">Achtergrond niet beschikbaar</string>
+    <string name="image_load_failed">Afbeelding laden mislukt</string>
+    <string name="wallpaper_extracted_colors">Achtergrondkleuren</string>
+    <string name="picker_swatch_color">Kleur %1$s</string>
+    <string name="show_color_presets">Vooraf ingestelde kleuren tonen</string>
+    <string name="hide_color_presets">Vooraf ingestelde kleuren verbergen</string>
+    <string name="color_presets_shades">Tinten</string>
+    <string name="adjust_color">Kleur aanpassen</string>
+    <string name="image_palette">Kleur uit afbeelding kiezen</string>
+    <string name="default_color">Standaard gebruiken</string>
+</resources>

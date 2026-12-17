@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (default)</item>
+        <item>Direct reading (legacy)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Basic (current FPS only)</item>
+        <item>Advanced (current FPS and lowest 1% and 0.1% of samples)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Every 500 ms</item>
+        <item>Every second</item>
+        <item>Every 2 seconds</item>
+        <item>Every 5 seconds</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Top left</item>
+        <item>Top center</item>
+        <item>Top right</item>
+        <item>Bottom left</item>
+        <item>Bottom center</item>
+        <item>Bottom right</item>
+        <item>Move freely</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Full</item>
+        <item>Minimal</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Side-by-side</item>
+        <item>Vertical</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>No action</item>
+        <item>Switch between full and minimal</item>
+        <item>Start or stop FPS recording</item>
+        <item>Open GameBar settings</item>
+        <item>Take screenshot</item>
+        <item>Start or stop screen recording</item>
+        <item>Apply preset</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 seconds</item>
+        <item>1 second</item>
+        <item>2 seconds</item>
+        <item>3 seconds</item>
+    </string-array>
+</resources>

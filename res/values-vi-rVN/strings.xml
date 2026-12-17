@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Thêm ô</string>
+    <string name="tile_added">Đã thêm ô</string>
+    <string name="tile_not_added">Chưa thêm ô</string>
+    <string name="tile_already_added">Ô này đã được thêm</string>
+    <string name="tile_on">Đang bật</string>
+    <string name="tile_off">Tắt</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Hiện FPS, nhiệt độ và mức sử dụng tài nguyên trên các ứng dụng khác</string>
+    <string name="overlay_permission_required">Cho phép GameBar hiển thị trên các ứng dụng khác</string>
+    <string name="overlay_permission_granted">GameBar hiện có thể hiển thị trên các ứng dụng khác</string>
+    <string name="overlay_permission_denied">GameBar cần quyền hiển thị trên các ứng dụng khác</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Hiện hoặc ẩn bảng hiệu suất</string>
+    <string name="game_bar_user_guide">Hướng dẫn sử dụng</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Cấu hình</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Định dạng bảng: %s</string>
+    <string name="toast_auto_logging_enabled">Nhật ký của ứng dụng này được lưu tự động</string>
+    <string name="toast_manual_logging_stopped">Đã lưu nhật ký thủ công</string>
+    <string name="toast_capture_stopped">Đã dừng thu thập và xuất dữ liệu</string>
+    <string name="toast_capture_started">Đã bắt đầu thu thập dữ liệu</string>
+    <string name="toast_screenshot_taken">Đã chụp ảnh màn hình</string>
+    <string name="toast_screenshot_failed">Không thể chụp ảnh màn hình</string>
+    <string name="toast_screen_recorder_unavailable">Không có trình ghi màn hình</string>
+    <string name="toast_screen_recording_started">Đã bắt đầu ghi màn hình</string>
+    <string name="toast_screen_recording_stopped">Đã dừng ghi màn hình</string>
+    <string name="toast_screen_recording_failed">Không thể bắt đầu hoặc dừng ghi màn hình</string>
+    <string name="toast_manual_logging_started">Đã bắt đầu ghi nhật ký thủ công cho %s</string>
+    <string name="toast_manual_logging_started_pkg">Đã bắt đầu ghi nhật ký thủ công cho %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Lỗi khởi động trình theo dõi nhật ký: %s</string>
+    <string name="toast_no_manual_logs">Không có nhật ký thủ công</string>
+    <string name="toast_failed_analyze_log">Không thể phân tích nhật ký</string>
+    <string name="toast_file_location">Vị trí tệp: %s</string>
+    <string name="toast_file_saved_at">Đã lưu tệp vào %s</string>
+    <string name="toast_log_deleted">Đã xoá nhật ký</string>
+    <string name="toast_log_delete_failed">Không thể xoá nhật ký</string>
+    <string name="toast_error_deleting_file">Lỗi khi xoá tệp: %s</string>
+    <string name="toast_error_loading_apps">Lỗi khi tải ứng dụng: %s</string>
+    <string name="toast_error_loading_logs">Lỗi khi tải nhật ký: %s</string>
+    <string name="toast_saved_file">Đã lưu: %s</string>
+    <string name="toast_failed_save">Không thể lưu: %s</string>
+    <string name="toast_error_generic">Lỗi: %s</string>
+    <string name="toast_graphics_ready">Ảnh đã sẵn sàng để chia sẻ</string>
+    <string name="toast_failed_share">Không thể chia sẻ: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Nhật ký thủ công</string>
+    <string name="dialog_title_analyzing_log">Đang phân tích nhật ký…</string>
+    <string name="dialog_title_delete_log">Xoá tệp nhật ký?</string>
+    <string name="dialog_title_session_analytics">📊 Phân tích phiên</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Đang xử lý dữ liệu phiên</string>
+    <string name="dialog_message_delete_log">Bạn không thể huỷ thao tác này.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Đóng</string>
+    <string name="button_delete">Xoá</string>
+    <string name="button_cancel">Huỷ</string>
+    <string name="button_actions">⋮ Thao tác</string>
+    <string name="button_capturing">Đang thu thập…</string>
+    <string name="button_start_capture">Bắt đầu thu thập</string>
+    <string name="button_enable_per_app">Bật tính năng ghi nhật ký theo ứng dụng</string>
+    <string name="button_no_apps_enabled">Chưa chọn ứng dụng nào</string>
+    <string name="button_per_app_active">Đang ghi nhật ký theo ứng dụng</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Chia sẻ tệp nhật ký</string>
+    <string name="chooser_share_graphics">Chia sẻ biểu đồ</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Nhật ký hiệu suất GameBar</string>
+    <string name="intent_extra_text">Nhật ký hiệu suất GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Tìm nhật ký</string>
+    <string name="hint_search_apps">Tìm ứng dụng</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Cài đặt và cấu hình</string>
+    <string name="preset_category_summary">Quản lý giao diện, chế độ cài đặt theo ứng dụng và cấu hình</string>
+    <string name="preset_save_current">Lưu cài đặt hiện tại</string>
+    <string name="preset_save_current_summary">Tạo cấu hình để dùng lại các cài đặt này</string>
+    <string name="preset_import">Nhập cấu hình</string>
+    <string name="preset_import_summary">Thêm cấu hình đã xuất vào danh sách cấu hình đã lưu</string>
+    <string name="preset_reset_default">Đặt lại chế độ cài đặt</string>
+    <string name="preset_reset_default_summary">Khôi phục các chỉ số, giao diện và cử chỉ mặc định của bảng</string>
+    <string name="preset_saved_presets">Cấu hình đã lưu</string>
+    <string name="preset_no_presets">Chưa có cấu hình nào</string>
+    <string name="preset_no_presets_desc">Lưu cài đặt hiện tại để tạo cấu hình</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Lưu cấu hình</string>
+    <string name="dialog_title_rename_preset">Đổi tên cấu hình</string>
+    <string name="dialog_title_delete_preset">Xoá cấu hình?</string>
+    <string name="dialog_title_preset_options">Tuỳ chọn cấu hình</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Nhập tên cấu hình</string>
+    <string name="dialog_message_delete_preset">Bạn không thể huỷ thao tác này.\n\n%s</string>
+    <string name="dialog_message_load_preset">Thay cài đặt hiện tại bằng cấu hình này?</string>
+    <string name="dialog_message_reset_default">Các cài đặt hiện tại của bảng sẽ bị thay thế.\n\nCác cấu hình đã lưu sẽ được giữ lại.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Áp dụng</string>
+    <string name="preset_action_export">Xuất</string>
+    <string name="preset_action_rename">Đổi tên</string>
+    <string name="preset_action_delete">Xoá</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Đã lưu cấu hình: %s</string>
+    <string name="toast_preset_loaded">Đã áp dụng cấu hình: %s</string>
+    <string name="toast_preset_deleted">Đã xoá cấu hình</string>
+    <string name="toast_preset_renamed">Đã đổi tên cấu hình</string>
+    <string name="toast_preset_exported">Đã xuất cấu hình sang %s</string>
+    <string name="toast_preset_imported">Đã nhập cấu hình</string>
+    <string name="toast_preset_save_failed">Không thể lưu cấu hình</string>
+    <string name="toast_preset_load_failed">Không thể áp dụng cấu hình</string>
+    <string name="toast_preset_delete_failed">Không thể xoá cấu hình</string>
+    <string name="toast_preset_export_failed">Không thể xuất cấu hình</string>
+    <string name="toast_preset_import_failed">Không thể nhập cấu hình</string>
+    <string name="toast_preset_name_empty">Nhập tên cấu hình</string>
+    <string name="toast_preset_reset_success">Đã khôi phục cài đặt mặc định</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Tên cấu hình</string>
+    <string name="preset_created">Ngày tạo: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Đổi lối tắt đến cấu hình?</string>
+    <string name="warning_longpress_change_message">Thao tác chạm và giữ bảng sẽ thực hiện một hành động khác.\n\nBạn vẫn có thể áp dụng cấu hình theo hai cách:\n• Từ thẻ Cấu hình trong GameBar\n• Dùng cử chỉ khác trên bảng\n\nĐổi lối tắt?</string>
+    <string name="warning_longpress_checkbox">Không hiện lại</string>
+    <string name="warning_proceed">Thay đổi</string>
+    <string name="warning_cancel">Huỷ</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Biểu tượng trong ngăn ứng dụng</string>
+    <string name="fps_record_title">Bản ghi FPS</string>
+    <string name="fps_record_summary">Hiện biểu đồ và số liệu thống kê cho từng phiên</string>
+    <string name="fps_record_empty">Chưa ghi phiên nào</string>
+    <string name="fps_record_stats_title">Tóm tắt phiên</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar cho ứng dụng đã chọn</string>
+    <string name="gamebar_basic_current_fps_only">Cơ bản (chỉ FPS hiện tại)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Nâng cao (FPS hiện tại, 1% và 0,1% thấp nhất)</string>
+    <string name="gamebar_new_api_default">API Android (mặc định)</string>
+    <string name="gamebar_legacy_sysfs">Đọc trực tiếp (cách cũ)</string>
+    <string name="gamebar_every_500ms">Mỗi 500 ms</string>
+    <string name="gamebar_every_second">Mỗi giây</string>
+    <string name="gamebar_every_2_seconds">Mỗi 2 giây</string>
+    <string name="gamebar_every_5_seconds">Mỗi 5 giây</string>
+    <string name="gamebar_full">Đầy đủ</string>
+    <string name="gamebar_minimal">Thu gọn</string>
+    <string name="gamebar_side_by_side">Cạnh nhau</string>
+    <string name="gamebar_stacked">Chiều dọc</string>
+    <string name="gamebar_no_action">Không làm gì</string>
+    <string name="gamebar_start_stop_fps_logging">Bắt đầu hoặc dừng ghi FPS</string>
+    <string name="gamebar_length_adjustment_mode">Điều chỉnh chiều rộng bảng</string>
+    <string name="gamebar_toggle_full_minimal_format">Chuyển giữa dạng đầy đủ và thu gọn</string>
+    <string name="gamebar_open_gamebar_settings">Mở cài đặt GameBar</string>
+    <string name="gamebar_take_screenshot">Chụp ảnh màn hình</string>
+    <string name="gamebar_start_stop_screen_record">Bắt đầu hoặc dừng ghi màn hình</string>
+    <string name="gamebar_load_preset_quick">Áp dụng cấu hình</string>
+    <string name="gamebar_0_5_seconds">0,5 giây</string>
+    <string name="gamebar_1_second">1 giây</string>
+    <string name="gamebar_2_seconds">2 giây</string>
+    <string name="gamebar_3_seconds">3 giây</string>
+    <string name="gamebar_overlay_features">Chỉ số trên bảng</string>
+    <string name="gamebar_customization">Tuỳ chỉnh</string>
+    <string name="gamebar_overlay_features_and_fps_method">Chọn chỉ số hiển thị và cách đo FPS</string>
+    <string name="gamebar_customization_summary">Điều chỉnh màu sắc, bố cục chỉ số và lối tắt bằng cử chỉ</string>
+    <string name="gamebar_main_switch">Công tắc chính</string>
+    <string name="gamebar_enable_gamebar_overlay">Bảng hiệu suất</string>
+    <string name="gamebar_features">Chỉ số</string>
+    <string name="gamebar_stats_methods">FPS, mức sử dụng và nhiệt độ</string>
+    <string name="gamebar_ui_style">Giao diện</string>
+    <string name="gamebar_customizations">Màu sắc, phông chữ và cử chỉ</string>
+    <string name="gamebar_records">Bản ghi</string>
+    <string name="gamebar_fps_tracking_logs">Phiên đã ghi</string>
+    <string name="gamebar_settings">Cài đặt</string>
+    <string name="gamebar_app_configs">Ứng dụng và cấu hình</string>
+    <string name="gamebar_fps_overlay">Bộ đếm FPS</string>
+    <string name="gamebar_show_current_fps">Cho biết số khung hình mỗi giây của ứng dụng</string>
+    <string name="gamebar_fps_display_mode">Chi tiết bộ đếm</string>
+    <string name="gamebar_select_fps_method">Phương pháp đo FPS</string>
+    <string name="gamebar_estimated_frame_interval">Thời gian ước tính mỗi khung hình</string>
+    <string name="gamebar_frame_interval_summary">Tính số mili giây cho mỗi khung hình từ từng mẫu FPS</string>
+    <string name="gamebar_device_temperature">Nhiệt độ thiết bị</string>
+    <string name="gamebar_show_device_temperature">Dùng cảm biến nhiệt độ pin</string>
+    <string name="gamebar_cpu_usage">Mức sử dụng CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Hiện tỷ lệ phần trăm công suất xử lý đang dùng</string>
+    <string name="gamebar_cpu_clock_speeds">Tần số CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Hiện tần số của từng lõi theo MHz</string>
+    <string name="gamebar_cpu_temperature">Nhiệt độ CPU</string>
+    <string name="gamebar_show_cpu_temperature">Hiện số đo của cảm biến bộ xử lý theo °C</string>
+    <string name="gamebar_ram_usage">Mức sử dụng RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Hiện tổng bộ nhớ đang dùng trên thiết bị theo MB</string>
+    <string name="gamebar_ram_frequency">Tần số RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Hiện tần số bus bộ nhớ theo MHz hoặc GHz</string>
+    <string name="gamebar_ram_temperature">Nhiệt độ RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Hiện số đo của cảm biến bộ nhớ theo °C</string>
+    <string name="gamebar_gpu_usage">Mức sử dụng GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Hiện tỷ lệ phần trăm công suất xử lý đồ hoạ đang dùng</string>
+    <string name="gamebar_gpu_clock_speed">Tần số GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Hiện tần số bộ xử lý đồ hoạ theo MHz</string>
+    <string name="gamebar_gpu_temperature">Nhiệt độ GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Hiện số đo của cảm biến bộ xử lý đồ hoạ theo °C</string>
+    <string name="gamebar_text_size">Cỡ chữ</string>
+    <string name="gamebar_background_transparency">Độ đục của nền</string>
+    <string name="gamebar_overlay_background_color">Màu nền</string>
+    <string name="gamebar_overlay_corner_radius">Độ bo góc</string>
+    <string name="gamebar_overlay_padding">Khoảng cách tới mép</string>
+    <string name="gamebar_item_spacing">Khoảng cách giữa các chỉ số</string>
+    <string name="gamebar_overlay_length">Chiều rộng bảng</string>
+    <string name="gamebar_update_interval">Khoảng thời gian cập nhật</string>
+    <string name="gamebar_stat_title_color">Màu nhãn</string>
+    <string name="gamebar_stat_value_color">Màu giá trị</string>
+    <string name="gamebar_overlay_font_style">Phông chữ của bảng</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Cho phép xem trước từng phông chữ trước khi chọn</string>
+    <string name="gamebar_overlay_format">Định dạng bảng</string>
+    <string name="gamebar_split_config">Bố cục chỉ số</string>
+    <string name="gamebar_split_mode">Hướng</string>
+    <string name="gamebar_overlay_gesture_controls">Cử chỉ trên bảng</string>
+    <string name="gamebar_enable_single_tap">Nhấn một lần</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Chạy lối tắt khi bạn nhấn vào bảng một lần</string>
+    <string name="gamebar_single_tap_function">Thao tác khi nhấn một lần</string>
+    <string name="gamebar_enable_double_tap">Nhấn đúp</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Chạy lối tắt khi bạn nhấn vào bảng hai lần</string>
+    <string name="gamebar_double_tap_function">Thao tác khi nhấn đúp</string>
+    <string name="gamebar_enable_long_press">Chạm và giữ</string>
+    <string name="gamebar_long_press_to_perform_an_action">Chạy lối tắt sau khoảng thời gian đặt bên dưới</string>
+    <string name="gamebar_long_press_function">Thao tác khi chạm và giữ</string>
+    <string name="gamebar_long_press_duration">Thời gian chạm và giữ</string>
+    <string name="gamebar_floating_recording_control">Nút ghi nổi</string>
+    <string name="gamebar_recording_control_summary">Ghi FPS khi bảng bị ẩn. Kéo nút để di chuyển</string>
+    <string name="gamebar_theme_and_appearance">Giao diện ứng dụng</string>
+    <string name="gamebar_amoled_black_theme">Giao diện đen AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Dùng nền đen cho các trang và thẻ trong GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar theo ứng dụng</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Tự động hiện bảng</string>
+    <string name="gamebar_auto_enable_summary">Hiện bảng trong ứng dụng đã chọn ngay cả khi công tắc chính đang tắt</string>
+    <string name="gamebar_configure_apps">Chọn ứng dụng</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Chọn ứng dụng sẽ tự động hiển thị bảng</string>
+    <string name="gamebar_launcher_icon">Biểu tượng GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Cho phép mở GameBar từ ngăn ứng dụng</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Áp dụng, đổi tên, xuất hoặc xoá cấu hình</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Theo dõi hiệu suất thiết bị theo thời gian thực khi chơi trò chơi hoặc dùng ứng dụng khác</string>
+    <string name="gamebar_about_author">Nhà phát triển: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Báo lỗi</string>
+    <string name="gamebar_support">Hỗ trợ</string>
+    <string name="gamebar_guide">Hướng dẫn</string>
+    <string name="gamebar_log_started">Đã bắt đầu ghi cho %1$s</string>
+    <string name="gamebar_log_ended">Đã dừng ghi cho %1$s</string>
+    <string name="gamebar_recording_save_failed">Không thể lưu bản ghi. Dữ liệu vẫn được giữ lại. Hãy giải phóng dung lượng rồi thử dừng ghi lần nữa.</string>
+    <string name="gamebar_select_overlay_font">Chọn phông chữ của bảng</string>
+    <string name="gamebar_system_default">Phông chữ hệ thống</string>
+    <string name="gamebar_font_changed_to">Đã đổi phông chữ thành %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Không thể tạo ảnh</string>
+    <string name="gamebar_fps_graphics_share_subject">Bản ghi FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Chia sẻ ảnh của phiên</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Nhiệt độ pin (°C)</string>
+    <string name="gamebar_battery_temp">Nhiệt độ pin</string>
+    <string name="gamebar_estimated_frame_interval_ms">Thời gian ước tính mỗi khung hình (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Mức sử dụng CPU (%)</string>
+    <string name="gamebar_total">Tổng</string>
+    <string name="gamebar_cpu_freq_mhz">Tần số CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Nhiệt độ CPU (°C)</string>
+    <string name="gamebar_temp">Nhiệt độ</string>
+    <string name="gamebar_gpu_frequency_mhz">Tần số GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Mức sử dụng (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Nhiệt độ GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Mức sử dụng RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Tần số RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Tần số RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Nhiệt độ RAM (°C)</string>
+    <string name="gamebar_ram_temp">Nhiệt độ RAM</string>
+    <string name="gamebar_power_w">Công suất (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Mức pin (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Mức pin (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Mức pin (%)</string>
+    <string name="gamebar_fps_metrics">Chỉ số FPS</string>
+    <string name="gamebar_avg_fps">FPS trung bình</string>
+    <string name="gamebar_min_fps">FPS tối thiểu</string>
+    <string name="gamebar_max_fps">FPS tối đa</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Trung bình của 1% mẫu FPS thấp nhất</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Trung bình của 0,1% mẫu FPS thấp nhất</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Trung bình của 5% mẫu FPS thấp nhất</string>
+    <string name="gamebar_fps_variance">Phương sai FPS</string>
+    <string name="gamebar_fps_std_deviation">Độ lệch chuẩn FPS</string>
+    <string name="gamebar_smoothness">Độ mượt</string>
+    <string name="gamebar_frame_interval_section">Thời gian ước tính mỗi khung hình (ms)</string>
+    <string name="gamebar_avg_sample_interval">Khoảng thời gian trung bình</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Trung bình của 1% khoảng thời gian dài nhất</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Trung bình của 0,1% khoảng thời gian dài nhất</string>
+    <string name="gamebar_sample_interval_variance">Phương sai khoảng thời gian</string>
+    <string name="gamebar_sample_interval_std_deviation">Độ lệch chuẩn khoảng thời gian</string>
+    <string name="gamebar_cpu_metrics">Chỉ số CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Tổng mức sử dụng CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Nhiệt độ CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Nhiệt độ pin (°C)</string>
+    <string name="gamebar_gpu_metrics">Chỉ số GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Mức sử dụng GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Tỷ lệ mẫu ở tần số cao nhất của phiên</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Nhiệt độ GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Chỉ số bộ nhớ</string>
+    <string name="gamebar_power_metrics">Mức tiêu thụ năng lượng</string>
+    <string name="gamebar_total_power_consumption">Năng lượng đã dùng</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Mức pin giảm (%)</string>
+    <string name="gamebar_average_power_consumption">Công suất trung bình</string>
+    <string name="gamebar_battery_drain_rate">Mức hao pin mỗi giờ</string>
+    <string name="gamebar_res">Độ phân giải: %1$s</string>
+    <string name="gamebar_max">Tối đa</string>
+    <string name="gamebar_min">Tối thiểu</string>
+    <string name="gamebar_average">TB</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">1% thấp nhất</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">0,1% thấp nhất</string>
+    <string name="gamebar_5_percent_low" formatted="false">5% thấp nhất</string>
+    <string name="gamebar_temperature">Nhiệt độ</string>
+    <string name="gamebar_power_watt">Công suất (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Tối đa: %1$s</string>
+    <string name="gamebar_chart_min_value">Tối thiểu: %1$s</string>
+    <string name="gamebar_chart_avg_value">TB: %1$s</string>
+    <string name="gamebar_frame_time">Thời gian mỗi khung</string>
+    <string name="gamebar_frequency_mhz">Tần số (MHz)</string>
+    <string name="gamebar_frequency">Tần số</string>
+    <string name="gamebar_power">Công suất</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Nhóm %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Tối đa %1$s / Tối thiểu %2$s / TB %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Chỉ số theo nhóm lõi CPU</string>
+    <string name="gamebar_little">Nhóm 1</string>
+    <string name="gamebar_mid">Nhóm 2</string>
+    <string name="gamebar_big">Nhóm 3</string>
+    <string name="gamebar_cluster_number">Nhóm %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (trung bình và đỉnh đo được)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Hãy mở trò chơi trước khi bắt đầu ghi</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Chờ lưu xong bản ghi trước</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Đã dừng ghi khi bạn rời ứng dụng</string>
+    <string name="gamebar_quick_load_preset">Áp dụng cấu hình</string>
+    <string name="gamebar_close">✕ Đóng</string>
+    <string name="gamebar_created">Ngày tạo: %1$s</string>
+    <string name="gamebar_loaded">Đã áp dụng cấu hình: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Chưa có cấu hình\n\nTạo cấu hình trong\ncài đặt GameBar</string>
+    <string name="gamebar_search_sessions">Tìm phiên</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Công suất TB: %1$s   Thời lượng: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">FPS trung bình</string>
+    <string name="gamebar_recording_unreadable">Không thể phân tích bản ghi. Tệp không đọc được hoặc không có dữ liệu FPS hợp lệ.</string>
+    <string name="gamebar_back_to_recordings">Quay lại danh sách bản ghi</string>
+    <string name="gamebar_session_csv_saved">Đã lưu phiên dưới dạng CSV</string>
+    <string name="gamebar_failed_to_save_csv">Không thể lưu tệp CSV</string>
+    <string name="gamebar_share_options">Tuỳ chọn chia sẻ</string>
+    <string name="gamebar_share_session_log_csv">Chia sẻ bản ghi (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Chia sẻ biểu đồ (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Chia sẻ số liệu thống kê (PNG)</string>
+    <string name="gamebar_save_options">Tuỳ chọn lưu</string>
+    <string name="gamebar_save_as_csv">Lưu dưới dạng CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Lưu biểu đồ (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Đã lưu ảnh vào thư mục Tải xuống</string>
+    <string name="gamebar_failed_to_save_graphics">Không thể lưu ảnh</string>
+    <string name="gamebar_save_graphics_stats_png">Lưu số liệu thống kê (PNG)</string>
+    <string name="gamebar_description">Mô tả phiên</string>
+    <string name="gamebar_charts">Biểu đồ</string>
+    <string name="gamebar_detailed_stats">Thống kê chi tiết</string>
+    <string name="gamebar_app_ram_usage_mb">RAM ứng dụng sử dụng (MB)</string>
+    <string name="gamebar_app_ram">RAM ứng dụng</string>
+    <string name="gamebar_fps_standard_deviation">Độ lệch chuẩn FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (tần số trung bình và đỉnh đo được)</string>
+    <string name="gamebar_no_data">Không có dữ liệu</string>
+    <string name="gamebar_cluster_core_range">Nhóm %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Không thể đọc nhật ký phiên</string>
+    <string name="gamebar_session_log_share_subject">Nhật ký FPS của phiên</string>
+    <string name="gamebar_session_log_share_text">Nhật ký FPS của phiên: %1$s</string>
+    <string name="gamebar_share_session_log">Chia sẻ nhật ký phiên</string>
+    <string name="gamebar_failed_to_share_session_log">Không thể chia sẻ nhật ký phiên</string>
+    <string name="gamebar_length_edit_mode_enabled">Kéo sang bên để chỉnh chiều rộng</string>
+    <string name="gamebar_length_edit_mode_disabled">Đã tắt chế độ chỉnh chiều rộng</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Chiều rộng bảng: %1$s dp (đang chỉnh)</string>
+    <string name="gamebar_collecting">Đang thu thập…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">1%% thấp nhất: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">0,1%% thấp nhất: %1$s</string>
+    <string name="gamebar_est_interval">Thời gian khung</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Nhiệt độ CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Tần số GPU</string>
+    <string name="gamebar_gpu_temp">Nhiệt độ GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Tần số CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Thống kê FPS "</string>
+    <string name="gamebar_gamebar_preset">Cấu hình GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Trang chủ</string>
+    <string name="gamebar_gestures_tab">Cử chỉ</string>
+    <string name="gamebar_navigate_back">Quay lại</string>
+    <string name="gamebar_nav_fps_record">Bản ghi</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (mặc định)"</string>
+    <string name="gamebar_reset_to_default">Đặt lại về mặc định</string>
+    <string name="gamebar_search_fonts">Tìm phông chữ</string>
+    <string name="gamebar_font_name">Tên phông chữ</string>
+    <string name="gamebar_fps_low_insufficient_samples">Để tính FPS thấp nhất, cần %1$d mẫu hợp lệ cho nhóm 1%% và %2$d mẫu cho nhóm 0,1%%. Bản ghi này có %3$d mẫu hợp lệ. Không tính các lần không đo được FPS.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Màu gốc</string>
+    <string name="new_color">Màu mới</string>
+    <string name="reset_picker_color">Khôi phục màu gốc</string>
+    <string name="color_field">Độ bão hoà và độ sáng</string>
+    <string name="color_field_hint">Kéo để chọn sắc độ. Đổi tông màu bên dưới.</string>
+    <string name="color_field_value">Độ bão hoà %1$d%%, độ sáng %2$d%%</string>
+    <string name="fine_tune_color">Tinh chỉnh màu</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Đỏ</string>
+    <string name="green_channel">Xanh lục</string>
+    <string name="blue_channel">Lam</string>
+    <string name="alpha_channel">Độ đục</string>
+    <string name="hex_color">Mã màu thập lục phân</string>
+    <string name="hex_invalid">Nhập mã màu thập lục phân hợp lệ, chẳng hạn như 6750A4.</string>
+    <string name="hex_invalid_alpha">Nhập 6 chữ số thập lục phân cho RGB hoặc 8 cho ARGB, chẳng hạn như 806750A4.</string>
+    <string name="hue">Tông màu</string>
+    <string name="saturation">Độ bão hoà</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="pick_wallpaper">Chọn từ hình nền</string>
+    <string name="pick_image">Nhập ảnh</string>
+    <string name="use_color">Dùng màu</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Nhấn vào ảnh để lấy màu.</string>
+    <string name="wallpaper_image_unavailable">Không có hình nền</string>
+    <string name="image_load_failed">Không thể tải ảnh</string>
+    <string name="wallpaper_extracted_colors">Màu hình nền</string>
+    <string name="picker_swatch_color">Màu %1$s</string>
+    <string name="show_color_presets">Hiện các màu có sẵn</string>
+    <string name="hide_color_presets">Ẩn các màu có sẵn</string>
+    <string name="color_presets_shades">Sắc độ</string>
+    <string name="adjust_color">Điều chỉnh màu</string>
+    <string name="image_palette">Lấy màu từ ảnh</string>
+    <string name="default_color">Dùng giá trị mặc định</string>
+</resources>

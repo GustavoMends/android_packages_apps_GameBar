@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Adaugă cardul</string>
+    <string name="tile_added">Card adăugat</string>
+    <string name="tile_not_added">Cardul nu a fost adăugat</string>
+    <string name="tile_already_added">Card deja adăugat</string>
+    <string name="tile_on">Activat</string>
+    <string name="tile_off">Dezactivat</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Afișează FPS, temperatura și consumul de resurse peste alte aplicații</string>
+    <string name="overlay_permission_required">Permite ca GameBar să se afișeze peste alte aplicații</string>
+    <string name="overlay_permission_granted">GameBar se poate afișa acum peste alte aplicații</string>
+    <string name="overlay_permission_denied">GameBar are nevoie de permisiune pentru a se afișa peste alte aplicații</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Afișează sau ascunde panoul de performanță</string>
+    <string name="game_bar_user_guide">Ghid de utilizare</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Profiluri</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Formatul panoului: %s</string>
+    <string name="toast_auto_logging_enabled">Jurnalele acestei aplicații se salvează automat</string>
+    <string name="toast_manual_logging_stopped">Jurnal manual salvat</string>
+    <string name="toast_capture_stopped">Captură oprită și date exportate</string>
+    <string name="toast_capture_started">Captură pornită</string>
+    <string name="toast_screenshot_taken">Captură de ecran realizată</string>
+    <string name="toast_screenshot_failed">Nu s-a putut captura ecranul</string>
+    <string name="toast_screen_recorder_unavailable">Înregistrarea ecranului nu este disponibilă</string>
+    <string name="toast_screen_recording_started">A început înregistrarea ecranului</string>
+    <string name="toast_screen_recording_stopped">Înregistrarea ecranului s-a oprit</string>
+    <string name="toast_screen_recording_failed">Nu s-a putut porni sau opri înregistrarea ecranului</string>
+    <string name="toast_manual_logging_started">A început înregistrarea manuală pentru %s</string>
+    <string name="toast_manual_logging_started_pkg">A început înregistrarea manuală pentru %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Eroare la pornirea monitorizării jurnalelor: %s</string>
+    <string name="toast_no_manual_logs">Nu există jurnale manuale</string>
+    <string name="toast_failed_analyze_log">Nu s-a putut analiza jurnalul</string>
+    <string name="toast_file_location">Locația fișierului: %s</string>
+    <string name="toast_file_saved_at">Fișier salvat în %s</string>
+    <string name="toast_log_deleted">Jurnal șters</string>
+    <string name="toast_log_delete_failed">Nu s-a putut șterge jurnalul</string>
+    <string name="toast_error_deleting_file">Eroare la ștergerea fișierului: %s</string>
+    <string name="toast_error_loading_apps">Eroare la încărcarea aplicațiilor: %s</string>
+    <string name="toast_error_loading_logs">Eroare la încărcarea jurnalelor: %s</string>
+    <string name="toast_saved_file">Salvat: %s</string>
+    <string name="toast_failed_save">Salvare nereușită: %s</string>
+    <string name="toast_error_generic">Eroare: %s</string>
+    <string name="toast_graphics_ready">Imagine gata de trimis</string>
+    <string name="toast_failed_share">Trimitere nereușită: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Jurnale manuale</string>
+    <string name="dialog_title_analyzing_log">Se analizează jurnalul…</string>
+    <string name="dialog_title_delete_log">Ștergi jurnalul?</string>
+    <string name="dialog_title_session_analytics">📊 Analiza sesiunii</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Se procesează datele sesiunii</string>
+    <string name="dialog_message_delete_log">Acțiunea nu poate fi anulată.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Închide</string>
+    <string name="button_delete">Șterge</string>
+    <string name="button_cancel">Anulează</string>
+    <string name="button_actions">⋮ Acțiuni</string>
+    <string name="button_capturing">Se capturează…</string>
+    <string name="button_start_capture">Pornește captura</string>
+    <string name="button_enable_per_app">Activează înregistrarea pentru fiecare aplicație</string>
+    <string name="button_no_apps_enabled">Nicio aplicație selectată</string>
+    <string name="button_per_app_active">Înregistrare activă pe aplicații</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Trimite jurnalul</string>
+    <string name="chooser_share_graphics">Trimite graficele</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Jurnal de performanță GameBar</string>
+    <string name="intent_extra_text">Jurnal de performanță GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Caută jurnale</string>
+    <string name="hint_search_apps">Caută aplicații</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Setări și profiluri</string>
+    <string name="preset_category_summary">Gestionează aspectul, setările aplicațiilor și profilurile</string>
+    <string name="preset_save_current">Salvează setările actuale</string>
+    <string name="preset_save_current_summary">Creează un profil pentru a refolosi setările mai târziu</string>
+    <string name="preset_import">Importă un profil</string>
+    <string name="preset_import_summary">Adaugă un profil exportat la cele salvate</string>
+    <string name="preset_reset_default">Resetează setările</string>
+    <string name="preset_reset_default_summary">Restabilește valorile prestabilite pentru indicatori, aspect și gesturi</string>
+    <string name="preset_saved_presets">Profiluri salvate</string>
+    <string name="preset_no_presets">Nu ai profiluri salvate</string>
+    <string name="preset_no_presets_desc">Salvează setările actuale pentru a crea un profil</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Salvează profilul</string>
+    <string name="dialog_title_rename_preset">Redenumește profilul</string>
+    <string name="dialog_title_delete_preset">Ștergi profilul?</string>
+    <string name="dialog_title_preset_options">Opțiuni pentru profil</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Introdu un nume pentru profil</string>
+    <string name="dialog_message_delete_preset">Acțiunea nu poate fi anulată.\n\n%s</string>
+    <string name="dialog_message_load_preset">Înlocuiești setările actuale cu cele ale profilului?</string>
+    <string name="dialog_message_reset_default">Setările actuale ale panoului vor fi înlocuite.\n\nProfilurile salvate se vor păstra.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Aplică</string>
+    <string name="preset_action_export">Exportă</string>
+    <string name="preset_action_rename">Redenumește</string>
+    <string name="preset_action_delete">Șterge</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Profil salvat: %s</string>
+    <string name="toast_preset_loaded">Profil aplicat: %s</string>
+    <string name="toast_preset_deleted">Profil șters</string>
+    <string name="toast_preset_renamed">Profil redenumit</string>
+    <string name="toast_preset_exported">Profil exportat în %s</string>
+    <string name="toast_preset_imported">Profil importat</string>
+    <string name="toast_preset_save_failed">Nu s-a putut salva profilul</string>
+    <string name="toast_preset_load_failed">Nu s-a putut aplica profilul</string>
+    <string name="toast_preset_delete_failed">Nu s-a putut șterge profilul</string>
+    <string name="toast_preset_export_failed">Nu s-a putut exporta profilul</string>
+    <string name="toast_preset_import_failed">Nu s-a putut importa profilul</string>
+    <string name="toast_preset_name_empty">Introdu un nume pentru profil</string>
+    <string name="toast_preset_reset_success">Setările prestabilite au fost restabilite</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Numele profilului</string>
+    <string name="preset_created">Data creării: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Schimbi comanda rapidă pentru profiluri?</string>
+    <string name="warning_longpress_change_message">Atingerea lungă a panoului va declanșa altă acțiune.\n\nVei putea aplica profiluri în două moduri:\n• Din fila Profiluri din GameBar\n• Cu alt gest pe panou\n\nSchimbi comanda rapidă?</string>
+    <string name="warning_longpress_checkbox">Nu mai afișa</string>
+    <string name="warning_proceed">Schimbă</string>
+    <string name="warning_cancel">Anulează</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Pictogramă în lista de aplicații</string>
+    <string name="fps_record_title">Înregistrări FPS</string>
+    <string name="fps_record_summary">Afișează grafice și statistici pentru fiecare sesiune</string>
+    <string name="fps_record_empty">Nicio sesiune înregistrată</string>
+    <string name="fps_record_stats_title">Rezumatul sesiunii</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar pentru aplicațiile selectate</string>
+    <string name="gamebar_basic_current_fps_only">Simplu (doar FPS actual)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Avansat (FPS actual și cele mai mici valori din grupele de 1% și 0,1%)</string>
+    <string name="gamebar_new_api_default">API Android (prestabilit)</string>
+    <string name="gamebar_legacy_sysfs">Citire directă (metoda veche)</string>
+    <string name="gamebar_every_500ms">La fiecare 500 ms</string>
+    <string name="gamebar_every_second">În fiecare secundă</string>
+    <string name="gamebar_every_2_seconds">La fiecare 2 secunde</string>
+    <string name="gamebar_every_5_seconds">La fiecare 5 secunde</string>
+    <string name="gamebar_full">Complet</string>
+    <string name="gamebar_minimal">Compact</string>
+    <string name="gamebar_side_by_side">Alăturat</string>
+    <string name="gamebar_stacked">Vertical</string>
+    <string name="gamebar_no_action">Nicio acțiune</string>
+    <string name="gamebar_start_stop_fps_logging">Pornește sau oprește înregistrarea FPS</string>
+    <string name="gamebar_length_adjustment_mode">Ajustează lățimea panoului</string>
+    <string name="gamebar_toggle_full_minimal_format">Comută între complet și compact</string>
+    <string name="gamebar_open_gamebar_settings">Deschide setările GameBar</string>
+    <string name="gamebar_take_screenshot">Fă o captură de ecran</string>
+    <string name="gamebar_start_stop_screen_record">Pornește sau oprește înregistrarea ecranului</string>
+    <string name="gamebar_load_preset_quick">Aplică profilul</string>
+    <string name="gamebar_0_5_seconds">0,5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Indicatorii panoului</string>
+    <string name="gamebar_customization">Personalizare</string>
+    <string name="gamebar_overlay_features_and_fps_method">Stabilește indicatorii afișați și metoda de măsurare a FPS</string>
+    <string name="gamebar_customization_summary">Ajustează culorile, dispunerea indicatorilor și gesturile</string>
+    <string name="gamebar_main_switch">Comutator principal</string>
+    <string name="gamebar_enable_gamebar_overlay">Panou de performanță</string>
+    <string name="gamebar_features">Indicatori</string>
+    <string name="gamebar_stats_methods">FPS, utilizare și temperatură</string>
+    <string name="gamebar_ui_style">Aspect</string>
+    <string name="gamebar_customizations">Culori, fonturi și gesturi</string>
+    <string name="gamebar_records">Înregistrări</string>
+    <string name="gamebar_fps_tracking_logs">Sesiuni înregistrate</string>
+    <string name="gamebar_settings">Setări</string>
+    <string name="gamebar_app_configs">Aplicații și profiluri</string>
+    <string name="gamebar_fps_overlay">Contor FPS</string>
+    <string name="gamebar_show_current_fps">Arată câte cadre afișează aplicația pe secundă</string>
+    <string name="gamebar_fps_display_mode">Detaliile contorului</string>
+    <string name="gamebar_select_fps_method">Metoda de măsurare a FPS</string>
+    <string name="gamebar_estimated_frame_interval">Interval estimat între cadre</string>
+    <string name="gamebar_frame_interval_summary">Calculează milisecundele pe cadru din fiecare eșantion FPS</string>
+    <string name="gamebar_device_temperature">Temperatura dispozitivului</string>
+    <string name="gamebar_show_device_temperature">Folosește senzorul de temperatură al bateriei</string>
+    <string name="gamebar_cpu_usage">Utilizare CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Arată procentul din capacitatea de procesare folosit</string>
+    <string name="gamebar_cpu_clock_speeds">Frecvență CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Afișează frecvența fiecărui nucleu în MHz</string>
+    <string name="gamebar_cpu_temperature">Temperatură CPU</string>
+    <string name="gamebar_show_cpu_temperature">Arată valoarea citită de senzorul procesorului în °C</string>
+    <string name="gamebar_ram_usage">Utilizare RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Arată memoria folosită pe întregul dispozitiv în MB</string>
+    <string name="gamebar_ram_frequency">Frecvență RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Arată frecvența magistralei de memorie în MHz sau GHz</string>
+    <string name="gamebar_ram_temperature">Temperatură RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Arată valoarea citită de senzorul memoriei în °C</string>
+    <string name="gamebar_gpu_usage">Utilizare GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Arată procentul utilizat din capacitatea grafică</string>
+    <string name="gamebar_gpu_clock_speed">Frecvență GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Afișează frecvența procesorului grafic în MHz</string>
+    <string name="gamebar_gpu_temperature">Temperatură GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Arată valoarea citită de senzorul procesorului grafic în °C</string>
+    <string name="gamebar_text_size">Dimensiunea textului</string>
+    <string name="gamebar_background_transparency">Opacitatea fundalului</string>
+    <string name="gamebar_overlay_background_color">Culoare de fundal</string>
+    <string name="gamebar_overlay_corner_radius">Rotunjirea colțurilor</string>
+    <string name="gamebar_overlay_padding">Spațiu la margini</string>
+    <string name="gamebar_item_spacing">Spațiu între indicatori</string>
+    <string name="gamebar_overlay_length">Lățimea panoului</string>
+    <string name="gamebar_update_interval">Interval de actualizare</string>
+    <string name="gamebar_stat_title_color">Culoarea etichetelor</string>
+    <string name="gamebar_stat_value_color">Culoarea valorilor</string>
+    <string name="gamebar_overlay_font_style">Fontul panoului</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Previzualizează fiecare font înainte de a alege</string>
+    <string name="gamebar_overlay_format">Formatul panoului</string>
+    <string name="gamebar_split_config">Dispunerea indicatorilor</string>
+    <string name="gamebar_split_mode">Orientare</string>
+    <string name="gamebar_overlay_gesture_controls">Gesturi pe panou</string>
+    <string name="gamebar_enable_single_tap">Atingere simplă</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Execută comanda la o atingere a panoului</string>
+    <string name="gamebar_single_tap_function">Acțiune la atingere</string>
+    <string name="gamebar_enable_double_tap">Atingere dublă</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Execută comanda la două atingeri ale panoului</string>
+    <string name="gamebar_double_tap_function">Acțiune la atingere dublă</string>
+    <string name="gamebar_enable_long_press">Atingere lungă</string>
+    <string name="gamebar_long_press_to_perform_an_action">Execută comanda după intervalul stabilit mai jos</string>
+    <string name="gamebar_long_press_function">Acțiune la atingere lungă</string>
+    <string name="gamebar_long_press_duration">Durata atingerii lungi</string>
+    <string name="gamebar_floating_recording_control">Buton de înregistrare flotant</string>
+    <string name="gamebar_recording_control_summary">Înregistrează FPS când panoul este ascuns. Trage butonul pentru a-l muta</string>
+    <string name="gamebar_theme_and_appearance">Aspectul aplicației</string>
+    <string name="gamebar_amoled_black_theme">Temă neagră AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Folosește un fundal negru pentru paginile și cardurile GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar în funcție de aplicație</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Afișare automată</string>
+    <string name="gamebar_auto_enable_summary">Arată panoul în aplicațiile selectate chiar și cu comutatorul principal oprit</string>
+    <string name="gamebar_configure_apps">Alege aplicațiile</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Stabilește în ce aplicații apare automat panoul</string>
+    <string name="gamebar_launcher_icon">Pictograma GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Permite deschiderea GameBar din lista de aplicații</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Poți aplica, redenumi, exporta sau șterge un profil</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Urmărește performanța dispozitivului în timp real în jocuri sau alte aplicații</string>
+    <string name="gamebar_about_author">Dezvoltat de kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Raportează o problemă</string>
+    <string name="gamebar_support">Asistență</string>
+    <string name="gamebar_guide">Ghid</string>
+    <string name="gamebar_log_started">A început înregistrarea pentru %1$s</string>
+    <string name="gamebar_log_ended">S-a oprit înregistrarea pentru %1$s</string>
+    <string name="gamebar_recording_save_failed">Nu s-a putut salva înregistrarea. Datele s-au păstrat. Eliberează spațiu și încearcă din nou să oprești înregistrarea.</string>
+    <string name="gamebar_select_overlay_font">Alege fontul panoului</string>
+    <string name="gamebar_system_default">Fontul sistemului</string>
+    <string name="gamebar_font_changed_to">Font selectat: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Nu s-a putut crea imaginea</string>
+    <string name="gamebar_fps_graphics_share_subject">Înregistrare FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Trimite imaginea sesiunii</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Temperatura bateriei (°C)</string>
+    <string name="gamebar_battery_temp">Temp. baterie</string>
+    <string name="gamebar_estimated_frame_interval_ms">Interval estimat între cadre (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Utilizare CPU (%)</string>
+    <string name="gamebar_total">Total</string>
+    <string name="gamebar_cpu_freq_mhz">Frecvență CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Temperatură CPU (°C)</string>
+    <string name="gamebar_temp">Temp.</string>
+    <string name="gamebar_gpu_frequency_mhz">Frecvență GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Utilizare (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Temperatură GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Utilizare RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Frecvență RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Frecv. RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Temperatură RAM (°C)</string>
+    <string name="gamebar_ram_temp">Temp. RAM</string>
+    <string name="gamebar_power_w">Putere (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Încărcare (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Nivelul bateriei (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Încărcare (%)</string>
+    <string name="gamebar_fps_metrics">Indicatori FPS</string>
+    <string name="gamebar_avg_fps">FPS mediu</string>
+    <string name="gamebar_min_fps">FPS minim</string>
+    <string name="gamebar_max_fps">FPS maxim</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Media celor mai mici valori FPS (1%)</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Media celor mai mici valori FPS (0,1%)</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Media celor mai mici valori FPS (5%)</string>
+    <string name="gamebar_fps_variance">Varianța FPS</string>
+    <string name="gamebar_fps_std_deviation">Abaterea standard a FPS</string>
+    <string name="gamebar_smoothness">Fluiditate</string>
+    <string name="gamebar_frame_interval_section">Interval estimat între cadre (ms)</string>
+    <string name="gamebar_avg_sample_interval">Interval mediu</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Media celor mai lungi intervale (1%)</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Media celor mai lungi intervale (0,1%)</string>
+    <string name="gamebar_sample_interval_variance">Varianța intervalelor</string>
+    <string name="gamebar_sample_interval_std_deviation">Abaterea standard a intervalelor</string>
+    <string name="gamebar_cpu_metrics">Indicatori CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Utilizare totală CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Temperatură CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Temperatura bateriei (°C)</string>
+    <string name="gamebar_gpu_metrics">Indicatori GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Utilizare GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Eșantioane la frecvența de vârf a sesiunii</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Temperatură GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Indicatori de memorie</string>
+    <string name="gamebar_power_metrics">Consum de energie</string>
+    <string name="gamebar_total_power_consumption">Energie consumată</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Scăderea nivelului bateriei (%)</string>
+    <string name="gamebar_average_power_consumption">Putere medie</string>
+    <string name="gamebar_battery_drain_rate">Consum de baterie pe oră</string>
+    <string name="gamebar_res">Rezoluție: %1$s</string>
+    <string name="gamebar_max">Max.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Medie</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">Minime (1%)</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">Minime (0,1%)</string>
+    <string name="gamebar_5_percent_low" formatted="false">Minime (5%)</string>
+    <string name="gamebar_temperature">Temperatură</string>
+    <string name="gamebar_power_watt">Putere (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Max.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Medie: %1$s</string>
+    <string name="gamebar_frame_time">Interval estimat</string>
+    <string name="gamebar_frequency_mhz">Frecvență (MHz)</string>
+    <string name="gamebar_frequency">Frecvență</string>
+    <string name="gamebar_power">Putere</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Grup %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max. %1$s / Min. %2$s / Medie %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Indicatori pe grupuri de nuclee CPU</string>
+    <string name="gamebar_little">Grup 1</string>
+    <string name="gamebar_mid">Grup 2</string>
+    <string name="gamebar_big">Grup 3</string>
+    <string name="gamebar_cluster_number">Grup %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (medie și vârf observat)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Deschide jocul înainte de a porni înregistrarea</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Așteaptă salvarea înregistrării anterioare</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Înregistrarea s-a oprit la ieșirea din aplicație</string>
+    <string name="gamebar_quick_load_preset">Aplică profilul</string>
+    <string name="gamebar_close">✕ Închide</string>
+    <string name="gamebar_created">Data creării: %1$s</string>
+    <string name="gamebar_loaded">Profil aplicat: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Niciun profil salvat\n\nCreează unul în\nsetările GameBar</string>
+    <string name="gamebar_search_sessions">Caută sesiuni</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Putere medie: %1$s   Durată: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">FPS mediu</string>
+    <string name="gamebar_recording_unreadable">Nu se poate analiza înregistrarea. Fișierul nu poate fi citit sau nu conține valori FPS valide.</string>
+    <string name="gamebar_back_to_recordings">Înapoi la înregistrări</string>
+    <string name="gamebar_session_csv_saved">Fișierul CSV al sesiunii a fost salvat</string>
+    <string name="gamebar_failed_to_save_csv">Nu s-a putut salva fișierul CSV</string>
+    <string name="gamebar_share_options">Opțiuni de trimitere</string>
+    <string name="gamebar_share_session_log_csv">Trimite înregistrarea (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Trimite graficele (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Trimite statisticile (PNG)</string>
+    <string name="gamebar_save_options">Opțiuni de salvare</string>
+    <string name="gamebar_save_as_csv">Salvează ca CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Salvează graficele (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Imagine salvată în Descărcări</string>
+    <string name="gamebar_failed_to_save_graphics">Nu s-a putut salva imaginea</string>
+    <string name="gamebar_save_graphics_stats_png">Salvează statisticile (PNG)</string>
+    <string name="gamebar_description">Descrierea sesiunii</string>
+    <string name="gamebar_charts">Grafice</string>
+    <string name="gamebar_detailed_stats">Statistici detaliate</string>
+    <string name="gamebar_app_ram_usage_mb">RAM folosită de aplicație (MB)</string>
+    <string name="gamebar_app_ram">RAM aplicație</string>
+    <string name="gamebar_fps_standard_deviation">Abaterea standard a FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (frecvența medie și de vârf observată)</string>
+    <string name="gamebar_no_data">Nu există date</string>
+    <string name="gamebar_cluster_core_range">Grup %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Nu s-a putut citi jurnalul sesiunii</string>
+    <string name="gamebar_session_log_share_subject">Jurnalul FPS al sesiunii</string>
+    <string name="gamebar_session_log_share_text">Jurnalul FPS al sesiunii: %1$s</string>
+    <string name="gamebar_share_session_log">Trimite jurnalul sesiunii</string>
+    <string name="gamebar_failed_to_share_session_log">Nu s-a putut trimite jurnalul</string>
+    <string name="gamebar_length_edit_mode_enabled">Trage pe orizontală pentru a ajusta lățimea</string>
+    <string name="gamebar_length_edit_mode_disabled">Ajustarea lățimii este oprită</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Lățimea panoului: %1$s dp (în curs de ajustare)</string>
+    <string name="gamebar_collecting">Se colectează date…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Minime (1%%): %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Minime (0,1%%): %1$s</string>
+    <string name="gamebar_est_interval">Interval est.</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Temp. CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Frecv. GPU</string>
+    <string name="gamebar_gpu_temp">Temp. GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Frecv. CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Statistici FPS "</string>
+    <string name="gamebar_gamebar_preset">Profil GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Acasă</string>
+    <string name="gamebar_gestures_tab">Gesturi</string>
+    <string name="gamebar_navigate_back">Înapoi</string>
+    <string name="gamebar_nav_fps_record">Înregistrări</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (prestabilit)"</string>
+    <string name="gamebar_reset_to_default">Resetează la valorile prestabilite</string>
+    <string name="gamebar_search_fonts">Caută fonturi</string>
+    <string name="gamebar_font_name">Numele fontului</string>
+    <string name="gamebar_fps_low_insufficient_samples">Pentru cele mai mici valori FPS sunt necesare %1$d eșantioane valide pentru 1%% și %2$d pentru 0,1%%. Înregistrarea are %3$d. Citirile indisponibile nu se iau în calcul.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Inițială</string>
+    <string name="new_color">Culoare nouă</string>
+    <string name="reset_picker_color">Restabilește culoarea inițială</string>
+    <string name="color_field">Saturație și luminozitate</string>
+    <string name="color_field_hint">Trage pentru a alege o nuanță. Schimbă tonul mai jos.</string>
+    <string name="color_field_value">Saturație %1$d%%, luminozitate %2$d%%</string>
+    <string name="fine_tune_color">Ajustează fin culoarea</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Roșu</string>
+    <string name="green_channel">Verde</string>
+    <string name="blue_channel">Albastru</string>
+    <string name="alpha_channel">Opacitate</string>
+    <string name="hex_color">Culoare hexazecimală</string>
+    <string name="hex_invalid">Introdu o culoare hexazecimală validă, de exemplu 6750A4.</string>
+    <string name="hex_invalid_alpha">Introdu 6 cifre hexazecimale pentru RGB sau 8 pentru ARGB, de exemplu 806750A4.</string>
+    <string name="hue">Ton</string>
+    <string name="saturation">Saturație</string>
+    <string name="brightness">Luminozitate</string>
+    <string name="pick_wallpaper">Alege din imaginea de fundal</string>
+    <string name="pick_image">Importă o imagine</string>
+    <string name="use_color">Folosește culoarea</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Atinge imaginea pentru a prelua o culoare.</string>
+    <string name="wallpaper_image_unavailable">Imagine de fundal indisponibilă</string>
+    <string name="image_load_failed">Nu s-a putut încărca imaginea</string>
+    <string name="wallpaper_extracted_colors">Culorile imaginii de fundal</string>
+    <string name="picker_swatch_color">Culoare %1$s</string>
+    <string name="show_color_presets">Afișează culorile prestabilite</string>
+    <string name="hide_color_presets">Ascunde culorile prestabilite</string>
+    <string name="color_presets_shades">Nuanțe</string>
+    <string name="adjust_color">Ajustează culoarea</string>
+    <string name="image_palette">Preia culoarea din imagine</string>
+    <string name="default_color">Folosește setarea prestabilită</string>
+</resources>

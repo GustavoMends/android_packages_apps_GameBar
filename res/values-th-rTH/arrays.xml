@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (ค่าเริ่มต้น)</item>
+        <item>อ่านค่าโดยตรง (วิธีเดิม)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>พื้นฐาน (เฉพาะ FPS ปัจจุบัน)</item>
+        <item>ขั้นสูง (FPS ปัจจุบันและค่าเฉลี่ยของกลุ่มต่ำสุด 1% และ 0.1%)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>ทุก 500 ms</item>
+        <item>ทุกวินาที</item>
+        <item>ทุก 2 วินาที</item>
+        <item>ทุก 5 วินาที</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>ซ้ายบน</item>
+        <item>กลางด้านบน</item>
+        <item>ขวาบน</item>
+        <item>ซ้ายล่าง</item>
+        <item>กลางด้านล่าง</item>
+        <item>ขวาล่าง</item>
+        <item>ย้ายได้อย่างอิสระ</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>เต็ม</item>
+        <item>กะทัดรัด</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>เคียงข้างกัน</item>
+        <item>แนวตั้ง</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>ไม่ดำเนินการ</item>
+        <item>สลับระหว่างแบบเต็มกับแบบกะทัดรัด</item>
+        <item>เริ่มหรือหยุดบันทึก FPS</item>
+        <item>เปิดการตั้งค่า GameBar</item>
+        <item>ถ่ายภาพหน้าจอ</item>
+        <item>เริ่มหรือหยุดบันทึกหน้าจอ</item>
+        <item>ใช้ชุดการตั้งค่า</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 วิ</item>
+        <item>1 วิ</item>
+        <item>2 วิ</item>
+        <item>3 วิ</item>
+    </string-array>
+</resources>

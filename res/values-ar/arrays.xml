@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>واجهة Android البرمجية (تلقائي)</item>
+        <item>قراءة مباشرة (الطريقة القديمة)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>أساسي (معدّل الإطارات الحالي فقط)</item>
+        <item>متقدّم (المعدّل الحالي وأدنى 1% و0.1% من العيّنات)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>كل 500 ملّي ثانية</item>
+        <item>كل ثانية</item>
+        <item>كل ثانيتين</item>
+        <item>كل 5 ثوانٍ</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>أعلى اليسار</item>
+        <item>أعلى الوسط</item>
+        <item>أعلى اليمين</item>
+        <item>أسفل اليسار</item>
+        <item>أسفل الوسط</item>
+        <item>أسفل اليمين</item>
+        <item>تحريك بحرية</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>كامل</item>
+        <item>مختصر</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>جنبًا إلى جنب</item>
+        <item>عمودي</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>بلا إجراء</item>
+        <item>التبديل بين العرض الكامل والمختصر</item>
+        <item>بدء تسجيل معدّل الإطارات أو إيقافه</item>
+        <item>فتح إعدادات GameBar</item>
+        <item>أخذ لقطة شاشة</item>
+        <item>بدء تسجيل الشاشة أو إيقافه</item>
+        <item>تطبيق ملف إعدادات</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 ث</item>
+        <item>1 ث</item>
+        <item>2 ث</item>
+        <item>3 ث</item>
+    </string-array>
+</resources>

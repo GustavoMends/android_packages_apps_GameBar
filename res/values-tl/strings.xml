@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Idagdag ang tile</string>
+    <string name="tile_added">Idinagdag ang tile</string>
+    <string name="tile_not_added">Hindi naidagdag ang tile</string>
+    <string name="tile_already_added">Naidagdag na ang tile</string>
+    <string name="tile_on">Naka-on</string>
+    <string name="tile_off">Naka-off</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Ipinapakita ang FPS, temperatura, at paggamit ng mga resource sa ibabaw ng ibang app</string>
+    <string name="overlay_permission_required">Payagang lumabas ang GameBar sa ibabaw ng ibang app</string>
+    <string name="overlay_permission_granted">Puwede nang lumabas ang GameBar sa ibabaw ng ibang app</string>
+    <string name="overlay_permission_denied">Kailangan ng GameBar ng pahintulot para lumabas sa ibabaw ng ibang app</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Ipakita o itago ang panel ng performance</string>
+    <string name="game_bar_user_guide">Gabay sa paggamit</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Mga preset</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Format ng panel: %s</string>
+    <string name="toast_auto_logging_enabled">Awtomatikong sine-save ang mga log para sa app na ito</string>
+    <string name="toast_manual_logging_stopped">Na-save ang manual na log</string>
+    <string name="toast_capture_stopped">Itinigil ang pagkuha at na-export ang data</string>
+    <string name="toast_capture_started">Sinimulan ang pagkuha ng data</string>
+    <string name="toast_screenshot_taken">Nakuha ang screenshot</string>
+    <string name="toast_screenshot_failed">Hindi makakuha ng screenshot</string>
+    <string name="toast_screen_recorder_unavailable">Hindi available ang screen recorder</string>
+    <string name="toast_screen_recording_started">Sinimulan ang pag-record ng screen</string>
+    <string name="toast_screen_recording_stopped">Itinigil ang pag-record ng screen</string>
+    <string name="toast_screen_recording_failed">Hindi masimulan o maihinto ang pag-record ng screen</string>
+    <string name="toast_manual_logging_started">Sinimulan ang manual na pag-log para sa %s</string>
+    <string name="toast_manual_logging_started_pkg">Sinimulan ang manual na pag-log para sa %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Error sa pagsisimula ng pagsubaybay sa log: %s</string>
+    <string name="toast_no_manual_logs">Walang manual na log</string>
+    <string name="toast_failed_analyze_log">Hindi masuri ang log file</string>
+    <string name="toast_file_location">Lokasyon ng file: %s</string>
+    <string name="toast_file_saved_at">Na-save ang file sa %s</string>
+    <string name="toast_log_deleted">Na-delete ang log file</string>
+    <string name="toast_log_delete_failed">Hindi ma-delete ang log file</string>
+    <string name="toast_error_deleting_file">Error sa pag-delete ng file: %s</string>
+    <string name="toast_error_loading_apps">Error sa pag-load ng mga app: %s</string>
+    <string name="toast_error_loading_logs">Error sa pag-load ng mga log: %s</string>
+    <string name="toast_saved_file">Na-save: %s</string>
+    <string name="toast_failed_save">Hindi ma-save: %s</string>
+    <string name="toast_error_generic">Error: %s</string>
+    <string name="toast_graphics_ready">Handa nang i-share ang larawan</string>
+    <string name="toast_failed_share">Hindi ma-share: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Mga manual na log</string>
+    <string name="dialog_title_analyzing_log">Sinusuri ang log…</string>
+    <string name="dialog_title_delete_log">I-delete ang log file?</string>
+    <string name="dialog_title_session_analytics">📊 Pagsusuri ng session</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Pinoproseso ang data ng session</string>
+    <string name="dialog_message_delete_log">Hindi na ito maa-undo.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Isara</string>
+    <string name="button_delete">I-delete</string>
+    <string name="button_cancel">Kanselahin</string>
+    <string name="button_actions">⋮ Mga aksyon</string>
+    <string name="button_capturing">Kumukuha ng data…</string>
+    <string name="button_start_capture">Simulang kumuha ng data</string>
+    <string name="button_enable_per_app">I-on ang pag-log bawat app</string>
+    <string name="button_no_apps_enabled">Walang napiling app</string>
+    <string name="button_per_app_active">Naka-on ang pag-log bawat app</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">I-share ang log file</string>
+    <string name="chooser_share_graphics">I-share ang mga graph</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Log ng performance ng GameBar</string>
+    <string name="intent_extra_text">Log ng performance ng GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Maghanap ng mga log</string>
+    <string name="hint_search_apps">Maghanap ng mga app</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Mga setting at preset</string>
+    <string name="preset_category_summary">Pamahalaan ang hitsura, mga setting ng app, at mga preset</string>
+    <string name="preset_save_current">I-save ang mga kasalukuyang setting</string>
+    <string name="preset_save_current_summary">Gumagawa ng preset para magamit ulit ang mga setting na ito</string>
+    <string name="preset_import">Mag-import ng preset</string>
+    <string name="preset_import_summary">Idinaragdag ang na-export na preset sa mga naka-save na preset</string>
+    <string name="preset_reset_default">I-reset ang mga setting</string>
+    <string name="preset_reset_default_summary">Ibinabalik ang mga default na sukatan, hitsura, at galaw ng panel</string>
+    <string name="preset_saved_presets">Mga naka-save na preset</string>
+    <string name="preset_no_presets">Wala pang naka-save na preset</string>
+    <string name="preset_no_presets_desc">I-save ang mga kasalukuyang setting para gumawa ng preset</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">I-save ang preset</string>
+    <string name="dialog_title_rename_preset">Palitan ang pangalan ng preset</string>
+    <string name="dialog_title_delete_preset">I-delete ang preset?</string>
+    <string name="dialog_title_preset_options">Mga opsyon sa preset</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Maglagay ng pangalan ng preset</string>
+    <string name="dialog_message_delete_preset">Hindi na ito maa-undo.\n\n%s</string>
+    <string name="dialog_message_load_preset">Palitan ng preset na ito ang mga kasalukuyang setting?</string>
+    <string name="dialog_message_reset_default">Papalitan ang mga kasalukuyang setting ng panel.\n\nMananatili ang mga naka-save na preset.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Ilapat</string>
+    <string name="preset_action_export">I-export</string>
+    <string name="preset_action_rename">Palitan ang pangalan</string>
+    <string name="preset_action_delete">I-delete</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Na-save ang preset: %s</string>
+    <string name="toast_preset_loaded">Nailapat ang preset: %s</string>
+    <string name="toast_preset_deleted">Na-delete ang preset</string>
+    <string name="toast_preset_renamed">Napalitan ang pangalan ng preset</string>
+    <string name="toast_preset_exported">Na-export ang preset sa %s</string>
+    <string name="toast_preset_imported">Na-import ang preset</string>
+    <string name="toast_preset_save_failed">Hindi ma-save ang preset</string>
+    <string name="toast_preset_load_failed">Hindi mailapat ang preset</string>
+    <string name="toast_preset_delete_failed">Hindi ma-delete ang preset</string>
+    <string name="toast_preset_export_failed">Hindi ma-export ang preset</string>
+    <string name="toast_preset_import_failed">Hindi ma-import ang preset</string>
+    <string name="toast_preset_name_empty">Maglagay ng pangalan ng preset</string>
+    <string name="toast_preset_reset_success">Naibalik ang mga default na setting</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Pangalan ng preset</string>
+    <string name="preset_created">Ginawa: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Palitan ang shortcut para sa mga preset?</string>
+    <string name="warning_longpress_change_message">Ibang aksyon na ang gagawin kapag pinindot mo nang matagal ang panel.\n\nPuwede ka pa ring maglapat ng preset sa dalawang paraan:\n• Mula sa tab na Mga preset sa GameBar\n• Gamit ang ibang galaw sa panel\n\nPalitan ang shortcut?</string>
+    <string name="warning_longpress_checkbox">Huwag nang ipakita</string>
+    <string name="warning_proceed">Palitan</string>
+    <string name="warning_cancel">Kanselahin</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Icon sa drawer ng app</string>
+    <string name="fps_record_title">Mga recording ng FPS</string>
+    <string name="fps_record_summary">Ipinapakita ang mga chart at istatistika ng bawat session</string>
+    <string name="fps_record_empty">Walang na-record na session</string>
+    <string name="fps_record_stats_title">Buod ng session</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar para sa mga piniling app</string>
+    <string name="gamebar_basic_current_fps_only">Basic (kasalukuyang FPS lang)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Advanced (kasalukuyang FPS at pinakamababang 1% at 0.1%)</string>
+    <string name="gamebar_new_api_default">Android API (default)</string>
+    <string name="gamebar_legacy_sysfs">Direktang pagbasa (lumang paraan)</string>
+    <string name="gamebar_every_500ms">Bawat 500 ms</string>
+    <string name="gamebar_every_second">Bawat segundo</string>
+    <string name="gamebar_every_2_seconds">Bawat 2 segundo</string>
+    <string name="gamebar_every_5_seconds">Bawat 5 segundo</string>
+    <string name="gamebar_full">Buo</string>
+    <string name="gamebar_minimal">Compact</string>
+    <string name="gamebar_side_by_side">Magkatabi</string>
+    <string name="gamebar_stacked">Patayo</string>
+    <string name="gamebar_no_action">Walang aksyon</string>
+    <string name="gamebar_start_stop_fps_logging">Simulan o ihinto ang pag-record ng FPS</string>
+    <string name="gamebar_length_adjustment_mode">Ayusin ang lapad ng panel</string>
+    <string name="gamebar_toggle_full_minimal_format">Magpalipat-lipat sa buo at compact na format</string>
+    <string name="gamebar_open_gamebar_settings">Buksan ang mga setting ng GameBar</string>
+    <string name="gamebar_take_screenshot">Kumuha ng screenshot</string>
+    <string name="gamebar_start_stop_screen_record">Simulan o ihinto ang pag-record ng screen</string>
+    <string name="gamebar_load_preset_quick">Ilapat ang preset</string>
+    <string name="gamebar_0_5_seconds">0.5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Mga sukatan sa panel</string>
+    <string name="gamebar_customization">Pag-customize</string>
+    <string name="gamebar_overlay_features_and_fps_method">Tinutukoy ang mga ipapakitang sukatan at kung paano susukatin ang FPS</string>
+    <string name="gamebar_customization_summary">Ayusin ang mga kulay, layout ng mga sukatan, at shortcut na galaw</string>
+    <string name="gamebar_main_switch">Pangunahing switch</string>
+    <string name="gamebar_enable_gamebar_overlay">Panel ng performance</string>
+    <string name="gamebar_features">Sukatan</string>
+    <string name="gamebar_stats_methods">FPS, paggamit, at temperatura</string>
+    <string name="gamebar_ui_style">Hitsura</string>
+    <string name="gamebar_customizations">Mga kulay, font, at galaw</string>
+    <string name="gamebar_records">Mga recording</string>
+    <string name="gamebar_fps_tracking_logs">Mga na-record na session</string>
+    <string name="gamebar_settings">Mga Setting</string>
+    <string name="gamebar_app_configs">Mga app at preset</string>
+    <string name="gamebar_fps_overlay">FPS counter</string>
+    <string name="gamebar_show_current_fps">Ipinapakita ang bilang ng frame ng app bawat segundo</string>
+    <string name="gamebar_fps_display_mode">Mga detalye ng counter</string>
+    <string name="gamebar_select_fps_method">Paraan ng pagsukat ng FPS</string>
+    <string name="gamebar_estimated_frame_interval">Tinatayang pagitan ng mga frame</string>
+    <string name="gamebar_frame_interval_summary">Kinakalkula ang millisecond bawat frame mula sa bawat sample ng FPS</string>
+    <string name="gamebar_device_temperature">Temperatura ng device</string>
+    <string name="gamebar_show_device_temperature">Ginagamit ang sensor ng temperatura ng baterya</string>
+    <string name="gamebar_cpu_usage">Paggamit ng CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Ipinapakita ang porsyento ng ginagamit na kapasidad sa pagproseso</string>
+    <string name="gamebar_cpu_clock_speeds">Frequency ng CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Ipinapakita ang frequency ng bawat core sa MHz</string>
+    <string name="gamebar_cpu_temperature">Temperatura ng CPU</string>
+    <string name="gamebar_show_cpu_temperature">Ipinapakita ang basa ng sensor ng processor sa °C</string>
+    <string name="gamebar_ram_usage">Paggamit ng RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Ipinapakita ang kabuuang memory na ginagamit ng device sa MB</string>
+    <string name="gamebar_ram_frequency">Frequency ng RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Ipinapakita ang frequency ng memory bus sa MHz o GHz</string>
+    <string name="gamebar_ram_temperature">Temperatura ng RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Ipinapakita ang basa ng sensor ng memory sa °C</string>
+    <string name="gamebar_gpu_usage">Paggamit ng GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Ipinapakita ang porsyento ng ginagamit na kapasidad sa graphics</string>
+    <string name="gamebar_gpu_clock_speed">Frequency ng GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Ipinapakita ang frequency ng graphics processor sa MHz</string>
+    <string name="gamebar_gpu_temperature">Temperatura ng GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Ipinapakita ang basa ng sensor ng graphics processor sa °C</string>
+    <string name="gamebar_text_size">Laki ng text</string>
+    <string name="gamebar_background_transparency">Opacity ng background</string>
+    <string name="gamebar_overlay_background_color">Kulay ng background</string>
+    <string name="gamebar_overlay_corner_radius">Pagkabilog ng mga sulok</string>
+    <string name="gamebar_overlay_padding">Espasyo sa gilid</string>
+    <string name="gamebar_item_spacing">Pagitan ng mga sukatan</string>
+    <string name="gamebar_overlay_length">Lapad ng panel</string>
+    <string name="gamebar_update_interval">Dalas ng pag-update</string>
+    <string name="gamebar_stat_title_color">Kulay ng label</string>
+    <string name="gamebar_stat_value_color">Kulay ng value</string>
+    <string name="gamebar_overlay_font_style">Font ng panel</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Ipinapakita ang preview ng bawat font bago ka pumili</string>
+    <string name="gamebar_overlay_format">Format ng panel</string>
+    <string name="gamebar_split_config">Layout ng mga sukatan</string>
+    <string name="gamebar_split_mode">Oryentasyon</string>
+    <string name="gamebar_overlay_gesture_controls">Mga galaw sa panel</string>
+    <string name="gamebar_enable_single_tap">Isang tap</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Pinapatakbo ang shortcut sa isang pag-tap sa panel</string>
+    <string name="gamebar_single_tap_function">Aksyon sa isang tap</string>
+    <string name="gamebar_enable_double_tap">Dalawang tap</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Pinapatakbo ang shortcut sa dalawang pag-tap sa panel</string>
+    <string name="gamebar_double_tap_function">Aksyon sa dalawang tap</string>
+    <string name="gamebar_enable_long_press">Pindutin nang matagal</string>
+    <string name="gamebar_long_press_to_perform_an_action">Pinapatakbo ang shortcut pagkatapos ng itinakdang oras sa ibaba</string>
+    <string name="gamebar_long_press_function">Aksyon sa matagal na pagpindot</string>
+    <string name="gamebar_long_press_duration">Tagal ng pagpindot</string>
+    <string name="gamebar_floating_recording_control">Lumulutang na button ng pag-record</string>
+    <string name="gamebar_recording_control_summary">Nagre-record ng FPS kahit nakatago ang panel. I-drag ang button para ilipat ito</string>
+    <string name="gamebar_theme_and_appearance">Hitsura ng app</string>
+    <string name="gamebar_amoled_black_theme">Itim na tema para sa AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Gumagamit ng itim na background sa mga page at card ng GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar bawat app</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Awtomatikong panel</string>
+    <string name="gamebar_auto_enable_summary">Ipinapakita ang panel sa mga piniling app kahit naka-off ang pangunahing switch</string>
+    <string name="gamebar_configure_apps">Pumili ng mga app</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Itinatakda kung saang mga app awtomatikong lalabas ang panel</string>
+    <string name="gamebar_launcher_icon">Icon ng GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Nagbibigay-daan sa pagbukas ng GameBar mula sa drawer ng app</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Maglapat, magpalit ng pangalan, mag-export, o mag-delete ng preset</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Subaybayan ang performance ng device nang real time habang naglalaro o gumagamit ng ibang app</string>
+    <string name="gamebar_about_author">Ginawa ni kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Mag-ulat ng problema</string>
+    <string name="gamebar_support">Suporta</string>
+    <string name="gamebar_guide">Gabay</string>
+    <string name="gamebar_log_started">Sinimulan ang pag-record para sa %1$s</string>
+    <string name="gamebar_log_ended">Itinigil ang pag-record para sa %1$s</string>
+    <string name="gamebar_recording_save_failed">Hindi ma-save ang recording. Nasa device pa rin ang data. Magbakante ng espasyo at subukang ihinto ulit ang pag-record.</string>
+    <string name="gamebar_select_overlay_font">Pumili ng font ng panel</string>
+    <string name="gamebar_system_default">Default ng system</string>
+    <string name="gamebar_font_changed_to">Ginawang %1$s ang font</string>
+    <string name="gamebar_could_not_generate_graphics">Hindi makagawa ng larawan</string>
+    <string name="gamebar_fps_graphics_share_subject">Recording ng FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">I-share ang larawan ng session</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Temperatura ng baterya (°C)</string>
+    <string name="gamebar_battery_temp">Temp. ng baterya</string>
+    <string name="gamebar_estimated_frame_interval_ms">Tinatayang pagitan ng mga frame (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Paggamit ng CPU (%)</string>
+    <string name="gamebar_total">Kabuuan</string>
+    <string name="gamebar_cpu_freq_mhz">Frequency ng CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Temperatura ng CPU (°C)</string>
+    <string name="gamebar_temp">Temp.</string>
+    <string name="gamebar_gpu_frequency_mhz">Frequency ng GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Paggamit (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Temperatura ng GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Paggamit ng RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Frequency ng RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Freq. ng RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Temperatura ng RAM (°C)</string>
+    <string name="gamebar_ram_temp">Temp. ng RAM</string>
+    <string name="gamebar_power_w">Power (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Charge (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Antas ng baterya (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Charge (%)</string>
+    <string name="gamebar_fps_metrics">Mga sukatan ng FPS</string>
+    <string name="gamebar_avg_fps">Average na FPS</string>
+    <string name="gamebar_min_fps">Minimum na FPS</string>
+    <string name="gamebar_max_fps">Maximum na FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Average ng pinakamababang 1% ng FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Average ng pinakamababang 0.1% ng FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Average ng pinakamababang 5% ng FPS</string>
+    <string name="gamebar_fps_variance">Variance ng FPS</string>
+    <string name="gamebar_fps_std_deviation">Standard deviation ng FPS</string>
+    <string name="gamebar_smoothness">Kinis ng galaw</string>
+    <string name="gamebar_frame_interval_section">Tinatayang pagitan ng mga frame (ms)</string>
+    <string name="gamebar_avg_sample_interval">Average na agwat</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Average ng pinakamahabang 1% ng agwat</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Average ng pinakamahabang 0.1% ng agwat</string>
+    <string name="gamebar_sample_interval_variance">Variance ng agwat</string>
+    <string name="gamebar_sample_interval_std_deviation">Standard deviation ng agwat</string>
+    <string name="gamebar_cpu_metrics">Mga sukatan ng CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Kabuuang paggamit ng CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Temperatura ng CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Temperatura ng baterya (°C)</string>
+    <string name="gamebar_gpu_metrics">Mga sukatan ng GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Paggamit ng GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Mga sample sa peak frequency ng session</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Temperatura ng GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Mga sukatan ng memory</string>
+    <string name="gamebar_power_metrics">Paggamit ng enerhiya</string>
+    <string name="gamebar_total_power_consumption">Nagamit na enerhiya</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Ibinaba ng antas ng baterya (%)</string>
+    <string name="gamebar_average_power_consumption">Average na power</string>
+    <string name="gamebar_battery_drain_rate">Bawas sa baterya bawat oras</string>
+    <string name="gamebar_res">Resolution: %1$s</string>
+    <string name="gamebar_max">Max</string>
+    <string name="gamebar_min">Min</string>
+    <string name="gamebar_average">Avg.</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">1% low</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">0.1% low</string>
+    <string name="gamebar_5_percent_low" formatted="false">5% low</string>
+    <string name="gamebar_temperature">Temperatura</string>
+    <string name="gamebar_power_watt">Power (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Max: %1$s</string>
+    <string name="gamebar_chart_min_value">Min: %1$s</string>
+    <string name="gamebar_chart_avg_value">Avg.: %1$s</string>
+    <string name="gamebar_frame_time">Tinatayang agwat</string>
+    <string name="gamebar_frequency_mhz">Frequency (MHz)</string>
+    <string name="gamebar_frequency">Frequency</string>
+    <string name="gamebar_power">Power</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Grupo %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max %1$s / Min %2$s / Avg. %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Mga sukatan bawat grupo ng CPU core</string>
+    <string name="gamebar_little">Grupo 1</string>
+    <string name="gamebar_mid">Grupo 2</string>
+    <string name="gamebar_big">Grupo 3</string>
+    <string name="gamebar_cluster_number">Grupo %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (average at naitalang peak)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Buksan muna ang laro bago mag-record</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Hintaying ma-save ang nakaraang recording</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Itinigil ang pag-record nang umalis ka sa app</string>
+    <string name="gamebar_quick_load_preset">Ilapat ang preset</string>
+    <string name="gamebar_close">✕ Isara</string>
+    <string name="gamebar_created">Ginawa: %1$s</string>
+    <string name="gamebar_loaded">Nailapat ang preset: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Walang naka-save na preset\n\nGumawa nito sa mga\nsetting ng GameBar</string>
+    <string name="gamebar_search_sessions">Maghanap ng session</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Average na power: %1$s   Tagal: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Average na FPS</string>
+    <string name="gamebar_recording_unreadable">Hindi masuri ang recording. Hindi mabasa ang file o wala itong valid na data ng FPS.</string>
+    <string name="gamebar_back_to_recordings">Bumalik sa mga recording</string>
+    <string name="gamebar_session_csv_saved">Na-save ang CSV ng session</string>
+    <string name="gamebar_failed_to_save_csv">Hindi ma-save ang CSV</string>
+    <string name="gamebar_share_options">Mga opsyon sa pag-share</string>
+    <string name="gamebar_share_session_log_csv">I-share ang recording (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">I-share ang mga chart (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">I-share ang mga istatistika (PNG)</string>
+    <string name="gamebar_save_options">Mga opsyon sa pag-save</string>
+    <string name="gamebar_save_as_csv">I-save bilang CSV</string>
+    <string name="gamebar_save_graphics_charts_png">I-save ang mga chart (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Na-save ang larawan sa Mga Download</string>
+    <string name="gamebar_failed_to_save_graphics">Hindi ma-save ang larawan</string>
+    <string name="gamebar_save_graphics_stats_png">I-save ang mga istatistika (PNG)</string>
+    <string name="gamebar_description">Paglalarawan ng session</string>
+    <string name="gamebar_charts">Mga chart</string>
+    <string name="gamebar_detailed_stats">Mga detalyadong istatistika</string>
+    <string name="gamebar_app_ram_usage_mb">Paggamit ng RAM ng app (MB)</string>
+    <string name="gamebar_app_ram">RAM ng app</string>
+    <string name="gamebar_fps_standard_deviation">Standard deviation ng FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (average at naitalang peak frequency)</string>
+    <string name="gamebar_no_data">Walang data</string>
+    <string name="gamebar_cluster_core_range">Grupo %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Hindi mabasa ang log ng session</string>
+    <string name="gamebar_session_log_share_subject">Log ng FPS ng session</string>
+    <string name="gamebar_session_log_share_text">Log ng FPS ng session: %1$s</string>
+    <string name="gamebar_share_session_log">I-share ang log ng session</string>
+    <string name="gamebar_failed_to_share_session_log">Hindi ma-share ang log ng session</string>
+    <string name="gamebar_length_edit_mode_enabled">I-drag patagilid para ayusin ang lapad</string>
+    <string name="gamebar_length_edit_mode_disabled">Naka-off ang pag-adjust ng lapad</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Lapad ng panel: %1$s dp (inaayos)</string>
+    <string name="gamebar_collecting">Kumukuha ng data…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">1%% low: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">0.1%% low: %1$s</string>
+    <string name="gamebar_est_interval">Tantiyang agwat</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Temp. ng CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Freq. ng GPU</string>
+    <string name="gamebar_gpu_temp">Temp. ng GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Freq. ng CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Stats ng FPS "</string>
+    <string name="gamebar_gamebar_preset">Preset ng GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Home</string>
+    <string name="gamebar_gestures_tab">Mga galaw</string>
+    <string name="gamebar_navigate_back">Bumalik</string>
+    <string name="gamebar_nav_fps_record">Mga recording</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (default)"</string>
+    <string name="gamebar_reset_to_default">I-reset sa default</string>
+    <string name="gamebar_search_fonts">Maghanap ng font</string>
+    <string name="gamebar_font_name">Pangalan ng font</string>
+    <string name="gamebar_fps_low_insufficient_samples">Para sa pinakamababang FPS, kailangan ng %1$d valid na sample para sa 1%% at %2$d para sa 0.1%%. May %3$d sa recording na ito. Hindi kasama ang mga nawawalang sukat.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Orihinal</string>
+    <string name="new_color">Bagong kulay</string>
+    <string name="reset_picker_color">Ibalik ang orihinal</string>
+    <string name="color_field">Saturation at liwanag</string>
+    <string name="color_field_hint">I-drag para pumili ng shade. Baguhin ang hue sa ibaba.</string>
+    <string name="color_field_value">Saturation %1$d%%, liwanag %2$d%%</string>
+    <string name="fine_tune_color">Pinuhin ang kulay</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Pula</string>
+    <string name="green_channel">Berde</string>
+    <string name="blue_channel">Asul</string>
+    <string name="alpha_channel">Opacity</string>
+    <string name="hex_color">Hex na kulay</string>
+    <string name="hex_invalid">Maglagay ng valid na hex na kulay, gaya ng 6750A4.</string>
+    <string name="hex_invalid_alpha">Maglagay ng 6 na hex digit para sa RGB o 8 para sa ARGB, gaya ng 806750A4.</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Liwanag</string>
+    <string name="pick_wallpaper">Pumili sa wallpaper</string>
+    <string name="pick_image">Mag-import ng larawan</string>
+    <string name="use_color">Gamitin ang kulay</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">I-tap ang larawan para kumuha ng kulay.</string>
+    <string name="wallpaper_image_unavailable">Hindi available ang wallpaper</string>
+    <string name="image_load_failed">Hindi ma-load ang larawan</string>
+    <string name="wallpaper_extracted_colors">Mga kulay ng wallpaper</string>
+    <string name="picker_swatch_color">Kulay %1$s</string>
+    <string name="show_color_presets">Ipakita ang mga preset na kulay</string>
+    <string name="hide_color_presets">Itago ang mga preset na kulay</string>
+    <string name="color_presets_shades">Mga shade</string>
+    <string name="adjust_color">Ayusin ang kulay</string>
+    <string name="image_palette">Kumuha ng kulay sa larawan</string>
+    <string name="default_color">Gamitin ang default</string>
+</resources>

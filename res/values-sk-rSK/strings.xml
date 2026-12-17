@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Pridať kartu</string>
+    <string name="tile_added">Karta bola pridaná</string>
+    <string name="tile_not_added">Karta nebola pridaná</string>
+    <string name="tile_already_added">Karta už bola pridaná</string>
+    <string name="tile_on">Zapnuté</string>
+    <string name="tile_off">Vypnuté</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Zobrazuje FPS, teplotu a využitie zdrojov nad ostatnými aplikáciami</string>
+    <string name="overlay_permission_required">Povoľte aplikácii GameBar zobrazovanie nad ostatnými aplikáciami</string>
+    <string name="overlay_permission_granted">GameBar sa už môže zobrazovať nad ostatnými aplikáciami</string>
+    <string name="overlay_permission_denied">GameBar potrebuje povolenie na zobrazovanie nad ostatnými aplikáciami</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Zobraziť alebo skryť panel výkonu</string>
+    <string name="game_bar_user_guide">Používateľská príručka</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Profily</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Formát panela: %s</string>
+    <string name="toast_auto_logging_enabled">Denníky tejto aplikácie sa ukladajú automaticky</string>
+    <string name="toast_manual_logging_stopped">Ručný záznam bol uložený</string>
+    <string name="toast_capture_stopped">Zber dát sa skončil a dáta sa exportovali</string>
+    <string name="toast_capture_started">Zber dát sa začal</string>
+    <string name="toast_screenshot_taken">Snímka obrazovky bola vytvorená</string>
+    <string name="toast_screenshot_failed">Snímku obrazovky sa nepodarilo vytvoriť</string>
+    <string name="toast_screen_recorder_unavailable">Nahrávanie obrazovky nie je dostupné</string>
+    <string name="toast_screen_recording_started">Nahrávanie obrazovky sa začalo</string>
+    <string name="toast_screen_recording_stopped">Nahrávanie obrazovky sa skončilo</string>
+    <string name="toast_screen_recording_failed">Nahrávanie obrazovky sa nepodarilo spustiť alebo zastaviť</string>
+    <string name="toast_manual_logging_started">Spustilo sa ručné zaznamenávanie: %s</string>
+    <string name="toast_manual_logging_started_pkg">Spustilo sa ručné zaznamenávanie: %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Chyba pri spúšťaní sledovania denníkov: %s</string>
+    <string name="toast_no_manual_logs">Žiadne ručné záznamy</string>
+    <string name="toast_failed_analyze_log">Denník sa nepodarilo analyzovať</string>
+    <string name="toast_file_location">Umiestnenie súboru: %s</string>
+    <string name="toast_file_saved_at">Súbor sa uložil do %s</string>
+    <string name="toast_log_deleted">Denník bol odstránený</string>
+    <string name="toast_log_delete_failed">Denník sa nepodarilo odstrániť</string>
+    <string name="toast_error_deleting_file">Chyba pri odstraňovaní súboru: %s</string>
+    <string name="toast_error_loading_apps">Chyba pri načítaní aplikácií: %s</string>
+    <string name="toast_error_loading_logs">Chyba pri načítaní denníkov: %s</string>
+    <string name="toast_saved_file">Uložené: %s</string>
+    <string name="toast_failed_save">Uloženie zlyhalo: %s</string>
+    <string name="toast_error_generic">Chyba: %s</string>
+    <string name="toast_graphics_ready">Obrázok je pripravený na zdieľanie</string>
+    <string name="toast_failed_share">Zdieľanie zlyhalo: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Ručné záznamy</string>
+    <string name="dialog_title_analyzing_log">Analyzuje sa denník…</string>
+    <string name="dialog_title_delete_log">Odstrániť denník?</string>
+    <string name="dialog_title_session_analytics">📊 Analýza relácie</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Spracúvajú sa údaje relácie</string>
+    <string name="dialog_message_delete_log">Táto akcia sa nedá vrátiť späť.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Zavrieť</string>
+    <string name="button_delete">Odstrániť</string>
+    <string name="button_cancel">Zrušiť</string>
+    <string name="button_actions">⋮ Akcie</string>
+    <string name="button_capturing">Zbierajú sa dáta…</string>
+    <string name="button_start_capture">Spustiť zber dát</string>
+    <string name="button_enable_per_app">Zapnúť záznam podľa aplikácie</string>
+    <string name="button_no_apps_enabled">Žiadne vybrané aplikácie</string>
+    <string name="button_per_app_active">Záznam podľa aplikácie je zapnutý</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Zdieľať denník</string>
+    <string name="chooser_share_graphics">Zdieľať grafy</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Denník výkonu GameBar</string>
+    <string name="intent_extra_text">Denník výkonu GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Hľadať v denníkoch</string>
+    <string name="hint_search_apps">Hľadať aplikácie</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Nastavenia a profily</string>
+    <string name="preset_category_summary">Spravujte vzhľad, nastavenia aplikácií a profily</string>
+    <string name="preset_save_current">Uložiť aktuálne nastavenia</string>
+    <string name="preset_save_current_summary">Vytvorí profil na opätovné použitie nastavení</string>
+    <string name="preset_import">Importovať profil</string>
+    <string name="preset_import_summary">Pridá exportovaný profil medzi uložené profily</string>
+    <string name="preset_reset_default">Resetovať nastavenia</string>
+    <string name="preset_reset_default_summary">Obnoví predvolené ukazovatele, vzhľad a gestá panela</string>
+    <string name="preset_saved_presets">Uložené profily</string>
+    <string name="preset_no_presets">Žiadne uložené profily</string>
+    <string name="preset_no_presets_desc">Profil vytvoríte uložením aktuálnych nastavení</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Uložiť profil</string>
+    <string name="dialog_title_rename_preset">Premenovať profil</string>
+    <string name="dialog_title_delete_preset">Odstrániť profil?</string>
+    <string name="dialog_title_preset_options">Možnosti profilu</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Zadajte názov profilu</string>
+    <string name="dialog_message_delete_preset">Táto akcia sa nedá vrátiť späť.\n\n%s</string>
+    <string name="dialog_message_load_preset">Nahradiť aktuálne nastavenia nastaveniami profilu?</string>
+    <string name="dialog_message_reset_default">Aktuálne nastavenia panela sa nahradia.\n\nUložené profily sa zachovajú.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Použiť</string>
+    <string name="preset_action_export">Exportovať</string>
+    <string name="preset_action_rename">Premenovať</string>
+    <string name="preset_action_delete">Odstrániť</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Profil bol uložený: %s</string>
+    <string name="toast_preset_loaded">Profil bol použitý: %s</string>
+    <string name="toast_preset_deleted">Profil bol odstránený</string>
+    <string name="toast_preset_renamed">Profil bol premenovaný</string>
+    <string name="toast_preset_exported">Profil sa exportoval do %s</string>
+    <string name="toast_preset_imported">Profil bol importovaný</string>
+    <string name="toast_preset_save_failed">Profil sa nepodarilo uložiť</string>
+    <string name="toast_preset_load_failed">Profil sa nepodarilo použiť</string>
+    <string name="toast_preset_delete_failed">Profil sa nepodarilo odstrániť</string>
+    <string name="toast_preset_export_failed">Profil sa nepodarilo exportovať</string>
+    <string name="toast_preset_import_failed">Profil sa nepodarilo importovať</string>
+    <string name="toast_preset_name_empty">Zadajte názov profilu</string>
+    <string name="toast_preset_reset_success">Predvolené nastavenia boli obnovené</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Názov profilu</string>
+    <string name="preset_created">Vytvorené: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Zmeniť skratku profilov?</string>
+    <string name="warning_longpress_change_message">Pridržaním panela sa vykoná iná akcia.\n\nProfily môžete naďalej používať dvoma spôsobmi:\n• Na karte Profily v aplikácii GameBar\n• Iným gestom na paneli\n\nZmeniť skratku?</string>
+    <string name="warning_longpress_checkbox">Už nezobrazovať</string>
+    <string name="warning_proceed">Zmeniť</string>
+    <string name="warning_cancel">Zrušiť</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Ikona v zozname aplikácií</string>
+    <string name="fps_record_title">Záznamy FPS</string>
+    <string name="fps_record_summary">Zobrazuje grafy a štatistiky pre každú reláciu</string>
+    <string name="fps_record_empty">Žiadne zaznamenané relácie</string>
+    <string name="fps_record_stats_title">Súhrn relácie</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar pre vybrané aplikácie</string>
+    <string name="gamebar_basic_current_fps_only">Základné (iba aktuálne FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Rozšírené (aktuálne FPS a najnižších 1 % a 0,1 % hodnôt)</string>
+    <string name="gamebar_new_api_default">Rozhranie Android API (predvolené)</string>
+    <string name="gamebar_legacy_sysfs">Priame čítanie (starší spôsob)</string>
+    <string name="gamebar_every_500ms">Každých 500 ms</string>
+    <string name="gamebar_every_second">Každú sekundu</string>
+    <string name="gamebar_every_2_seconds">Každé 2 sekundy</string>
+    <string name="gamebar_every_5_seconds">Každých 5 sekúnd</string>
+    <string name="gamebar_full">Úplný</string>
+    <string name="gamebar_minimal">Kompaktný</string>
+    <string name="gamebar_side_by_side">Vedľa seba</string>
+    <string name="gamebar_stacked">Pod sebou</string>
+    <string name="gamebar_no_action">Žiadna akcia</string>
+    <string name="gamebar_start_stop_fps_logging">Spustiť alebo zastaviť záznam FPS</string>
+    <string name="gamebar_length_adjustment_mode">Upraviť šírku panela</string>
+    <string name="gamebar_toggle_full_minimal_format">Prepnúť medzi úplným a kompaktným formátom</string>
+    <string name="gamebar_open_gamebar_settings">Otvoriť nastavenia GameBar</string>
+    <string name="gamebar_take_screenshot">Vytvoriť snímku obrazovky</string>
+    <string name="gamebar_start_stop_screen_record">Spustiť alebo zastaviť nahrávanie obrazovky</string>
+    <string name="gamebar_load_preset_quick">Použiť profil</string>
+    <string name="gamebar_0_5_seconds">0,5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Ukazovatele panela</string>
+    <string name="gamebar_customization">Prispôsobenie</string>
+    <string name="gamebar_overlay_features_and_fps_method">Určuje viditeľné ukazovatele a spôsob merania FPS</string>
+    <string name="gamebar_customization_summary">Upravte farby, rozloženie ukazovateľov a gestá</string>
+    <string name="gamebar_main_switch">Hlavný prepínač</string>
+    <string name="gamebar_enable_gamebar_overlay">Panel výkonu</string>
+    <string name="gamebar_features">Merania</string>
+    <string name="gamebar_stats_methods">FPS, využitie a teplota</string>
+    <string name="gamebar_ui_style">Vzhľad</string>
+    <string name="gamebar_customizations">Farby, písma a gestá</string>
+    <string name="gamebar_records">Záznamy</string>
+    <string name="gamebar_fps_tracking_logs">Zaznamenané relácie</string>
+    <string name="gamebar_settings">Nastavenia</string>
+    <string name="gamebar_app_configs">Aplikácie a profily</string>
+    <string name="gamebar_fps_overlay">Počítadlo FPS</string>
+    <string name="gamebar_show_current_fps">Ukazuje, koľko snímok za sekundu aplikácia zobrazí</string>
+    <string name="gamebar_fps_display_mode">Podrobnosti počítadla</string>
+    <string name="gamebar_select_fps_method">Spôsob merania FPS</string>
+    <string name="gamebar_estimated_frame_interval">Odhadovaný interval medzi snímkami</string>
+    <string name="gamebar_frame_interval_summary">Z každej vzorky FPS vypočíta čas na snímku v milisekundách</string>
+    <string name="gamebar_device_temperature">Teplota zariadenia</string>
+    <string name="gamebar_show_device_temperature">Používa snímač teploty batérie</string>
+    <string name="gamebar_cpu_usage">Využitie CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Ukazuje percento využitej výpočtovej kapacity</string>
+    <string name="gamebar_cpu_clock_speeds">Frekvencia CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Zobrazuje frekvenciu každého jadra v MHz</string>
+    <string name="gamebar_cpu_temperature">Teplota CPU</string>
+    <string name="gamebar_show_cpu_temperature">Zobrazuje údaj zo snímača procesora v °C</string>
+    <string name="gamebar_ram_usage">Využitie RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Ukazuje celkové využitie pamäte zariadenia v MB</string>
+    <string name="gamebar_ram_frequency">Frekvencia RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Zobrazuje frekvenciu pamäťovej zbernice v MHz alebo GHz</string>
+    <string name="gamebar_ram_temperature">Teplota RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Zobrazuje údaj zo snímača pamäte v °C</string>
+    <string name="gamebar_gpu_usage">Využitie GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Ukazuje percento využitej grafickej kapacity</string>
+    <string name="gamebar_gpu_clock_speed">Frekvencia GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Zobrazuje frekvenciu grafického procesora v MHz</string>
+    <string name="gamebar_gpu_temperature">Teplota GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Zobrazuje údaj zo snímača grafického procesora v °C</string>
+    <string name="gamebar_text_size">Veľkosť textu</string>
+    <string name="gamebar_background_transparency">Nepriehľadnosť pozadia</string>
+    <string name="gamebar_overlay_background_color">Farba pozadia</string>
+    <string name="gamebar_overlay_corner_radius">Zaoblenie rohov</string>
+    <string name="gamebar_overlay_padding">Odstup od okrajov</string>
+    <string name="gamebar_item_spacing">Medzery medzi ukazovateľmi</string>
+    <string name="gamebar_overlay_length">Šírka panela</string>
+    <string name="gamebar_update_interval">Interval aktualizácie</string>
+    <string name="gamebar_stat_title_color">Farba štítkov</string>
+    <string name="gamebar_stat_value_color">Farba hodnôt</string>
+    <string name="gamebar_overlay_font_style">Písmo panela</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Pred výberom zobrazí ukážku každého písma</string>
+    <string name="gamebar_overlay_format">Formát panela</string>
+    <string name="gamebar_split_config">Rozloženie ukazovateľov</string>
+    <string name="gamebar_split_mode">Orientácia</string>
+    <string name="gamebar_overlay_gesture_controls">Gestá na paneli</string>
+    <string name="gamebar_enable_single_tap">Jedno klepnutie</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Spustí skratku jedným klepnutím na panel</string>
+    <string name="gamebar_single_tap_function">Akcia pri klepnutí</string>
+    <string name="gamebar_enable_double_tap">Dvojité klepnutie</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Spustí skratku dvojitým klepnutím na panel</string>
+    <string name="gamebar_double_tap_function">Akcia pri dvojitom klepnutí</string>
+    <string name="gamebar_enable_long_press">Pridržanie</string>
+    <string name="gamebar_long_press_to_perform_an_action">Spustí skratku po uplynutí nastaveného času</string>
+    <string name="gamebar_long_press_function">Akcia pri pridržaní</string>
+    <string name="gamebar_long_press_duration">Trvanie pridržania</string>
+    <string name="gamebar_floating_recording_control">Plávajúce tlačidlo záznamu</string>
+    <string name="gamebar_recording_control_summary">Zaznamenáva FPS aj pri skrytom paneli. Tlačidlo presuniete potiahnutím</string>
+    <string name="gamebar_theme_and_appearance">Vzhľad aplikácie</string>
+    <string name="gamebar_amoled_black_theme">Čierny motív AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Používa čierne pozadie stránok a kariet GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar podľa aplikácie</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Automatické zobrazenie</string>
+    <string name="gamebar_auto_enable_summary">Zobrazí panel vo vybraných aplikáciách aj pri vypnutom hlavnom prepínači</string>
+    <string name="gamebar_configure_apps">Vybrať aplikácie</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Určuje, v ktorých aplikáciách sa panel zobrazí automaticky</string>
+    <string name="gamebar_launcher_icon">Ikona GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Umožní otvoriť GameBar zo zoznamu aplikácií</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Umožní použiť, premenovať, exportovať alebo odstrániť profil</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Sledujte výkon zariadenia v reálnom čase pri hraní aj v iných aplikáciách</string>
+    <string name="gamebar_about_author">Autor: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Nahlásiť problém</string>
+    <string name="gamebar_support">Podpora</string>
+    <string name="gamebar_guide">Príručka</string>
+    <string name="gamebar_log_started">Záznam spustený pre %1$s</string>
+    <string name="gamebar_log_ended">Záznam zastavený pre %1$s</string>
+    <string name="gamebar_recording_save_failed">Záznam sa nepodarilo uložiť. Údaje sa zachovali. Uvoľnite miesto a skúste znova zastaviť záznam.</string>
+    <string name="gamebar_select_overlay_font">Vybrať písmo panela</string>
+    <string name="gamebar_system_default">Predvolené systémom</string>
+    <string name="gamebar_font_changed_to">Nové písmo: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Obrázok sa nepodarilo vytvoriť</string>
+    <string name="gamebar_fps_graphics_share_subject">Záznam FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Zdieľať obrázok relácie</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Teplota batérie (°C)</string>
+    <string name="gamebar_battery_temp">Tepl. batérie</string>
+    <string name="gamebar_estimated_frame_interval_ms">Odhadovaný interval medzi snímkami (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Využitie CPU (%)</string>
+    <string name="gamebar_total">Celkove</string>
+    <string name="gamebar_cpu_freq_mhz">Frekvencia CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Teplota CPU (°C)</string>
+    <string name="gamebar_temp">Tepl.</string>
+    <string name="gamebar_gpu_frequency_mhz">Frekvencia GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Využitie (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Teplota GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Využitie RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Frekvencia RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Frekv. RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Teplota RAM (°C)</string>
+    <string name="gamebar_ram_temp">Tepl. RAM</string>
+    <string name="gamebar_power_w">Príkon (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Nabitie (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Úroveň batérie (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Nabitie (%)</string>
+    <string name="gamebar_fps_metrics">Štatistiky FPS</string>
+    <string name="gamebar_avg_fps">Priemerné FPS</string>
+    <string name="gamebar_min_fps">Minimálne FPS</string>
+    <string name="gamebar_max_fps">Maximálne FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Priemer najnižších 1 % vzoriek FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Priemer najnižších 0,1 % vzoriek FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Priemer najnižších 5 % vzoriek FPS</string>
+    <string name="gamebar_fps_variance">Rozptyl FPS</string>
+    <string name="gamebar_fps_std_deviation">Smerodajná odchýlka FPS</string>
+    <string name="gamebar_smoothness">Plynulosť</string>
+    <string name="gamebar_frame_interval_section">Odhadovaný interval medzi snímkami (ms)</string>
+    <string name="gamebar_avg_sample_interval">Priemerný interval</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Priemer najdlhších 1 % intervalov</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Priemer najdlhších 0,1 % intervalov</string>
+    <string name="gamebar_sample_interval_variance">Rozptyl intervalov</string>
+    <string name="gamebar_sample_interval_std_deviation">Smerodajná odchýlka intervalov</string>
+    <string name="gamebar_cpu_metrics">Štatistiky CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Celkové využitie CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Teplota CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Teplota batérie (°C)</string>
+    <string name="gamebar_gpu_metrics">Štatistiky GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Využitie GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Vzorky pri najvyššej frekvencii relácie</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Teplota GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Štatistiky pamäte</string>
+    <string name="gamebar_power_metrics">Spotreba energie</string>
+    <string name="gamebar_total_power_consumption">Spotrebovaná energia</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Pokles úrovne batérie (%)</string>
+    <string name="gamebar_average_power_consumption">Priemerný príkon</string>
+    <string name="gamebar_battery_drain_rate">Úbytok batérie za hodinu</string>
+    <string name="gamebar_res">Rozlíšenie: %1$s</string>
+    <string name="gamebar_max">Max.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Priem.</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">Najnižších 1 %</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">Najnižších 0,1 %</string>
+    <string name="gamebar_5_percent_low" formatted="false">Najnižších 5 %</string>
+    <string name="gamebar_temperature">Teplota</string>
+    <string name="gamebar_power_watt">Príkon (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Max.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Priem.: %1$s</string>
+    <string name="gamebar_frame_time">Odhad intervalu</string>
+    <string name="gamebar_frequency_mhz">Frekvencia (MHz)</string>
+    <string name="gamebar_frequency">Frekvencia</string>
+    <string name="gamebar_power">Príkon</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Skupina %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max. %1$s / Min. %2$s / Priem. %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Štatistiky skupín jadier CPU</string>
+    <string name="gamebar_little">Skupina 1</string>
+    <string name="gamebar_mid">Skupina 2</string>
+    <string name="gamebar_big">Skupina 3</string>
+    <string name="gamebar_cluster_number">Skupina %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (priemer a namerané maximum)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Pred spustením záznamu otvorte hru</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Počkajte na uloženie predošlého záznamu</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Záznam sa zastavil po opustení aplikácie</string>
+    <string name="gamebar_quick_load_preset">Použiť profil</string>
+    <string name="gamebar_close">✕ Zavrieť</string>
+    <string name="gamebar_created">Vytvorené: %1$s</string>
+    <string name="gamebar_loaded">Profil bol použitý: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Žiadne uložené profily\n\nVytvorte profil v\nnastaveniach GameBar</string>
+    <string name="gamebar_search_sessions">Hľadať relácie</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Priemerný príkon: %1$s   Trvanie: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Priemerné FPS</string>
+    <string name="gamebar_recording_unreadable">Záznam sa nedá analyzovať. Súbor je nečitateľný alebo neobsahuje platné hodnoty FPS.</string>
+    <string name="gamebar_back_to_recordings">Späť na záznamy</string>
+    <string name="gamebar_session_csv_saved">Relácia uložená ako CSV</string>
+    <string name="gamebar_failed_to_save_csv">Súbor CSV sa nepodarilo uložiť</string>
+    <string name="gamebar_share_options">Možnosti zdieľania</string>
+    <string name="gamebar_share_session_log_csv">Zdieľať záznam (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Zdieľať grafy (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Zdieľať štatistiky (PNG)</string>
+    <string name="gamebar_save_options">Možnosti uloženia</string>
+    <string name="gamebar_save_as_csv">Uložiť ako CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Uložiť grafy (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Obrázok uložený v stiahnutých súboroch</string>
+    <string name="gamebar_failed_to_save_graphics">Obrázok sa nepodarilo uložiť</string>
+    <string name="gamebar_save_graphics_stats_png">Uložiť štatistiky (PNG)</string>
+    <string name="gamebar_description">Opis relácie</string>
+    <string name="gamebar_charts">Grafy</string>
+    <string name="gamebar_detailed_stats">Podrobné štatistiky</string>
+    <string name="gamebar_app_ram_usage_mb">Využitie RAM aplikáciou (MB)</string>
+    <string name="gamebar_app_ram">RAM aplikácie</string>
+    <string name="gamebar_fps_standard_deviation">Smerodajná odchýlka FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (priemerná a najvyššia nameraná frekvencia)</string>
+    <string name="gamebar_no_data">Žiadne údaje</string>
+    <string name="gamebar_cluster_core_range">Skupina %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Denník relácie sa nedá prečítať</string>
+    <string name="gamebar_session_log_share_subject">Denník FPS relácie</string>
+    <string name="gamebar_session_log_share_text">Denník FPS relácie: %1$s</string>
+    <string name="gamebar_share_session_log">Zdieľať denník relácie</string>
+    <string name="gamebar_failed_to_share_session_log">Denník sa nepodarilo zdieľať</string>
+    <string name="gamebar_length_edit_mode_enabled">Šírku upravíte potiahnutím do strany</string>
+    <string name="gamebar_length_edit_mode_disabled">Úprava šírky je vypnutá</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Šírka panela: %1$s dp (úprava)</string>
+    <string name="gamebar_collecting">Zbierajú sa údaje…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Najnižších 1 %%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Najnižších 0,1 %%: %1$s</string>
+    <string name="gamebar_est_interval">Odhad intervalu</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Tepl. CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Frekv. GPU</string>
+    <string name="gamebar_gpu_temp">Tepl. GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Frekv. CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Štatistiky FPS "</string>
+    <string name="gamebar_gamebar_preset">Profil GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Domov</string>
+    <string name="gamebar_gestures_tab">Gestá</string>
+    <string name="gamebar_navigate_back">Späť</string>
+    <string name="gamebar_nav_fps_record">Záznamy</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (predvolené)"</string>
+    <string name="gamebar_reset_to_default">Resetovať na predvolené</string>
+    <string name="gamebar_search_fonts">Hľadať písma</string>
+    <string name="gamebar_font_name">Názov písma</string>
+    <string name="gamebar_fps_low_insufficient_samples">Na výpočet najnižších 1 %% treba %1$d platných vzoriek FPS a na 0,1 %% treba %2$d. Tento záznam ich má %3$d. Nedostupné hodnoty sa nepočítajú.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Pôvodná</string>
+    <string name="new_color">Nová farba</string>
+    <string name="reset_picker_color">Obnoviť pôvodnú farbu</string>
+    <string name="color_field">Sýtosť a jas</string>
+    <string name="color_field_hint">Odtieň vyberte potiahnutím. Farebný tón zmeníte nižšie.</string>
+    <string name="color_field_value">Sýtosť %1$d %%, jas %2$d %%</string>
+    <string name="fine_tune_color">Jemné doladenie farby</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Červená</string>
+    <string name="green_channel">Zelená</string>
+    <string name="blue_channel">Modrá</string>
+    <string name="alpha_channel">Nepriehľadnosť</string>
+    <string name="hex_color">Šestnástkový kód farby</string>
+    <string name="hex_invalid">Zadajte platný kód farby, napríklad 6750A4.</string>
+    <string name="hex_invalid_alpha">Zadajte 6 šestnástkových číslic pre RGB alebo 8 pre ARGB, napríklad 806750A4.</string>
+    <string name="hue">Farebný tón</string>
+    <string name="saturation">Sýtosť</string>
+    <string name="brightness">Jas</string>
+    <string name="pick_wallpaper">Vybrať z tapety</string>
+    <string name="pick_image">Importovať obrázok</string>
+    <string name="use_color">Použiť farbu</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Klepnutím na obrázok vyberiete farbu.</string>
+    <string name="wallpaper_image_unavailable">Tapeta nie je k dispozícii</string>
+    <string name="image_load_failed">Obrázok sa nepodarilo načítať</string>
+    <string name="wallpaper_extracted_colors">Farby tapety</string>
+    <string name="picker_swatch_color">Farba %1$s</string>
+    <string name="show_color_presets">Zobraziť predvolené farby</string>
+    <string name="hide_color_presets">Skryť predvolené farby</string>
+    <string name="color_presets_shades">Odtiene</string>
+    <string name="adjust_color">Upraviť farbu</string>
+    <string name="image_palette">Vybrať farbu z obrázka</string>
+    <string name="default_color">Použiť predvolené</string>
+</resources>

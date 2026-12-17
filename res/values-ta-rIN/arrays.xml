@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (இயல்பு)</item>
+        <item>நேரடி அளவீடு (பழைய முறை)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>அடிப்படை (தற்போதைய FPS மட்டும்)</item>
+        <item>மேம்பட்டது (தற்போதைய FPS மற்றும் குறைந்த 1%, 0.1% மாதிரிகளின் சராசரி)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>500 ms இடைவெளியில்</item>
+        <item>ஒவ்வொரு வினாடியும்</item>
+        <item>2 வினாடிகளுக்கு ஒருமுறை</item>
+        <item>5 வினாடிகளுக்கு ஒருமுறை</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>மேல் இடது</item>
+        <item>மேல் மையம்</item>
+        <item>மேல் வலது</item>
+        <item>கீழ் இடது</item>
+        <item>கீழ் மையம்</item>
+        <item>கீழ் வலது</item>
+        <item>எங்கும் நகர்த்து</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>முழுமையானது</item>
+        <item>சுருக்கமானது</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>அடுத்தடுத்து</item>
+        <item>செங்குத்தாக</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>செயல் ஏதுமில்லை</item>
+        <item>முழு வடிவத்திற்கும் சுருக்கமான வடிவத்திற்கும் இடையே மாறு</item>
+        <item>FPS பதிவைத் தொடங்கு அல்லது நிறுத்து</item>
+        <item>GameBar அமைப்புகளைத் திற</item>
+        <item>ஸ்கிரீன்ஷாட் எடுத்தல்</item>
+        <item>திரைப் பதிவைத் தொடங்கு அல்லது நிறுத்து</item>
+        <item>முன்னமைவைப் பயன்படுத்து</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 வி.</item>
+        <item>1 வி.</item>
+        <item>2 வி.</item>
+        <item>3 வி.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">टाइल जोड़ें</string>
+    <string name="tile_added">टाइल जोड़ी गई</string>
+    <string name="tile_not_added">टाइल नहीं जोड़ी गई</string>
+    <string name="tile_already_added">टाइल पहले से जुड़ी है</string>
+    <string name="tile_on">चालू है</string>
+    <string name="tile_off">बंद है</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">दूसरे ऐप्लिकेशन के ऊपर FPS, तापमान और संसाधनों का इस्तेमाल दिखाता है</string>
+    <string name="overlay_permission_required">GameBar को दूसरे ऐप्लिकेशन के ऊपर दिखने की अनुमति दें</string>
+    <string name="overlay_permission_granted">अब GameBar दूसरे ऐप्लिकेशन के ऊपर दिख सकता है</string>
+    <string name="overlay_permission_denied">GameBar को दूसरे ऐप्लिकेशन के ऊपर दिखने की अनुमति चाहिए</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">परफ़ॉर्मेंस पैनल दिखाएं या छिपाएं</string>
+    <string name="game_bar_user_guide">इस्तेमाल करने की गाइड</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">प्रीसेट</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">पैनल का फ़ॉर्मैट: %s</string>
+    <string name="toast_auto_logging_enabled">इस ऐप्लिकेशन के लॉग अपने-आप सेव होते हैं</string>
+    <string name="toast_manual_logging_stopped">मैन्युअल लॉग सेव हो गया</string>
+    <string name="toast_capture_stopped">डेटा इकट्ठा करना बंद हो गया और डेटा एक्सपोर्ट हो गया</string>
+    <string name="toast_capture_started">डेटा इकट्ठा करना शुरू हुआ</string>
+    <string name="toast_screenshot_taken">स्क्रीनशॉट लिया गया</string>
+    <string name="toast_screenshot_failed">स्क्रीनशॉट नहीं लिया जा सका</string>
+    <string name="toast_screen_recorder_unavailable">स्क्रीन रिकॉर्डर उपलब्ध नहीं है</string>
+    <string name="toast_screen_recording_started">स्क्रीन रिकॉर्डिंग शुरू हुई</string>
+    <string name="toast_screen_recording_stopped">स्क्रीन रिकॉर्डिंग बंद हुई</string>
+    <string name="toast_screen_recording_failed">स्क्रीन रिकॉर्डिंग शुरू या बंद नहीं की जा सकी</string>
+    <string name="toast_manual_logging_started">%s के लिए मैन्युअल लॉगिंग शुरू हुई</string>
+    <string name="toast_manual_logging_started_pkg">%s के लिए मैन्युअल लॉगिंग शुरू हुई</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">लॉग की निगरानी शुरू करने में गड़बड़ी: %s</string>
+    <string name="toast_no_manual_logs">कोई मैन्युअल लॉग नहीं मिला</string>
+    <string name="toast_failed_analyze_log">लॉग का विश्लेषण नहीं हो सका</string>
+    <string name="toast_file_location">फ़ाइल की जगह: %s</string>
+    <string name="toast_file_saved_at">फ़ाइल %s में सेव हुई</string>
+    <string name="toast_log_deleted">लॉग फ़ाइल मिटा दी गई</string>
+    <string name="toast_log_delete_failed">लॉग फ़ाइल नहीं मिटाई जा सकी</string>
+    <string name="toast_error_deleting_file">फ़ाइल मिटाने में गड़बड़ी: %s</string>
+    <string name="toast_error_loading_apps">ऐप्लिकेशन लोड करने में गड़बड़ी: %s</string>
+    <string name="toast_error_loading_logs">लॉग लोड करने में गड़बड़ी: %s</string>
+    <string name="toast_saved_file">सेव किया गया: %s</string>
+    <string name="toast_failed_save">सेव नहीं हो सका: %s</string>
+    <string name="toast_error_generic">गड़बड़ी: %s</string>
+    <string name="toast_graphics_ready">इमेज शेयर करने के लिए तैयार है</string>
+    <string name="toast_failed_share">शेयर नहीं हो सका: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">मैन्युअल लॉग</string>
+    <string name="dialog_title_analyzing_log">लॉग का विश्लेषण हो रहा है…</string>
+    <string name="dialog_title_delete_log">लॉग फ़ाइल मिटाएं?</string>
+    <string name="dialog_title_session_analytics">📊 सेशन का विश्लेषण</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">सेशन का डेटा प्रोसेस हो रहा है</string>
+    <string name="dialog_message_delete_log">इस कार्रवाई को पहले जैसा नहीं किया जा सकता.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">बंद करें</string>
+    <string name="button_delete">मिटाएं</string>
+    <string name="button_cancel">रद्द करें</string>
+    <string name="button_actions">⋮ कार्रवाइयां</string>
+    <string name="button_capturing">डेटा इकट्ठा हो रहा है…</string>
+    <string name="button_start_capture">डेटा इकट्ठा करना शुरू करें</string>
+    <string name="button_enable_per_app">हर ऐप्लिकेशन के लिए अलग से लॉगिंग चालू करें</string>
+    <string name="button_no_apps_enabled">कोई ऐप्लिकेशन नहीं चुना गया</string>
+    <string name="button_per_app_active">हर ऐप्लिकेशन के लिए अलग से लॉगिंग चालू है</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">लॉग फ़ाइल शेयर करें</string>
+    <string name="chooser_share_graphics">ग्राफ़ शेयर करें</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar का परफ़ॉर्मेंस लॉग</string>
+    <string name="intent_extra_text">GameBar का परफ़ॉर्मेंस लॉग: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">लॉग खोजें</string>
+    <string name="hint_search_apps">ऐप्लिकेशन खोजें</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">सेटिंग और प्रीसेट</string>
+    <string name="preset_category_summary">डिज़ाइन, ऐप्लिकेशन की सेटिंग और प्रीसेट मैनेज करें</string>
+    <string name="preset_save_current">मौजूदा सेटिंग सेव करें</string>
+    <string name="preset_save_current_summary">सेटिंग दोबारा इस्तेमाल करने के लिए प्रीसेट बनाता है</string>
+    <string name="preset_import">प्रीसेट इंपोर्ट करें</string>
+    <string name="preset_import_summary">पहले एक्सपोर्ट किए गए प्रीसेट को सेव किए गए प्रीसेट की सूची में जोड़ता है</string>
+    <string name="preset_reset_default">सेटिंग रीसेट करें</string>
+    <string name="preset_reset_default_summary">पैनल की मेट्रिक, डिज़ाइन और जेस्चर की डिफ़ॉल्ट सेटिंग बहाल करता है</string>
+    <string name="preset_saved_presets">सेव किए गए प्रीसेट</string>
+    <string name="preset_no_presets">अभी कोई प्रीसेट सेव नहीं है</string>
+    <string name="preset_no_presets_desc">प्रीसेट बनाने के लिए मौजूदा सेटिंग सेव करें</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">प्रीसेट सेव करें</string>
+    <string name="dialog_title_rename_preset">प्रीसेट का नाम बदलें</string>
+    <string name="dialog_title_delete_preset">प्रीसेट मिटाएं?</string>
+    <string name="dialog_title_preset_options">प्रीसेट के विकल्प</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">प्रीसेट का नाम डालें</string>
+    <string name="dialog_message_delete_preset">इस कार्रवाई को पहले जैसा नहीं किया जा सकता.\n\n%s</string>
+    <string name="dialog_message_load_preset">मौजूदा सेटिंग की जगह यह प्रीसेट लागू करें?</string>
+    <string name="dialog_message_reset_default">पैनल की मौजूदा सेटिंग बदल जाएंगी.\n\nसेव किए गए प्रीसेट बने रहेंगे.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">लागू करें</string>
+    <string name="preset_action_export">एक्सपोर्ट करें</string>
+    <string name="preset_action_rename">नाम बदलें</string>
+    <string name="preset_action_delete">मिटाएं</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">प्रीसेट सेव हो गया: %s</string>
+    <string name="toast_preset_loaded">प्रीसेट लागू हो गया: %s</string>
+    <string name="toast_preset_deleted">प्रीसेट मिटा दिया गया</string>
+    <string name="toast_preset_renamed">प्रीसेट का नाम बदल गया</string>
+    <string name="toast_preset_exported">प्रीसेट %s में एक्सपोर्ट हो गया</string>
+    <string name="toast_preset_imported">प्रीसेट इंपोर्ट हो गया</string>
+    <string name="toast_preset_save_failed">प्रीसेट सेव नहीं हुआ</string>
+    <string name="toast_preset_load_failed">प्रीसेट लागू नहीं हुआ</string>
+    <string name="toast_preset_delete_failed">प्रीसेट नहीं मिटाया जा सका</string>
+    <string name="toast_preset_export_failed">प्रीसेट एक्सपोर्ट नहीं हुआ</string>
+    <string name="toast_preset_import_failed">प्रीसेट इंपोर्ट नहीं हुआ</string>
+    <string name="toast_preset_name_empty">प्रीसेट का नाम डालें</string>
+    <string name="toast_preset_reset_success">डिफ़ॉल्ट सेटिंग बहाल हो गईं</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">प्रीसेट का नाम</string>
+    <string name="preset_created">बनाने की तारीख: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">प्रीसेट का शॉर्टकट बदलें?</string>
+    <string name="warning_longpress_change_message">अब पैनल को दबाकर रखने पर दूसरी कार्रवाई होगी.\n\nइसके बाद भी प्रीसेट दो तरीकों से लागू किए जा सकते हैं:\n• GameBar के प्रीसेट टैब से\n• पैनल पर किसी दूसरे जेस्चर से\n\nशॉर्टकट बदलें?</string>
+    <string name="warning_longpress_checkbox">फिर से न दिखाएं</string>
+    <string name="warning_proceed">बदलें</string>
+    <string name="warning_cancel">रद्द करें</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">ऐप्लिकेशन ड्रॉअर में आइकॉन</string>
+    <string name="fps_record_title">FPS रिकॉर्डिंग</string>
+    <string name="fps_record_summary">हर सेशन के चार्ट और आंकड़े दिखाता है</string>
+    <string name="fps_record_empty">कोई सेशन रिकॉर्ड नहीं किया गया</string>
+    <string name="fps_record_stats_title">सेशन की खास जानकारी</string>
+
+    <string name="gamebar_configure_per_app_gamebar">चुने गए ऐप्लिकेशन के लिए GameBar</string>
+    <string name="gamebar_basic_current_fps_only">बुनियादी (सिर्फ़ मौजूदा FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">बेहतर (मौजूदा FPS और सबसे कम 1% और 0.1% सैंपल का औसत)</string>
+    <string name="gamebar_new_api_default">Android API (डिफ़ॉल्ट)</string>
+    <string name="gamebar_legacy_sysfs">सीधे रीडिंग लेना (पुराना तरीका)</string>
+    <string name="gamebar_every_500ms">हर 500 ms में</string>
+    <string name="gamebar_every_second">हर सेकंड</string>
+    <string name="gamebar_every_2_seconds">हर 2 सेकंड में</string>
+    <string name="gamebar_every_5_seconds">हर 5 सेकंड में</string>
+    <string name="gamebar_full">पूरा</string>
+    <string name="gamebar_minimal">कॉम्पैक्ट</string>
+    <string name="gamebar_side_by_side">साथ-साथ</string>
+    <string name="gamebar_stacked">एक के नीचे एक</string>
+    <string name="gamebar_no_action">कोई कार्रवाई नहीं</string>
+    <string name="gamebar_start_stop_fps_logging">FPS रिकॉर्डिंग शुरू या बंद करें</string>
+    <string name="gamebar_length_adjustment_mode">पैनल की चौड़ाई बदलें</string>
+    <string name="gamebar_toggle_full_minimal_format">पूरे और कॉम्पैक्ट फ़ॉर्मैट के बीच स्विच करें</string>
+    <string name="gamebar_open_gamebar_settings">GameBar की सेटिंग खोलें</string>
+    <string name="gamebar_take_screenshot">स्क्रीनशॉट लें</string>
+    <string name="gamebar_start_stop_screen_record">स्क्रीन रिकॉर्डिंग शुरू या बंद करें</string>
+    <string name="gamebar_load_preset_quick">प्रीसेट लागू करें</string>
+    <string name="gamebar_0_5_seconds">0.5 से॰</string>
+    <string name="gamebar_1_second">1 से॰</string>
+    <string name="gamebar_2_seconds">2 से॰</string>
+    <string name="gamebar_3_seconds">3 से॰</string>
+    <string name="gamebar_overlay_features">पैनल की मेट्रिक</string>
+    <string name="gamebar_customization">पसंद के मुताबिक बनाएं</string>
+    <string name="gamebar_overlay_features_and_fps_method">तय करें कि कौनसी मेट्रिक दिखें और FPS कैसे मापा जाए</string>
+    <string name="gamebar_customization_summary">रंग, मेट्रिक का लेआउट और जेस्चर शॉर्टकट बदलें</string>
+    <string name="gamebar_main_switch">मुख्य स्विच</string>
+    <string name="gamebar_enable_gamebar_overlay">परफ़ॉर्मेंस पैनल</string>
+    <string name="gamebar_features">मेट्रिक</string>
+    <string name="gamebar_stats_methods">FPS, इस्तेमाल और तापमान</string>
+    <string name="gamebar_ui_style">डिज़ाइन</string>
+    <string name="gamebar_customizations">रंग, फ़ॉन्ट और जेस्चर</string>
+    <string name="gamebar_records">रिकॉर्डिंग</string>
+    <string name="gamebar_fps_tracking_logs">रिकॉर्ड किए गए सेशन</string>
+    <string name="gamebar_settings">सेटिंग</string>
+    <string name="gamebar_app_configs">ऐप्लिकेशन और प्रीसेट</string>
+    <string name="gamebar_fps_overlay">FPS काउंटर</string>
+    <string name="gamebar_show_current_fps">बताता है कि ऐप्लिकेशन हर सेकंड कितने फ़्रेम दिखाता है</string>
+    <string name="gamebar_fps_display_mode">काउंटर की जानकारी</string>
+    <string name="gamebar_select_fps_method">FPS मापने का तरीका</string>
+    <string name="gamebar_estimated_frame_interval">फ़्रेम के बीच अनुमानित समय</string>
+    <string name="gamebar_frame_interval_summary">हर FPS सैंपल से एक फ़्रेम का समय मिलीसेकंड में निकालता है</string>
+    <string name="gamebar_device_temperature">डिवाइस का तापमान</string>
+    <string name="gamebar_show_device_temperature">बैटरी के तापमान सेंसर का इस्तेमाल करता है</string>
+    <string name="gamebar_cpu_usage">CPU का इस्तेमाल</string>
+    <string name="gamebar_show_current_cpu_usage">बताता है कि प्रोसेसिंग क्षमता का कितना प्रतिशत इस्तेमाल हो रहा है</string>
+    <string name="gamebar_cpu_clock_speeds">CPU की फ़्रीक्वेंसी</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">हर कोर की फ़्रीक्वेंसी MHz में दिखाता है</string>
+    <string name="gamebar_cpu_temperature">CPU का तापमान</string>
+    <string name="gamebar_show_cpu_temperature">प्रोसेसर के सेंसर की रीडिंग °C में दिखाता है</string>
+    <string name="gamebar_ram_usage">RAM का इस्तेमाल</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">पूरे डिवाइस पर इस्तेमाल हो रही मेमोरी MB में दिखाता है</string>
+    <string name="gamebar_ram_frequency">RAM की फ़्रीक्वेंसी</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">मेमोरी बस की फ़्रीक्वेंसी MHz या GHz में दिखाता है</string>
+    <string name="gamebar_ram_temperature">RAM का तापमान</string>
+    <string name="gamebar_show_current_ram_temperature">मेमोरी सेंसर की रीडिंग °C में दिखाता है</string>
+    <string name="gamebar_gpu_usage">GPU का इस्तेमाल</string>
+    <string name="gamebar_show_gpu_usage_percentage">बताता है कि ग्राफ़िक्स क्षमता का कितना प्रतिशत इस्तेमाल हो रहा है</string>
+    <string name="gamebar_gpu_clock_speed">GPU की फ़्रीक्वेंसी</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">ग्राफ़िक्स प्रोसेसर की फ़्रीक्वेंसी MHz में दिखाता है</string>
+    <string name="gamebar_gpu_temperature">GPU का तापमान</string>
+    <string name="gamebar_show_current_gpu_temperature">ग्राफ़िक्स प्रोसेसर के सेंसर की रीडिंग °C में दिखाता है</string>
+    <string name="gamebar_text_size">टेक्स्ट का साइज़</string>
+    <string name="gamebar_background_transparency">बैकग्राउंड की ओपैसिटी</string>
+    <string name="gamebar_overlay_background_color">बैकग्राउंड का रंग</string>
+    <string name="gamebar_overlay_corner_radius">कोनों की गोलाई</string>
+    <string name="gamebar_overlay_padding">किनारों से दूरी</string>
+    <string name="gamebar_item_spacing">मेट्रिक के बीच की जगह</string>
+    <string name="gamebar_overlay_length">पैनल की चौड़ाई</string>
+    <string name="gamebar_update_interval">अपडेट का अंतराल</string>
+    <string name="gamebar_stat_title_color">लेबल का रंग</string>
+    <string name="gamebar_stat_value_color">वैल्यू का रंग</string>
+    <string name="gamebar_overlay_font_style">पैनल का फ़ॉन्ट</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">चुनने से पहले हर फ़ॉन्ट की झलक दिखाता है</string>
+    <string name="gamebar_overlay_format">पैनल का फ़ॉर्मैट</string>
+    <string name="gamebar_split_config">मेट्रिक का लेआउट</string>
+    <string name="gamebar_split_mode">ओरिएंटेशन</string>
+    <string name="gamebar_overlay_gesture_controls">पैनल के जेस्चर</string>
+    <string name="gamebar_enable_single_tap">एक बार टैप करना</string>
+    <string name="gamebar_tap_once_to_perform_an_action">पैनल पर एक बार टैप करने से चुना गया शॉर्टकट चलता है</string>
+    <string name="gamebar_single_tap_function">एक बार टैप करने पर कार्रवाई</string>
+    <string name="gamebar_enable_double_tap">दो बार टैप करना</string>
+    <string name="gamebar_double_tap_to_perform_an_action">पैनल पर दो बार टैप करने से चुना गया शॉर्टकट चलता है</string>
+    <string name="gamebar_double_tap_function">दो बार टैप करने पर कार्रवाई</string>
+    <string name="gamebar_enable_long_press">दबाकर रखना</string>
+    <string name="gamebar_long_press_to_perform_an_action">नीचे तय समय के बाद शॉर्टकट चलता है</string>
+    <string name="gamebar_long_press_function">दबाकर रखने पर कार्रवाई</string>
+    <string name="gamebar_long_press_duration">दबाकर रखने का समय</string>
+    <string name="gamebar_floating_recording_control">फ़्लोटिंग रिकॉर्डिंग बटन</string>
+    <string name="gamebar_recording_control_summary">पैनल छिपा होने पर भी FPS रिकॉर्ड करता है. बटन को खींचकर दूसरी जगह ले जाएं</string>
+    <string name="gamebar_theme_and_appearance">ऐप्लिकेशन का डिज़ाइन</string>
+    <string name="gamebar_amoled_black_theme">AMOLED ब्लैक थीम</string>
+    <string name="gamebar_amoled_theme_summary">GameBar के पेज और कार्ड का बैकग्राउंड काला रखती है</string>
+    <string name="gamebar_per_app_gamebar">हर ऐप्लिकेशन के लिए GameBar</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">अपने-आप पैनल दिखाना</string>
+    <string name="gamebar_auto_enable_summary">मुख्य स्विच बंद होने पर भी चुने गए ऐप्लिकेशन में पैनल दिखाता है</string>
+    <string name="gamebar_configure_apps">ऐप्लिकेशन चुनें</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">तय करें कि किन ऐप्लिकेशन में पैनल अपने-आप दिखे</string>
+    <string name="gamebar_launcher_icon">GameBar का आइकॉन</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">ऐप्लिकेशन ड्रॉअर से GameBar खोलने की सुविधा देता है</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">प्रीसेट लागू करें, उसका नाम बदलें, उसे एक्सपोर्ट करें या मिटाएं</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">गेम खेलते समय या दूसरे ऐप्लिकेशन इस्तेमाल करते समय डिवाइस की परफ़ॉर्मेंस रीयल टाइम में देखें</string>
+    <string name="gamebar_about_author">डेवलपर: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">समस्या की शिकायत करें</string>
+    <string name="gamebar_support">सहायता</string>
+    <string name="gamebar_guide">गाइड</string>
+    <string name="gamebar_log_started">%1$s के लिए रिकॉर्डिंग शुरू हुई</string>
+    <string name="gamebar_log_ended">%1$s के लिए रिकॉर्डिंग बंद हुई</string>
+    <string name="gamebar_recording_save_failed">रिकॉर्डिंग सेव नहीं हुई. डेटा सुरक्षित है. कुछ जगह खाली करके रिकॉर्डिंग दोबारा बंद करने की कोशिश करें.</string>
+    <string name="gamebar_select_overlay_font">पैनल का फ़ॉन्ट चुनें</string>
+    <string name="gamebar_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="gamebar_font_changed_to">फ़ॉन्ट बदलकर %1$s कर दिया गया</string>
+    <string name="gamebar_could_not_generate_graphics">इमेज नहीं बनाई जा सकी</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS रिकॉर्डिंग: %1$s</string>
+    <string name="gamebar_share_fps_graphics">सेशन की इमेज शेयर करें</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">बैटरी का तापमान (°C)</string>
+    <string name="gamebar_battery_temp">बैटरी तापमान</string>
+    <string name="gamebar_estimated_frame_interval_ms">फ़्रेम के बीच अनुमानित समय (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU का इस्तेमाल (%)</string>
+    <string name="gamebar_total">कुल</string>
+    <string name="gamebar_cpu_freq_mhz">CPU की फ़्रीक्वेंसी (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU का तापमान (°C)</string>
+    <string name="gamebar_temp">तापमान</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU की फ़्रीक्वेंसी (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">इस्तेमाल (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU का तापमान (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM का इस्तेमाल (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM की फ़्रीक्वेंसी (MHz)</string>
+    <string name="gamebar_ram_freq">RAM फ़्रीक्वेंसी</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM का तापमान (°C)</string>
+    <string name="gamebar_ram_temp">RAM तापमान</string>
+    <string name="gamebar_power_w">पावर (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">चार्ज (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">बैटरी का लेवल (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">चार्ज (%)</string>
+    <string name="gamebar_fps_metrics">FPS के आंकड़े</string>
+    <string name="gamebar_avg_fps">औसत FPS</string>
+    <string name="gamebar_min_fps">सबसे कम FPS</string>
+    <string name="gamebar_max_fps">सबसे ज़्यादा FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">सबसे कम FPS वाले 1% सैंपल का औसत</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">सबसे कम FPS वाले 0.1% सैंपल का औसत</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">सबसे कम FPS वाले 5% सैंपल का औसत</string>
+    <string name="gamebar_fps_variance">FPS का प्रसरण</string>
+    <string name="gamebar_fps_std_deviation">FPS का मानक विचलन</string>
+    <string name="gamebar_smoothness">स्मूदनेस</string>
+    <string name="gamebar_frame_interval_section">फ़्रेम के बीच अनुमानित समय (ms)</string>
+    <string name="gamebar_avg_sample_interval">औसत अंतराल</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">सबसे लंबे 1% अंतरालों का औसत</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">सबसे लंबे 0.1% अंतरालों का औसत</string>
+    <string name="gamebar_sample_interval_variance">अंतराल का प्रसरण</string>
+    <string name="gamebar_sample_interval_std_deviation">अंतराल का मानक विचलन</string>
+    <string name="gamebar_cpu_metrics">CPU के आंकड़े</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">CPU का कुल इस्तेमाल (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU का तापमान (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">बैटरी का तापमान (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU के आंकड़े</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU का इस्तेमाल (%)</string>
+    <string name="gamebar_samples_at_session_peak">सेशन की सबसे ज़्यादा फ़्रीक्वेंसी वाले सैंपल</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU का तापमान (°C)</string>
+    <string name="gamebar_ram_memory_metrics">मेमोरी के आंकड़े</string>
+    <string name="gamebar_power_metrics">ऊर्जा का इस्तेमाल</string>
+    <string name="gamebar_total_power_consumption">खर्च हुई ऊर्जा</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">बैटरी के लेवल में गिरावट (%)</string>
+    <string name="gamebar_average_power_consumption">औसत पावर</string>
+    <string name="gamebar_battery_drain_rate">हर घंटे बैटरी की खपत</string>
+    <string name="gamebar_res">रिज़ॉल्यूशन: %1$s</string>
+    <string name="gamebar_max">अधिकतम</string>
+    <string name="gamebar_min">न्यूनतम</string>
+    <string name="gamebar_average">औसत</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">सबसे कम 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">सबसे कम 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">सबसे कम 5%</string>
+    <string name="gamebar_temperature">तापमान</string>
+    <string name="gamebar_power_watt">पावर (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">अधिकतम: %1$s</string>
+    <string name="gamebar_chart_min_value">न्यूनतम: %1$s</string>
+    <string name="gamebar_chart_avg_value">औसत: %1$s</string>
+    <string name="gamebar_frame_time">अनुमानित अंतराल</string>
+    <string name="gamebar_frequency_mhz">फ़्रीक्वेंसी (MHz)</string>
+    <string name="gamebar_frequency">फ़्रीक्वेंसी</string>
+    <string name="gamebar_power">पावर</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">ग्रुप %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">अधिकतम %1$s / न्यूनतम %2$s / औसत %3$s</string>
+    <string name="gamebar_per_cluster_metrics">CPU कोर के हर ग्रुप के आंकड़े</string>
+    <string name="gamebar_little">ग्रुप 1</string>
+    <string name="gamebar_mid">ग्रुप 2</string>
+    <string name="gamebar_big">ग्रुप 3</string>
+    <string name="gamebar_cluster_number">ग्रुप %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (औसत और दर्ज अधिकतम मान)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">रिकॉर्डिंग शुरू करने से पहले गेम खोलें</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">पिछली रिकॉर्डिंग सेव होने तक इंतज़ार करें</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">ऐप्लिकेशन से बाहर निकलने पर रिकॉर्डिंग बंद हो गई</string>
+    <string name="gamebar_quick_load_preset">प्रीसेट लागू करें</string>
+    <string name="gamebar_close">✕ बंद करें</string>
+    <string name="gamebar_created">बनाने की तारीख: %1$s</string>
+    <string name="gamebar_loaded">प्रीसेट लागू हो गया: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">कोई प्रीसेट सेव नहीं है\n\nGameBar की सेटिंग में\nप्रीसेट बनाएं</string>
+    <string name="gamebar_search_sessions">सेशन खोजें</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"औसत पावर: %1$s   अवधि: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">औसत FPS</string>
+    <string name="gamebar_recording_unreadable">रिकॉर्डिंग का विश्लेषण नहीं हो सका. फ़ाइल पढ़ी नहीं जा सकती या उसमें FPS का मान्य डेटा नहीं है.</string>
+    <string name="gamebar_back_to_recordings">रिकॉर्डिंग पर वापस जाएं</string>
+    <string name="gamebar_session_csv_saved">सेशन की CSV फ़ाइल सेव हो गई</string>
+    <string name="gamebar_failed_to_save_csv">CSV फ़ाइल सेव नहीं हुई</string>
+    <string name="gamebar_share_options">शेयर करने के विकल्प</string>
+    <string name="gamebar_share_session_log_csv">रिकॉर्डिंग शेयर करें (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">चार्ट शेयर करें (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">आंकड़े शेयर करें (PNG)</string>
+    <string name="gamebar_save_options">सेव करने के विकल्प</string>
+    <string name="gamebar_save_as_csv">CSV के तौर पर सेव करें</string>
+    <string name="gamebar_save_graphics_charts_png">चार्ट सेव करें (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">इमेज डाउनलोड फ़ोल्डर में सेव हो गई</string>
+    <string name="gamebar_failed_to_save_graphics">इमेज सेव नहीं हुई</string>
+    <string name="gamebar_save_graphics_stats_png">आंकड़े सेव करें (PNG)</string>
+    <string name="gamebar_description">सेशन की जानकारी</string>
+    <string name="gamebar_charts">चार्ट</string>
+    <string name="gamebar_detailed_stats">विस्तृत आंकड़े</string>
+    <string name="gamebar_app_ram_usage_mb">ऐप्लिकेशन में RAM का इस्तेमाल (MB)</string>
+    <string name="gamebar_app_ram">ऐप्लिकेशन की RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS का मानक विचलन</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (औसत और दर्ज अधिकतम फ़्रीक्वेंसी)</string>
+    <string name="gamebar_no_data">कोई डेटा नहीं</string>
+    <string name="gamebar_cluster_core_range">ग्रुप %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">सेशन का लॉग नहीं पढ़ा जा सका</string>
+    <string name="gamebar_session_log_share_subject">सेशन का FPS लॉग</string>
+    <string name="gamebar_session_log_share_text">सेशन का FPS लॉग: %1$s</string>
+    <string name="gamebar_share_session_log">सेशन का लॉग शेयर करें</string>
+    <string name="gamebar_failed_to_share_session_log">सेशन का लॉग शेयर नहीं हुआ</string>
+    <string name="gamebar_length_edit_mode_enabled">चौड़ाई बदलने के लिए दाईं या बाईं ओर खींचें</string>
+    <string name="gamebar_length_edit_mode_disabled">चौड़ाई बदलने का मोड बंद है</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">पैनल की चौड़ाई: %1$s dp (बदली जा रही है)</string>
+    <string name="gamebar_collecting">डेटा इकट्ठा हो रहा है…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">सबसे कम 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">सबसे कम 0.1%%: %1$s</string>
+    <string name="gamebar_est_interval">अनु. अंतराल</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU तापमान</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU फ़्रीक्वेंसी</string>
+    <string name="gamebar_gpu_temp">GPU तापमान</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU फ़्रीक्वेंसी "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS के आंकड़े "</string>
+    <string name="gamebar_gamebar_preset">GameBar प्रीसेट: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">होम</string>
+    <string name="gamebar_gestures_tab">जेस्चर</string>
+    <string name="gamebar_navigate_back">वापस जाएं</string>
+    <string name="gamebar_nav_fps_record">रिकॉर्डिंग</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (डिफ़ॉल्ट)"</string>
+    <string name="gamebar_reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="gamebar_search_fonts">फ़ॉन्ट खोजें</string>
+    <string name="gamebar_font_name">फ़ॉन्ट का नाम</string>
+    <string name="gamebar_fps_low_insufficient_samples">सबसे कम FPS का औसत निकालने के लिए 1%% के लिए %1$d और 0.1%% के लिए %2$d मान्य सैंपल चाहिए. इस रिकॉर्डिंग में %3$d हैं. जिन रीडिंग के लिए डेटा नहीं मिला उन्हें नहीं गिना जाता.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">मूल रंग</string>
+    <string name="new_color">नया रंग</string>
+    <string name="reset_picker_color">मूल रंग बहाल करें</string>
+    <string name="color_field">सैचुरेशन और चमक</string>
+    <string name="color_field_hint">शेड चुनने के लिए खींचें. नीचे रंग बदलें.</string>
+    <string name="color_field_value">सैचुरेशन %1$d%%, चमक %2$d%%</string>
+    <string name="fine_tune_color">रंग में बारीकी से बदलाव करें</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">लाल</string>
+    <string name="green_channel">हरा</string>
+    <string name="blue_channel">नीला</string>
+    <string name="alpha_channel">ओपैसिटी</string>
+    <string name="hex_color">हेक्स कलर कोड</string>
+    <string name="hex_invalid">मान्य हेक्स कलर कोड डालें, जैसे 6750A4.</string>
+    <string name="hex_invalid_alpha">RGB के लिए 6 या ARGB के लिए 8 हेक्स अंक डालें, जैसे 806750A4.</string>
+    <string name="hue">ह्यू</string>
+    <string name="saturation">सैचुरेशन</string>
+    <string name="brightness">चमक</string>
+    <string name="pick_wallpaper">वॉलपेपर से चुनें</string>
+    <string name="pick_image">इमेज इंपोर्ट करें</string>
+    <string name="use_color">इस रंग का इस्तेमाल करें</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">रंग चुनने के लिए इमेज पर टैप करें.</string>
+    <string name="wallpaper_image_unavailable">वॉलपेपर उपलब्ध नहीं है</string>
+    <string name="image_load_failed">इमेज लोड नहीं हुई</string>
+    <string name="wallpaper_extracted_colors">वॉलपेपर के रंग</string>
+    <string name="picker_swatch_color">रंग %1$s</string>
+    <string name="show_color_presets">पहले से तय रंग दिखाएं</string>
+    <string name="hide_color_presets">पहले से तय रंग छिपाएं</string>
+    <string name="color_presets_shades">शेड</string>
+    <string name="adjust_color">रंग बदलें</string>
+    <string name="image_palette">इमेज से रंग चुनें</string>
+    <string name="default_color">डिफ़ॉल्ट सेटिंग का इस्तेमाल करें</string>
+</resources>

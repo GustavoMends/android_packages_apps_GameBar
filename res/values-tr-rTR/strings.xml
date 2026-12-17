@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Kutu ekle</string>
+    <string name="tile_added">Kutu eklendi</string>
+    <string name="tile_not_added">Kutu eklenmedi</string>
+    <string name="tile_already_added">Kutu zaten eklendi</string>
+    <string name="tile_on">Açık</string>
+    <string name="tile_off">Kapalı</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">FPS, sıcaklık ve kaynak kullanımını diğer uygulamaların üzerinde gösterir</string>
+    <string name="overlay_permission_required">GameBar’ın diğer uygulamaların üzerinde görünmesine izin verin</string>
+    <string name="overlay_permission_granted">GameBar artık diğer uygulamaların üzerinde görünebilir</string>
+    <string name="overlay_permission_denied">GameBar’ın diğer uygulamaların üzerinde görünmesi için izin gerekiyor</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Performans panelini göster veya gizle</string>
+    <string name="game_bar_user_guide">Kullanım kılavuzu</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Profiller</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Panel biçimi: %s</string>
+    <string name="toast_auto_logging_enabled">Bu uygulamanın günlükleri otomatik kaydedilir</string>
+    <string name="toast_manual_logging_stopped">Manuel günlük kaydedildi</string>
+    <string name="toast_capture_stopped">Veri toplama durduruldu ve veriler dışa aktarıldı</string>
+    <string name="toast_capture_started">Veri toplama başladı</string>
+    <string name="toast_screenshot_taken">Ekran görüntüsü alındı</string>
+    <string name="toast_screenshot_failed">Ekran görüntüsü alınamadı</string>
+    <string name="toast_screen_recorder_unavailable">Ekran kaydedici kullanılamıyor</string>
+    <string name="toast_screen_recording_started">Ekran kaydı başladı</string>
+    <string name="toast_screen_recording_stopped">Ekran kaydı durduruldu</string>
+    <string name="toast_screen_recording_failed">Ekran kaydı başlatılamadı veya durdurulamadı</string>
+    <string name="toast_manual_logging_started">Manuel kayıt başladı: %s</string>
+    <string name="toast_manual_logging_started_pkg">Manuel kayıt başladı: %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Günlük izleme başlatılamadı: %s</string>
+    <string name="toast_no_manual_logs">Manuel günlük bulunamadı</string>
+    <string name="toast_failed_analyze_log">Günlük analiz edilemedi</string>
+    <string name="toast_file_location">Dosya konumu: %s</string>
+    <string name="toast_file_saved_at">Dosyanın kaydedildiği yer: %s</string>
+    <string name="toast_log_deleted">Günlük silindi</string>
+    <string name="toast_log_delete_failed">Günlük silinemedi</string>
+    <string name="toast_error_deleting_file">Dosya silinemedi: %s</string>
+    <string name="toast_error_loading_apps">Uygulamalar yüklenemedi: %s</string>
+    <string name="toast_error_loading_logs">Günlükler yüklenemedi: %s</string>
+    <string name="toast_saved_file">Kaydedildi: %s</string>
+    <string name="toast_failed_save">Kaydedilemedi: %s</string>
+    <string name="toast_error_generic">Hata: %s</string>
+    <string name="toast_graphics_ready">Resim paylaşılmaya hazır</string>
+    <string name="toast_failed_share">Paylaşılamadı: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Manuel günlükler</string>
+    <string name="dialog_title_analyzing_log">Günlük analiz ediliyor…</string>
+    <string name="dialog_title_delete_log">Günlük silinsin mi?</string>
+    <string name="dialog_title_session_analytics">📊 Oturum analizi</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Oturum verileri işleniyor</string>
+    <string name="dialog_message_delete_log">Bu işlem geri alınamaz.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Kapat</string>
+    <string name="button_delete">Sil</string>
+    <string name="button_cancel">İptal</string>
+    <string name="button_actions">⋮ İşlemler</string>
+    <string name="button_capturing">Veriler toplanıyor…</string>
+    <string name="button_start_capture">Veri toplamayı başlat</string>
+    <string name="button_enable_per_app">Uygulama bazında kaydı aç</string>
+    <string name="button_no_apps_enabled">Hiçbir uygulama seçilmedi</string>
+    <string name="button_per_app_active">Uygulama bazında kayıt açık</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Günlüğü paylaş</string>
+    <string name="chooser_share_graphics">Grafikleri paylaş</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar performans günlüğü</string>
+    <string name="intent_extra_text">GameBar performans günlüğü: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Günlüklerde ara</string>
+    <string name="hint_search_apps">Uygulama ara</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Ayarlar ve profiller</string>
+    <string name="preset_category_summary">Görünümü, uygulama ayarlarını ve profilleri yönetin</string>
+    <string name="preset_save_current">Mevcut ayarları kaydet</string>
+    <string name="preset_save_current_summary">Bu ayarları tekrar kullanabilmeniz için profil oluşturur</string>
+    <string name="preset_import">Profil içe aktar</string>
+    <string name="preset_import_summary">Dışa aktardığınız profili kayıtlı profillere ekler</string>
+    <string name="preset_reset_default">Ayarları sıfırla</string>
+    <string name="preset_reset_default_summary">Panelin varsayılan göstergelerini, görünümünü ve hareketlerini geri yükler</string>
+    <string name="preset_saved_presets">Kayıtlı profiller</string>
+    <string name="preset_no_presets">Kayıtlı profil yok</string>
+    <string name="preset_no_presets_desc">Profil oluşturmak için mevcut ayarları kaydedin</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Profili kaydet</string>
+    <string name="dialog_title_rename_preset">Profili yeniden adlandır</string>
+    <string name="dialog_title_delete_preset">Profil silinsin mi?</string>
+    <string name="dialog_title_preset_options">Profil seçenekleri</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Profile bir ad verin</string>
+    <string name="dialog_message_delete_preset">Bu işlem geri alınamaz.\n\n%s</string>
+    <string name="dialog_message_load_preset">Mevcut ayarlar bu profilin ayarlarıyla değiştirilsin mi?</string>
+    <string name="dialog_message_reset_default">Mevcut panel ayarları değiştirilecek.\n\nKayıtlı profiller korunacak.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Uygula</string>
+    <string name="preset_action_export">Dışa aktar</string>
+    <string name="preset_action_rename">Yeniden adlandır</string>
+    <string name="preset_action_delete">Sil</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Profil kaydedildi: %s</string>
+    <string name="toast_preset_loaded">Profil uygulandı: %s</string>
+    <string name="toast_preset_deleted">Profil silindi</string>
+    <string name="toast_preset_renamed">Profilin adı değiştirildi</string>
+    <string name="toast_preset_exported">Profilin dışa aktarıldığı yer: %s</string>
+    <string name="toast_preset_imported">Profil içe aktarıldı</string>
+    <string name="toast_preset_save_failed">Profil kaydedilemedi</string>
+    <string name="toast_preset_load_failed">Profil uygulanamadı</string>
+    <string name="toast_preset_delete_failed">Profil silinemedi</string>
+    <string name="toast_preset_export_failed">Profil dışa aktarılamadı</string>
+    <string name="toast_preset_import_failed">Profil içe aktarılamadı</string>
+    <string name="toast_preset_name_empty">Profile bir ad verin</string>
+    <string name="toast_preset_reset_success">Varsayılan ayarlar geri yüklendi</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Profil adı</string>
+    <string name="preset_created">Oluşturulma tarihi: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Profil kısayolu değiştirilsin mi?</string>
+    <string name="warning_longpress_change_message">Panele dokunup basılı tuttuğunuzda farklı bir işlem yapılacak.\n\nProfilleri yine iki şekilde uygulayabilirsiniz:\n• GameBar’daki Profiller sekmesinden\n• Panelde başka bir hareketle\n\nKısayol değiştirilsin mi?</string>
+    <string name="warning_longpress_checkbox">Bir daha gösterme</string>
+    <string name="warning_proceed">Değiştir</string>
+    <string name="warning_cancel">İptal</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Uygulama çekmecesi simgesi</string>
+    <string name="fps_record_title">FPS kayıtları</string>
+    <string name="fps_record_summary">Her oturumun grafiklerini ve istatistiklerini gösterir</string>
+    <string name="fps_record_empty">Kayıtlı oturum yok</string>
+    <string name="fps_record_stats_title">Oturum özeti</string>
+
+    <string name="gamebar_configure_per_app_gamebar">Seçili uygulamalarda GameBar</string>
+    <string name="gamebar_basic_current_fps_only">Temel (yalnızca anlık FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Gelişmiş (anlık FPS ve en düşük %1 ile %0,1)</string>
+    <string name="gamebar_new_api_default">Android API’si (varsayılan)</string>
+    <string name="gamebar_legacy_sysfs">Doğrudan okuma (eski yöntem)</string>
+    <string name="gamebar_every_500ms">500 ms arayla</string>
+    <string name="gamebar_every_second">Her saniye</string>
+    <string name="gamebar_every_2_seconds">2 saniyede bir</string>
+    <string name="gamebar_every_5_seconds">5 saniyede bir</string>
+    <string name="gamebar_full">Tam</string>
+    <string name="gamebar_minimal">Kompakt</string>
+    <string name="gamebar_side_by_side">Yan yana</string>
+    <string name="gamebar_stacked">Dikey</string>
+    <string name="gamebar_no_action">İşlem yok</string>
+    <string name="gamebar_start_stop_fps_logging">FPS kaydını başlat veya durdur</string>
+    <string name="gamebar_length_adjustment_mode">Panel genişliğini ayarla</string>
+    <string name="gamebar_toggle_full_minimal_format">Tam ve kompakt görünüm arasında geçiş yap</string>
+    <string name="gamebar_open_gamebar_settings">GameBar ayarlarını aç</string>
+    <string name="gamebar_take_screenshot">Ekran görüntüsü al</string>
+    <string name="gamebar_start_stop_screen_record">Ekran kaydını başlat veya durdur</string>
+    <string name="gamebar_load_preset_quick">Profili uygula</string>
+    <string name="gamebar_0_5_seconds">0,5 sn</string>
+    <string name="gamebar_1_second">1 sn</string>
+    <string name="gamebar_2_seconds">2 sn</string>
+    <string name="gamebar_3_seconds">3 sn</string>
+    <string name="gamebar_overlay_features">Panel göstergeleri</string>
+    <string name="gamebar_customization">Özelleştirme</string>
+    <string name="gamebar_overlay_features_and_fps_method">Görünecek değerleri ve FPS ölçüm yöntemini belirler</string>
+    <string name="gamebar_customization_summary">Renkleri, gösterge düzenini ve hareket kısayollarını ayarlayın</string>
+    <string name="gamebar_main_switch">Ana anahtar</string>
+    <string name="gamebar_enable_gamebar_overlay">Performans paneli</string>
+    <string name="gamebar_features">Ölçümler</string>
+    <string name="gamebar_stats_methods">FPS, kullanım ve sıcaklık</string>
+    <string name="gamebar_ui_style">Görünüm</string>
+    <string name="gamebar_customizations">Renkler, yazı tipleri ve hareketler</string>
+    <string name="gamebar_records">Kayıtlar</string>
+    <string name="gamebar_fps_tracking_logs">Kayıtlı oturumlar</string>
+    <string name="gamebar_settings">Ayarlar</string>
+    <string name="gamebar_app_configs">Uygulamalar ve profiller</string>
+    <string name="gamebar_fps_overlay">FPS sayacı</string>
+    <string name="gamebar_show_current_fps">Uygulamanın saniyede kaç kare gösterdiğini belirtir</string>
+    <string name="gamebar_fps_display_mode">Sayaç ayrıntıları</string>
+    <string name="gamebar_select_fps_method">FPS ölçüm yöntemi</string>
+    <string name="gamebar_estimated_frame_interval">Tahmini kare aralığı</string>
+    <string name="gamebar_frame_interval_summary">Her FPS örneğinden kare başına düşen milisaniyeyi hesaplar</string>
+    <string name="gamebar_device_temperature">Cihaz sıcaklığı</string>
+    <string name="gamebar_show_device_temperature">Pil sıcaklığı sensörünü kullanır</string>
+    <string name="gamebar_cpu_usage">CPU kullanımı</string>
+    <string name="gamebar_show_current_cpu_usage">İşlem gücünün yüzde kaçının kullanıldığını gösterir</string>
+    <string name="gamebar_cpu_clock_speeds">CPU frekansı</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Her çekirdeğin frekansını MHz cinsinden gösterir</string>
+    <string name="gamebar_cpu_temperature">CPU sıcaklığı</string>
+    <string name="gamebar_show_cpu_temperature">İşlemci sensörünün ölçtüğü değeri °C cinsinden gösterir</string>
+    <string name="gamebar_ram_usage">RAM kullanımı</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Cihazdaki toplam bellek kullanımını MB cinsinden gösterir</string>
+    <string name="gamebar_ram_frequency">RAM frekansı</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Bellek veri yolu frekansını MHz veya GHz cinsinden gösterir</string>
+    <string name="gamebar_ram_temperature">RAM sıcaklığı</string>
+    <string name="gamebar_show_current_ram_temperature">Bellek sensörünün ölçtüğü değeri °C cinsinden gösterir</string>
+    <string name="gamebar_gpu_usage">GPU kullanımı</string>
+    <string name="gamebar_show_gpu_usage_percentage">Grafik işlem gücünün yüzde kaçının kullanıldığını gösterir</string>
+    <string name="gamebar_gpu_clock_speed">GPU frekansı</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Grafik işlemci frekansını MHz cinsinden gösterir</string>
+    <string name="gamebar_gpu_temperature">GPU sıcaklığı</string>
+    <string name="gamebar_show_current_gpu_temperature">Grafik işlemci sensörünün ölçtüğü değeri °C cinsinden gösterir</string>
+    <string name="gamebar_text_size">Metin boyutu</string>
+    <string name="gamebar_background_transparency">Arka plan opaklığı</string>
+    <string name="gamebar_overlay_background_color">Arka plan rengi</string>
+    <string name="gamebar_overlay_corner_radius">Köşe yuvarlaklığı</string>
+    <string name="gamebar_overlay_padding">Kenar boşluğu</string>
+    <string name="gamebar_item_spacing">Göstergeler arası boşluk</string>
+    <string name="gamebar_overlay_length">Panel genişliği</string>
+    <string name="gamebar_update_interval">Güncelleme aralığı</string>
+    <string name="gamebar_stat_title_color">Etiket rengi</string>
+    <string name="gamebar_stat_value_color">Değer rengi</string>
+    <string name="gamebar_overlay_font_style">Panel yazı tipi</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Seçmeden önce her yazı tipini önizlemenizi sağlar</string>
+    <string name="gamebar_overlay_format">Panel biçimi</string>
+    <string name="gamebar_split_config">Gösterge düzeni</string>
+    <string name="gamebar_split_mode">Yön</string>
+    <string name="gamebar_overlay_gesture_controls">Panel hareketleri</string>
+    <string name="gamebar_enable_single_tap">Tek dokunma</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Panele bir kez dokunduğunuzda kısayolu çalıştırır</string>
+    <string name="gamebar_single_tap_function">Tek dokunma işlemi</string>
+    <string name="gamebar_enable_double_tap">Çift dokunma</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Panele iki kez dokunduğunuzda kısayolu çalıştırır</string>
+    <string name="gamebar_double_tap_function">Çift dokunma işlemi</string>
+    <string name="gamebar_enable_long_press">Dokunup basılı tutma</string>
+    <string name="gamebar_long_press_to_perform_an_action">Aşağıda ayarlanan sürenin sonunda kısayolu çalıştırır</string>
+    <string name="gamebar_long_press_function">Basılı tutma işlemi</string>
+    <string name="gamebar_long_press_duration">Basılı tutma süresi</string>
+    <string name="gamebar_floating_recording_control">Kayan kayıt düğmesi</string>
+    <string name="gamebar_recording_control_summary">Panel gizliyken FPS kaydı yapar. Düğmeyi taşımak için sürükleyin</string>
+    <string name="gamebar_theme_and_appearance">Uygulama görünümü</string>
+    <string name="gamebar_amoled_black_theme">AMOLED siyah tema</string>
+    <string name="gamebar_amoled_theme_summary">GameBar sayfalarında ve kartlarında siyah arka plan kullanır</string>
+    <string name="gamebar_per_app_gamebar">Uygulamaya göre GameBar</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Otomatik panel</string>
+    <string name="gamebar_auto_enable_summary">Ana anahtar kapalı olsa bile seçili uygulamalarda paneli gösterir</string>
+    <string name="gamebar_configure_apps">Uygulamaları seç</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Panelin otomatik açılacağı uygulamaları belirler</string>
+    <string name="gamebar_launcher_icon">GameBar simgesi</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">GameBar’ı uygulama çekmecesinden açmanızı sağlar</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Profilleri uygulayabilir, yeniden adlandırabilir, dışa aktarabilir veya silebilirsiniz</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Oyun oynarken veya diğer uygulamaları kullanırken cihaz performansını anlık takip edin</string>
+    <string name="gamebar_about_author">Geliştiren: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Sorun bildir</string>
+    <string name="gamebar_support">Destek</string>
+    <string name="gamebar_guide">Kılavuz</string>
+    <string name="gamebar_log_started">%1$s için kayıt başladı</string>
+    <string name="gamebar_log_ended">%1$s için kayıt durduruldu</string>
+    <string name="gamebar_recording_save_failed">Kayıt dosyası oluşturulamadı. Veriler korundu. Yer açıp kaydı durdurmayı tekrar deneyin.</string>
+    <string name="gamebar_select_overlay_font">Panel yazı tipini seç</string>
+    <string name="gamebar_system_default">Sistem varsayılanı</string>
+    <string name="gamebar_font_changed_to">Yeni yazı tipi: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Resim oluşturulamadı</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS kaydı: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Oturum resmini paylaş</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Pil sıcaklığı (°C)</string>
+    <string name="gamebar_battery_temp">Pil sıc.</string>
+    <string name="gamebar_estimated_frame_interval_ms">Tahmini kare aralığı (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU kullanımı (%)</string>
+    <string name="gamebar_total">Toplam</string>
+    <string name="gamebar_cpu_freq_mhz">CPU frekansı (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU sıcaklığı (°C)</string>
+    <string name="gamebar_temp">Sıc.</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU frekansı (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Kullanım (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU sıcaklığı (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM kullanımı (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM frekansı (MHz)</string>
+    <string name="gamebar_ram_freq">RAM frek.</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM sıcaklığı (°C)</string>
+    <string name="gamebar_ram_temp">RAM sıc.</string>
+    <string name="gamebar_power_w">Güç (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Şarj (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Pil seviyesi (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Şarj (%)</string>
+    <string name="gamebar_fps_metrics">FPS ölçümleri</string>
+    <string name="gamebar_avg_fps">Ortalama FPS</string>
+    <string name="gamebar_min_fps">En düşük FPS</string>
+    <string name="gamebar_max_fps">En yüksek FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">En düşük %1’lik FPS örneklerinin ortalaması</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">En düşük %0,1’lik FPS örneklerinin ortalaması</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">En düşük %5’lik FPS örneklerinin ortalaması</string>
+    <string name="gamebar_fps_variance">FPS varyansı</string>
+    <string name="gamebar_fps_std_deviation">FPS standart sapması</string>
+    <string name="gamebar_smoothness">Akıcılık</string>
+    <string name="gamebar_frame_interval_section">Tahmini kare aralığı (ms)</string>
+    <string name="gamebar_avg_sample_interval">Ortalama aralık</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">En uzun %1’lik aralıkların ortalaması</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">En uzun %0,1’lik aralıkların ortalaması</string>
+    <string name="gamebar_sample_interval_variance">Aralık varyansı</string>
+    <string name="gamebar_sample_interval_std_deviation">Aralıkların standart sapması</string>
+    <string name="gamebar_cpu_metrics">CPU ölçümleri</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Toplam CPU kullanımı (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU sıcaklığı (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Pil sıcaklığı (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU ölçümleri</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU kullanımı (%)</string>
+    <string name="gamebar_samples_at_session_peak">Oturumun en yüksek frekansındaki örnekler</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU sıcaklığı (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Bellek ölçümleri</string>
+    <string name="gamebar_power_metrics">Enerji kullanımı</string>
+    <string name="gamebar_total_power_consumption">Tüketilen enerji</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Pil seviyesindeki düşüş (%)</string>
+    <string name="gamebar_average_power_consumption">Ortalama güç</string>
+    <string name="gamebar_battery_drain_rate">Saatlik pil tüketimi</string>
+    <string name="gamebar_res">Çözünürlük: %1$s</string>
+    <string name="gamebar_max">Maks.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Ort.</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">En düşük %1</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">En düşük %0,1</string>
+    <string name="gamebar_5_percent_low" formatted="false">En düşük %5</string>
+    <string name="gamebar_temperature">Sıcaklık</string>
+    <string name="gamebar_power_watt">Güç (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Maks.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Ort.: %1$s</string>
+    <string name="gamebar_frame_time">Tahmini aralık</string>
+    <string name="gamebar_frequency_mhz">Frekans (MHz)</string>
+    <string name="gamebar_frequency">Frekans</string>
+    <string name="gamebar_power">Güç</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Grup %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Maks. %1$s / Min. %2$s / Ort. %3$s</string>
+    <string name="gamebar_per_cluster_metrics">CPU çekirdek gruplarına göre ölçümler</string>
+    <string name="gamebar_little">Grup 1</string>
+    <string name="gamebar_mid">Grup 2</string>
+    <string name="gamebar_big">Grup 3</string>
+    <string name="gamebar_cluster_number">Grup %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (ortalama ve ölçülen zirve)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Kaydı başlatmadan önce oyunu açın</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Önceki kaydın kaydedilmesini bekleyin</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Uygulamadan çıkınca kayıt durduruldu</string>
+    <string name="gamebar_quick_load_preset">Profili uygula</string>
+    <string name="gamebar_close">✕ Kapat</string>
+    <string name="gamebar_created">Oluşturulma tarihi: %1$s</string>
+    <string name="gamebar_loaded">Profil uygulandı: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Kayıtlı profil yok\n\nGameBar ayarlarından\nprofil oluşturun</string>
+    <string name="gamebar_search_sessions">Oturum ara</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Ortalama güç: %1$s   Süre: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Ortalama FPS</string>
+    <string name="gamebar_recording_unreadable">Kayıt analiz edilemedi. Dosya okunamıyor veya geçerli FPS verisi içermiyor.</string>
+    <string name="gamebar_back_to_recordings">Kayıtlara dön</string>
+    <string name="gamebar_session_csv_saved">Oturum CSV olarak kaydedildi</string>
+    <string name="gamebar_failed_to_save_csv">CSV dosyası kaydedilemedi</string>
+    <string name="gamebar_share_options">Paylaşım seçenekleri</string>
+    <string name="gamebar_share_session_log_csv">Kaydı paylaş (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Grafikleri paylaş (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">İstatistikleri paylaş (PNG)</string>
+    <string name="gamebar_save_options">Kaydetme seçenekleri</string>
+    <string name="gamebar_save_as_csv">CSV olarak kaydet</string>
+    <string name="gamebar_save_graphics_charts_png">Grafikleri kaydet (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Resim İndirilenler’e kaydedildi</string>
+    <string name="gamebar_failed_to_save_graphics">Resim kaydedilemedi</string>
+    <string name="gamebar_save_graphics_stats_png">İstatistikleri kaydet (PNG)</string>
+    <string name="gamebar_description">Oturum açıklaması</string>
+    <string name="gamebar_charts">Grafikler</string>
+    <string name="gamebar_detailed_stats">Ayrıntılı istatistikler</string>
+    <string name="gamebar_app_ram_usage_mb">Uygulamanın RAM kullanımı (MB)</string>
+    <string name="gamebar_app_ram">Uygulama RAM’i</string>
+    <string name="gamebar_fps_standard_deviation">FPS standart sapması</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (ortalama ve ölçülen en yüksek frekans)</string>
+    <string name="gamebar_no_data">Veri yok</string>
+    <string name="gamebar_cluster_core_range">Grup %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Oturum günlüğü okunamadı</string>
+    <string name="gamebar_session_log_share_subject">Oturum FPS günlüğü</string>
+    <string name="gamebar_session_log_share_text">Oturum FPS günlüğü: %1$s</string>
+    <string name="gamebar_share_session_log">Oturum günlüğünü paylaş</string>
+    <string name="gamebar_failed_to_share_session_log">Oturum günlüğü paylaşılamadı</string>
+    <string name="gamebar_length_edit_mode_enabled">Genişliği ayarlamak için yana sürükleyin</string>
+    <string name="gamebar_length_edit_mode_disabled">Genişlik ayarı kapalı</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Panel genişliği: %1$s dp (ayarlanıyor)</string>
+    <string name="gamebar_collecting">Veri toplanıyor…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">En düşük %%1: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">En düşük %%0,1: %1$s</string>
+    <string name="gamebar_est_interval">Tahmini aralık</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU sıc.</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU frek.</string>
+    <string name="gamebar_gpu_temp">GPU sıc.</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU frek. "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS verileri "</string>
+    <string name="gamebar_gamebar_preset">GameBar profili: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Ana sayfa</string>
+    <string name="gamebar_gestures_tab">Hareketler</string>
+    <string name="gamebar_navigate_back">Geri</string>
+    <string name="gamebar_nav_fps_record">Kayıtlar</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (varsayılan)"</string>
+    <string name="gamebar_reset_to_default">Varsayılana sıfırla</string>
+    <string name="gamebar_search_fonts">Yazı tipi ara</string>
+    <string name="gamebar_font_name">Yazı tipi adı</string>
+    <string name="gamebar_fps_low_insufficient_samples">En düşük FPS ortalaması için %%1’de %1$d, %%0,1’de %2$d geçerli örnek gerekir. Bu kayıtta %3$d örnek var. Eksik ölçümler sayılmaz.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">İlk renk</string>
+    <string name="new_color">Yeni renk</string>
+    <string name="reset_picker_color">İlk renge dön</string>
+    <string name="color_field">Doygunluk ve parlaklık</string>
+    <string name="color_field_hint">Bir ton seçmek için sürükleyin. Aşağıdan ana rengi değiştirin.</string>
+    <string name="color_field_value">Doygunluk %%%1$d, parlaklık %%%2$d</string>
+    <string name="fine_tune_color">İnce renk ayarı</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Kırmızı</string>
+    <string name="green_channel">Yeşil</string>
+    <string name="blue_channel">Mavi</string>
+    <string name="alpha_channel">Opaklık</string>
+    <string name="hex_color">Onaltılık renk kodu</string>
+    <string name="hex_invalid">6750A4 gibi geçerli bir onaltılık renk kodu girin.</string>
+    <string name="hex_invalid_alpha">RGB için 6, ARGB için 8 onaltılık basamak girin. Örnek: 806750A4.</string>
+    <string name="hue">Renk tonu</string>
+    <string name="saturation">Doygunluk</string>
+    <string name="brightness">Parlaklık</string>
+    <string name="pick_wallpaper">Duvar kâğıdından seç</string>
+    <string name="pick_image">Resim içe aktar</string>
+    <string name="use_color">Rengi kullan</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Renk almak için resme dokunun.</string>
+    <string name="wallpaper_image_unavailable">Duvar kâğıdı kullanılamıyor</string>
+    <string name="image_load_failed">Resim yüklenemedi</string>
+    <string name="wallpaper_extracted_colors">Duvar kâğıdı renkleri</string>
+    <string name="picker_swatch_color">Renk %1$s</string>
+    <string name="show_color_presets">Hazır renkleri göster</string>
+    <string name="hide_color_presets">Hazır renkleri gizle</string>
+    <string name="color_presets_shades">Açık ve koyu tonlar</string>
+    <string name="adjust_color">Rengi ayarla</string>
+    <string name="image_palette">Resimden renk al</string>
+    <string name="default_color">Varsayılanı kullan</string>
+</resources>

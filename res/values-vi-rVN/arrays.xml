@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>API Android (mặc định)</item>
+        <item>Đọc trực tiếp (cách cũ)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Cơ bản (chỉ FPS hiện tại)</item>
+        <item>Nâng cao (FPS hiện tại, 1% và 0,1% thấp nhất)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Mỗi 500 ms</item>
+        <item>Mỗi giây</item>
+        <item>Mỗi 2 giây</item>
+        <item>Mỗi 5 giây</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Trên cùng bên trái</item>
+        <item>Trên cùng ở giữa</item>
+        <item>Trên cùng bên phải</item>
+        <item>Dưới cùng bên trái</item>
+        <item>Dưới cùng ở giữa</item>
+        <item>Dưới cùng bên phải</item>
+        <item>Di chuyển tự do</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Đầy đủ</item>
+        <item>Thu gọn</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Cạnh nhau</item>
+        <item>Chiều dọc</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Không làm gì</item>
+        <item>Chuyển giữa dạng đầy đủ và thu gọn</item>
+        <item>Bắt đầu hoặc dừng ghi FPS</item>
+        <item>Mở cài đặt GameBar</item>
+        <item>Chụp ảnh màn hình</item>
+        <item>Bắt đầu hoặc dừng ghi màn hình</item>
+        <item>Áp dụng cấu hình</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 giây</item>
+        <item>1 giây</item>
+        <item>2 giây</item>
+        <item>3 giây</item>
+    </string-array>
+</resources>

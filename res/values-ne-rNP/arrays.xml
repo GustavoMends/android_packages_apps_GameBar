@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (डिफल्ट)</item>
+        <item>प्रत्यक्ष रिडिङ (पुरानो तरिका)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>आधारभूत (हालको FPS मात्र)</item>
+        <item>विस्तृत (हालको FPS र सबैभन्दा कम 1% र 0.1% को औसत)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>हरेक 500 ms मा</item>
+        <item>हरेक सेकेन्ड</item>
+        <item>हरेक 2 सेकेन्डमा</item>
+        <item>हरेक 5 सेकेन्डमा</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>माथि बायाँ</item>
+        <item>माथि बीचमा</item>
+        <item>माथि दायाँ</item>
+        <item>तल बायाँ</item>
+        <item>तल बीचमा</item>
+        <item>तल दायाँ</item>
+        <item>जहाँ पनि सार्नुहोस्</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>पूरा</item>
+        <item>छोटो</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>सँगसँगै</item>
+        <item>ठाडो</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>कुनै कार्य नगर्ने</item>
+        <item>पूरा र छोटो ढाँचाबीच स्विच गर्नुहोस्</item>
+        <item>FPS रेकर्डिङ सुरु गर्नुहोस् वा रोक्नुहोस्</item>
+        <item>GameBar का सेटिङहरू खोल्नुहोस्</item>
+        <item>स्क्रिनसट लिनुहोस्</item>
+        <item>स्क्रिन रेकर्डिङ सुरु गर्नुहोस् वा रोक्नुहोस्</item>
+        <item>प्रिसेट लागू गर्नुहोस्</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 से.</item>
+        <item>1 से.</item>
+        <item>2 से.</item>
+        <item>3 से.</item>
+    </string-array>
+</resources>

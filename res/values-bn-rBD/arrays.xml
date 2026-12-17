@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (ডিফল্ট)</item>
+        <item>সরাসরি রিডিং (পুরনো পদ্ধতি)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>সাধারণ (শুধু বর্তমান FPS)</item>
+        <item>বিস্তারিত (বর্তমান FPS এবং সর্বনিম্ন 1% ও 0.1% নমুনার গড়)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>প্রতি 500 ms-এ</item>
+        <item>প্রতি সেকেন্ডে</item>
+        <item>প্রতি 2 সেকেন্ডে</item>
+        <item>প্রতি 5 সেকেন্ডে</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>উপরে বাঁদিকে</item>
+        <item>উপরে মাঝখানে</item>
+        <item>উপরে ডানদিকে</item>
+        <item>নিচে বাঁদিকে</item>
+        <item>নিচে মাঝখানে</item>
+        <item>নিচে ডানদিকে</item>
+        <item>যেকোনও জায়গায় সরান</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>সম্পূর্ণ</item>
+        <item>সংক্ষিপ্ত</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>পাশাপাশি</item>
+        <item>উপর-নিচে</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>কোনও অ্যাকশন নয়</item>
+        <item>সম্পূর্ণ ও সংক্ষিপ্ত ফর্ম্যাটের মধ্যে পরিবর্তন করুন</item>
+        <item>FPS রেকর্ডিং শুরু বা বন্ধ করুন</item>
+        <item>GameBar সেটিংস খুলুন</item>
+        <item>স্ক্রিনশট নিন</item>
+        <item>স্ক্রিন রেকর্ডিং শুরু বা বন্ধ করুন</item>
+        <item>প্রিসেট প্রয়োগ করুন</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 সে.</item>
+        <item>1 সে.</item>
+        <item>2 সে.</item>
+        <item>3 সে.</item>
+    </string-array>
+</resources>

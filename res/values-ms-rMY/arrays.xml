@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>API Android (lalai)</item>
+        <item>Bacaan langsung (kaedah lama)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Asas (FPS semasa sahaja)</item>
+        <item>Lanjutan (FPS semasa serta 1% dan 0.1% terendah)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>Setiap 500 ms</item>
+        <item>Setiap saat</item>
+        <item>Setiap 2 saat</item>
+        <item>Setiap 5 saat</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Kiri atas</item>
+        <item>Tengah atas</item>
+        <item>Kanan atas</item>
+        <item>Kiri bawah</item>
+        <item>Tengah bawah</item>
+        <item>Kanan bawah</item>
+        <item>Alihkan dengan bebas</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Penuh</item>
+        <item>Ringkas</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Sebelah-menyebelah</item>
+        <item>Menegak</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>Tiada tindakan</item>
+        <item>Tukar antara format penuh dengan ringkas</item>
+        <item>Mulakan atau hentikan rakaman FPS</item>
+        <item>Buka tetapan GameBar</item>
+        <item>Ambil tangkapan skrin</item>
+        <item>Mulakan atau hentikan rakaman skrin</item>
+        <item>Gunakan pratetap</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 s</item>
+        <item>1 s</item>
+        <item>2 s</item>
+        <item>3 s</item>
+    </string-array>
+</resources>

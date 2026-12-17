@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API (డిఫాల్ట్)</item>
+        <item>నేరుగా చదవడం (పాత పద్ధతి)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>ప్రాథమికం (ప్రస్తుత FPS మాత్రమే)</item>
+        <item>అధునాతనం (ప్రస్తుత FPS, అత్యల్ప 1% మరియు 0.1% శాంపిళ్ల సగటు)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>ప్రతి 500 msకు</item>
+        <item>ప్రతి సెకనుకు</item>
+        <item>ప్రతి 2 సెకన్లకు</item>
+        <item>ప్రతి 5 సెకన్లకు</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>ఎగువ ఎడమవైపు</item>
+        <item>పైన మధ్యలో</item>
+        <item>ఎగువ కుడివైపు</item>
+        <item>దిగువ ఎడమవైపు</item>
+        <item>కింద మధ్యలో</item>
+        <item>దిగువ కుడివైపు</item>
+        <item>ఎక్కడికైనా తరలించండి</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>పూర్తి</item>
+        <item>కాంపాక్ట్</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>పక్కపక్కన</item>
+        <item>నిలువుగా</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>చర్య లేదు</item>
+        <item>పూర్తి, కాంపాక్ట్ ఫార్మాట్‌ల మధ్య మారండి</item>
+        <item>FPS రికార్డింగ్‌ను ప్రారంభించండి లేదా ఆపండి</item>
+        <item>GameBar సెట్టింగ్‌లు తెరవండి</item>
+        <item>స్క్రీన్‌షాట్‌ను తీయండి</item>
+        <item>స్క్రీన్ రికార్డింగ్‌ను ప్రారంభించండి లేదా ఆపండి</item>
+        <item>ప్రీసెట్‌ను వర్తింపజేయండి</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5 సె.</item>
+        <item>1 సె.</item>
+        <item>2 సె.</item>
+        <item>3 సె.</item>
+    </string-array>
+</resources>

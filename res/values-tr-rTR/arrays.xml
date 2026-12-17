@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API’si (varsayılan)</item>
+        <item>Doğrudan okuma (eski yöntem)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>Temel (yalnızca anlık FPS)</item>
+        <item>Gelişmiş (anlık FPS ve en düşük %1 ile %0,1)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>500 ms arayla</item>
+        <item>Her saniye</item>
+        <item>2 saniyede bir</item>
+        <item>5 saniyede bir</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>Sol üst</item>
+        <item>Üst orta</item>
+        <item>Sağ üst</item>
+        <item>Sol alt</item>
+        <item>Alt orta</item>
+        <item>Sağ alt</item>
+        <item>Serbestçe taşı</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>Tam</item>
+        <item>Kompakt</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>Yan yana</item>
+        <item>Dikey</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>İşlem yok</item>
+        <item>Tam ve kompakt görünüm arasında geçiş yap</item>
+        <item>FPS kaydını başlat veya durdur</item>
+        <item>GameBar ayarlarını aç</item>
+        <item>Ekran görüntüsü al</item>
+        <item>Ekran kaydını başlat veya durdur</item>
+        <item>Profili uygula</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0,5 sn</item>
+        <item>1 sn</item>
+        <item>2 sn</item>
+        <item>3 sn</item>
+    </string-array>
+</resources>

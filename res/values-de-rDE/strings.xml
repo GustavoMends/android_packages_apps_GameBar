@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Kachel hinzufügen</string>
+    <string name="tile_added">Kachel hinzugefügt</string>
+    <string name="tile_not_added">Kachel nicht hinzugefügt</string>
+    <string name="tile_already_added">Kachel bereits hinzugefügt</string>
+    <string name="tile_on">An</string>
+    <string name="tile_off">Aus</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Zeigt FPS, Temperaturen und Auslastung über anderen Apps an</string>
+    <string name="overlay_permission_required">Erlaube GameBar, über anderen Apps zu erscheinen</string>
+    <string name="overlay_permission_granted">GameBar kann jetzt über anderen Apps erscheinen</string>
+    <string name="overlay_permission_denied">GameBar benötigt die Berechtigung, über anderen Apps zu erscheinen</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Leistungsanzeige ein- oder ausblenden</string>
+    <string name="game_bar_user_guide">Anleitung</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Profile</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Anzeigeformat: %s</string>
+    <string name="toast_auto_logging_enabled">Protokolle für diese App werden automatisch gespeichert</string>
+    <string name="toast_manual_logging_stopped">Manuelles Protokoll gespeichert</string>
+    <string name="toast_capture_stopped">Erfassung beendet und Daten exportiert</string>
+    <string name="toast_capture_started">Erfassung gestartet</string>
+    <string name="toast_screenshot_taken">Screenshot erstellt</string>
+    <string name="toast_screenshot_failed">Screenshot fehlgeschlagen</string>
+    <string name="toast_screen_recorder_unavailable">Bildschirmaufnahme nicht verfügbar</string>
+    <string name="toast_screen_recording_started">Bildschirmaufnahme gestartet</string>
+    <string name="toast_screen_recording_stopped">Bildschirmaufnahme beendet</string>
+    <string name="toast_screen_recording_failed">Bildschirmaufnahme konnte nicht gestartet oder beendet werden</string>
+    <string name="toast_manual_logging_started">Manuelle Protokollierung gestartet: %s</string>
+    <string name="toast_manual_logging_started_pkg">Manuelle Protokollierung gestartet: %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Fehler beim Start der Protokollüberwachung: %s</string>
+    <string name="toast_no_manual_logs">Keine manuellen Protokolle</string>
+    <string name="toast_failed_analyze_log">Protokoll konnte nicht ausgewertet werden</string>
+    <string name="toast_file_location">Dateipfad: %s</string>
+    <string name="toast_file_saved_at">Datei gespeichert unter %s</string>
+    <string name="toast_log_deleted">Protokoll gelöscht</string>
+    <string name="toast_log_delete_failed">Protokoll konnte nicht gelöscht werden</string>
+    <string name="toast_error_deleting_file">Fehler beim Löschen der Datei: %s</string>
+    <string name="toast_error_loading_apps">Fehler beim Laden der Apps: %s</string>
+    <string name="toast_error_loading_logs">Fehler beim Laden der Protokolle: %s</string>
+    <string name="toast_saved_file">Gespeichert: %s</string>
+    <string name="toast_failed_save">Speichern fehlgeschlagen: %s</string>
+    <string name="toast_error_generic">Fehler: %s</string>
+    <string name="toast_graphics_ready">Bild kann jetzt geteilt werden</string>
+    <string name="toast_failed_share">Teilen fehlgeschlagen: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Manuelle Protokolle</string>
+    <string name="dialog_title_analyzing_log">Protokoll wird ausgewertet…</string>
+    <string name="dialog_title_delete_log">Protokoll löschen?</string>
+    <string name="dialog_title_session_analytics">📊 Sitzungsanalyse</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Sitzungsdaten werden verarbeitet</string>
+    <string name="dialog_message_delete_log">Das lässt sich nicht rückgängig machen.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Schließen</string>
+    <string name="button_delete">Löschen</string>
+    <string name="button_cancel">Abbrechen</string>
+    <string name="button_actions">⋮ Aktionen</string>
+    <string name="button_capturing">Daten werden erfasst…</string>
+    <string name="button_start_capture">Erfassung starten</string>
+    <string name="button_enable_per_app">Protokolle pro App aktivieren</string>
+    <string name="button_no_apps_enabled">Keine Apps ausgewählt</string>
+    <string name="button_per_app_active">Protokollierung pro App aktiv</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Protokoll teilen</string>
+    <string name="chooser_share_graphics">Grafiken teilen</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar-Leistungsprotokoll</string>
+    <string name="intent_extra_text">GameBar-Leistungsprotokoll: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Protokolle durchsuchen</string>
+    <string name="hint_search_apps">Apps suchen</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Einstellungen und Profile</string>
+    <string name="preset_category_summary">Darstellung, App-Einstellungen und Profile verwalten</string>
+    <string name="preset_save_current">Aktuelle Einstellungen speichern</string>
+    <string name="preset_save_current_summary">Erstellt ein Profil, um diese Einstellungen später erneut zu verwenden</string>
+    <string name="preset_import">Profil importieren</string>
+    <string name="preset_import_summary">Fügt ein exportiertes Profil zu deinen gespeicherten Profilen hinzu</string>
+    <string name="preset_reset_default">Einstellungen zurücksetzen</string>
+    <string name="preset_reset_default_summary">Setzt Messwerte, Darstellung und Gesten der Anzeige zurück</string>
+    <string name="preset_saved_presets">Gespeicherte Profile</string>
+    <string name="preset_no_presets">Noch keine Profile gespeichert</string>
+    <string name="preset_no_presets_desc">Speichere deine Einstellungen als Profil</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Profil speichern</string>
+    <string name="dialog_title_rename_preset">Profil umbenennen</string>
+    <string name="dialog_title_delete_preset">Profil löschen?</string>
+    <string name="dialog_title_preset_options">Profiloptionen</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Gib einen Profilnamen ein</string>
+    <string name="dialog_message_delete_preset">Das lässt sich nicht rückgängig machen.\n\n%s</string>
+    <string name="dialog_message_load_preset">Aktuelle Einstellungen durch dieses Profil ersetzen?</string>
+    <string name="dialog_message_reset_default">Die aktuellen Anzeigeeinstellungen werden ersetzt.\n\nGespeicherte Profile bleiben erhalten.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Anwenden</string>
+    <string name="preset_action_export">Exportieren</string>
+    <string name="preset_action_rename">Umbenennen</string>
+    <string name="preset_action_delete">Löschen</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Profil gespeichert: %s</string>
+    <string name="toast_preset_loaded">Profil angewendet: %s</string>
+    <string name="toast_preset_deleted">Profil gelöscht</string>
+    <string name="toast_preset_renamed">Profil umbenannt</string>
+    <string name="toast_preset_exported">Profil exportiert nach %s</string>
+    <string name="toast_preset_imported">Profil importiert</string>
+    <string name="toast_preset_save_failed">Profil konnte nicht gespeichert werden</string>
+    <string name="toast_preset_load_failed">Profil konnte nicht angewendet werden</string>
+    <string name="toast_preset_delete_failed">Profil konnte nicht gelöscht werden</string>
+    <string name="toast_preset_export_failed">Profilexport fehlgeschlagen</string>
+    <string name="toast_preset_import_failed">Profilimport fehlgeschlagen</string>
+    <string name="toast_preset_name_empty">Gib einen Profilnamen ein</string>
+    <string name="toast_preset_reset_success">Einstellungen zurückgesetzt</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Profilname</string>
+    <string name="preset_created">Erstellt: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Kurzbefehl für Profile ändern?</string>
+    <string name="warning_longpress_change_message">Wenn du die Anzeige gedrückt hältst, wird eine andere Aktion ausgeführt.\n\nDu kannst Profile weiterhin auf zwei Arten anwenden:\n• Über den Tab „Profile“ in GameBar\n• Mit einer anderen Geste auf der Anzeige\n\nKurzbefehl ändern?</string>
+    <string name="warning_longpress_checkbox">Nicht mehr anzeigen</string>
+    <string name="warning_proceed">Ändern</string>
+    <string name="warning_cancel">Abbrechen</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Symbol in der App-Übersicht</string>
+    <string name="fps_record_title">FPS-Aufzeichnungen</string>
+    <string name="fps_record_summary">Zeigt Diagramme und Statistiken zu jeder Sitzung</string>
+    <string name="fps_record_empty">Keine Sitzungen aufgezeichnet</string>
+    <string name="fps_record_stats_title">Sitzungsübersicht</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar für ausgewählte Apps</string>
+    <string name="gamebar_basic_current_fps_only">Einfach (nur aktuelle FPS)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Erweitert (aktuelle FPS und niedrigste 1 % und 0,1 %)</string>
+    <string name="gamebar_new_api_default">Android-API (Standard)</string>
+    <string name="gamebar_legacy_sysfs">Direktes Auslesen (alte Methode)</string>
+    <string name="gamebar_every_500ms">Alle 500 ms</string>
+    <string name="gamebar_every_second">Jede Sekunde</string>
+    <string name="gamebar_every_2_seconds">Alle 2 Sekunden</string>
+    <string name="gamebar_every_5_seconds">Alle 5 Sekunden</string>
+    <string name="gamebar_full">Vollständig</string>
+    <string name="gamebar_minimal">Kompakt</string>
+    <string name="gamebar_side_by_side">Nebeneinander</string>
+    <string name="gamebar_stacked">Untereinander</string>
+    <string name="gamebar_no_action">Keine Aktion</string>
+    <string name="gamebar_start_stop_fps_logging">FPS-Aufzeichnung starten oder beenden</string>
+    <string name="gamebar_length_adjustment_mode">Breite der Anzeige anpassen</string>
+    <string name="gamebar_toggle_full_minimal_format">Zwischen Voll- und Kompaktansicht wechseln</string>
+    <string name="gamebar_open_gamebar_settings">GameBar-Einstellungen öffnen</string>
+    <string name="gamebar_take_screenshot">Screenshot erstellen</string>
+    <string name="gamebar_start_stop_screen_record">Bildschirmaufnahme starten oder beenden</string>
+    <string name="gamebar_load_preset_quick">Profil anwenden</string>
+    <string name="gamebar_0_5_seconds">0,5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Angezeigte Messwerte</string>
+    <string name="gamebar_customization">Anpassung</string>
+    <string name="gamebar_overlay_features_and_fps_method">Legt fest, welche Werte angezeigt und wie FPS gemessen werden</string>
+    <string name="gamebar_customization_summary">Farben, Anordnung der Werte und Gesten anpassen</string>
+    <string name="gamebar_main_switch">Hauptschalter</string>
+    <string name="gamebar_enable_gamebar_overlay">Leistungsanzeige</string>
+    <string name="gamebar_features">Messwerte</string>
+    <string name="gamebar_stats_methods">FPS, Auslastung und Temperatur</string>
+    <string name="gamebar_ui_style">Design</string>
+    <string name="gamebar_customizations">Farben, Schriften und Gesten</string>
+    <string name="gamebar_records">Aufzeichnungen</string>
+    <string name="gamebar_fps_tracking_logs">Aufgezeichnete Sitzungen</string>
+    <string name="gamebar_settings">Einstellungen</string>
+    <string name="gamebar_app_configs">Apps und Profile</string>
+    <string name="gamebar_fps_overlay">FPS-Zähler</string>
+    <string name="gamebar_show_current_fps">Zeigt die Anzahl der Bilder, die die App pro Sekunde darstellt</string>
+    <string name="gamebar_fps_display_mode">Zählerdetails</string>
+    <string name="gamebar_select_fps_method">FPS-Messmethode</string>
+    <string name="gamebar_estimated_frame_interval">Geschätzte Bilddauer</string>
+    <string name="gamebar_frame_interval_summary">Berechnet aus jeder FPS-Messung die Millisekunden pro Bild</string>
+    <string name="gamebar_device_temperature">Gerätetemperatur</string>
+    <string name="gamebar_show_device_temperature">Verwendet den Temperatursensor des Akkus</string>
+    <string name="gamebar_cpu_usage">CPU-Auslastung</string>
+    <string name="gamebar_show_current_cpu_usage">Zeigt den genutzten Anteil der Rechenleistung in Prozent</string>
+    <string name="gamebar_cpu_clock_speeds">CPU-Takt</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Zeigt die Taktfrequenz jedes Kerns in MHz</string>
+    <string name="gamebar_cpu_temperature">CPU-Temperatur</string>
+    <string name="gamebar_show_cpu_temperature">Zeigt den Messwert des Prozessorsensors in °C</string>
+    <string name="gamebar_ram_usage">RAM-Auslastung</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Zeigt den belegten Arbeitsspeicher des Geräts in MB</string>
+    <string name="gamebar_ram_frequency">RAM-Takt</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Zeigt die Frequenz des Speicherbusses in MHz oder GHz</string>
+    <string name="gamebar_ram_temperature">RAM-Temperatur</string>
+    <string name="gamebar_show_current_ram_temperature">Zeigt den Messwert des Speichersensors in °C</string>
+    <string name="gamebar_gpu_usage">GPU-Auslastung</string>
+    <string name="gamebar_show_gpu_usage_percentage">Zeigt die genutzte Grafikleistung in Prozent</string>
+    <string name="gamebar_gpu_clock_speed">GPU-Takt</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Zeigt die Taktfrequenz des Grafikprozessors in MHz</string>
+    <string name="gamebar_gpu_temperature">GPU-Temperatur</string>
+    <string name="gamebar_show_current_gpu_temperature">Zeigt den Messwert des Grafikprozessorsensors in °C</string>
+    <string name="gamebar_text_size">Textgröße</string>
+    <string name="gamebar_background_transparency">Deckkraft des Hintergrunds</string>
+    <string name="gamebar_overlay_background_color">Hintergrundfarbe</string>
+    <string name="gamebar_overlay_corner_radius">Eckenrundung</string>
+    <string name="gamebar_overlay_padding">Innenabstand</string>
+    <string name="gamebar_item_spacing">Abstand zwischen Werten</string>
+    <string name="gamebar_overlay_length">Breite der Anzeige</string>
+    <string name="gamebar_update_interval">Aktualisierungsintervall</string>
+    <string name="gamebar_stat_title_color">Beschriftungsfarbe</string>
+    <string name="gamebar_stat_value_color">Farbe der Werte</string>
+    <string name="gamebar_overlay_font_style">Schriftart der Anzeige</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Zeigt vor der Auswahl eine Vorschau jeder Schriftart</string>
+    <string name="gamebar_overlay_format">Anzeigeformat</string>
+    <string name="gamebar_split_config">Anordnung der Werte</string>
+    <string name="gamebar_split_mode">Ausrichtung</string>
+    <string name="gamebar_overlay_gesture_controls">Gesten auf der Anzeige</string>
+    <string name="gamebar_enable_single_tap">Einmal tippen</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Führt beim Tippen auf die Anzeige den Kurzbefehl aus</string>
+    <string name="gamebar_single_tap_function">Aktion beim Tippen</string>
+    <string name="gamebar_enable_double_tap">Doppeltippen</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Führt beim Doppeltippen auf die Anzeige den Kurzbefehl aus</string>
+    <string name="gamebar_double_tap_function">Aktion beim Doppeltippen</string>
+    <string name="gamebar_enable_long_press">Gedrückt halten</string>
+    <string name="gamebar_long_press_to_perform_an_action">Führt den Kurzbefehl nach der unten festgelegten Zeit aus</string>
+    <string name="gamebar_long_press_function">Aktion beim Gedrückthalten</string>
+    <string name="gamebar_long_press_duration">Dauer für Gedrückthalten</string>
+    <string name="gamebar_floating_recording_control">Schwebende Aufnahmetaste</string>
+    <string name="gamebar_recording_control_summary">Zeichnet FPS auch bei ausgeblendeter Anzeige auf. Ziehe die Taste, um sie zu verschieben</string>
+    <string name="gamebar_theme_and_appearance">App-Design</string>
+    <string name="gamebar_amoled_black_theme">Schwarzes AMOLED-Design</string>
+    <string name="gamebar_amoled_theme_summary">Verwendet schwarze Hintergründe für Seiten und Karten in GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar pro App</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Automatische Anzeige</string>
+    <string name="gamebar_auto_enable_summary">Blendet die Werte in ausgewählten Apps auch bei ausgeschaltetem Hauptschalter ein</string>
+    <string name="gamebar_configure_apps">Apps auswählen</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Legt fest, in welchen Apps die Anzeige automatisch erscheint</string>
+    <string name="gamebar_launcher_icon">GameBar-Symbol</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Ermöglicht den Start über die App-Übersicht</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Profile anwenden, umbenennen, exportieren oder löschen</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Verfolge die Geräteleistung in Echtzeit beim Spielen oder in anderen Apps</string>
+    <string name="gamebar_about_author">Entwickelt von kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Problem melden</string>
+    <string name="gamebar_support">Support</string>
+    <string name="gamebar_guide">Anleitung</string>
+    <string name="gamebar_log_started">Aufzeichnung für %1$s gestartet</string>
+    <string name="gamebar_log_ended">Aufzeichnung für %1$s beendet</string>
+    <string name="gamebar_recording_save_failed">Speichern fehlgeschlagen. Die Daten bleiben erhalten. Gib Speicherplatz frei und versuche erneut, die Aufzeichnung zu beenden.</string>
+    <string name="gamebar_select_overlay_font">Schriftart für die Anzeige auswählen</string>
+    <string name="gamebar_system_default">Systemschrift</string>
+    <string name="gamebar_font_changed_to">Neue Schriftart: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Bild konnte nicht erstellt werden</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS-Aufzeichnung: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Sitzungsbild teilen</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Akkutemperatur (°C)</string>
+    <string name="gamebar_battery_temp">Akkutemp.</string>
+    <string name="gamebar_estimated_frame_interval_ms">Geschätzte Bilddauer (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU-Auslastung (%)</string>
+    <string name="gamebar_total">Insgesamt</string>
+    <string name="gamebar_cpu_freq_mhz">CPU-Takt (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU-Temperatur (°C)</string>
+    <string name="gamebar_temp">Temp.</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU-Takt (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Auslastung (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU-Temperatur (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM-Auslastung (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM-Takt (MHz)</string>
+    <string name="gamebar_ram_freq">RAM-Takt</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM-Temperatur (°C)</string>
+    <string name="gamebar_ram_temp">RAM-Temp.</string>
+    <string name="gamebar_power_w">Leistung (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Ladung (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Akkustand (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Ladung (%)</string>
+    <string name="gamebar_fps_metrics">FPS-Messwerte</string>
+    <string name="gamebar_avg_fps">Ø FPS</string>
+    <string name="gamebar_min_fps">Min. FPS</string>
+    <string name="gamebar_max_fps">Max. FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Mittel der niedrigsten 1 % der FPS-Werte</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Mittel der niedrigsten 0,1 % der FPS-Werte</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Mittel der niedrigsten 5 % der FPS-Werte</string>
+    <string name="gamebar_fps_variance">FPS-Varianz</string>
+    <string name="gamebar_fps_std_deviation">FPS-Standardabweichung</string>
+    <string name="gamebar_smoothness">Bildfluss</string>
+    <string name="gamebar_frame_interval_section">Geschätzte Bilddauer (ms)</string>
+    <string name="gamebar_avg_sample_interval">Mittlere Bilddauer</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Mittel der längsten 1 % der Intervalle</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Mittel der längsten 0,1 % der Intervalle</string>
+    <string name="gamebar_sample_interval_variance">Varianz der Intervalle</string>
+    <string name="gamebar_sample_interval_std_deviation">Standardabweichung der Intervalle</string>
+    <string name="gamebar_cpu_metrics">CPU-Messwerte</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">CPU-Gesamtauslastung (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU-Temperatur (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Akkutemperatur (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU-Messwerte</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU-Auslastung (%)</string>
+    <string name="gamebar_samples_at_session_peak">Messungen bei höchstem Takt der Sitzung</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU-Temperatur (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Speichermesswerte</string>
+    <string name="gamebar_power_metrics">Energieverbrauch</string>
+    <string name="gamebar_total_power_consumption">Verbrauchte Energie</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Abnahme des Akkustands (%)</string>
+    <string name="gamebar_average_power_consumption">Mittlere Leistung</string>
+    <string name="gamebar_battery_drain_rate">Akkuverbrauch pro Stunde</string>
+    <string name="gamebar_res">Auflösung: %1$s</string>
+    <string name="gamebar_max">Max.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Ø</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">Niedrigste 1 %</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">Niedrigste 0,1 %</string>
+    <string name="gamebar_5_percent_low" formatted="false">Niedrigste 5 %</string>
+    <string name="gamebar_temperature">Temperatur</string>
+    <string name="gamebar_power_watt">Leistung (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Max.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Ø: %1$s</string>
+    <string name="gamebar_frame_time">Geschätzte Bilddauer</string>
+    <string name="gamebar_frequency_mhz">Frequenz (MHz)</string>
+    <string name="gamebar_frequency">Frequenz</string>
+    <string name="gamebar_power">Leistung</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Gruppe %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Max. %1$s / Min. %2$s / Ø %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Messwerte je CPU-Kerngruppe</string>
+    <string name="gamebar_little">Gruppe 1</string>
+    <string name="gamebar_mid">Gruppe 2</string>
+    <string name="gamebar_big">Gruppe 3</string>
+    <string name="gamebar_cluster_number">Gruppe %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (Mittelwert und gemessener Höchstwert)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Öffne zuerst dein Spiel und starte dann die Aufzeichnung</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Warte, bis die letzte Aufzeichnung gespeichert ist</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Aufzeichnung beim Verlassen der App beendet</string>
+    <string name="gamebar_quick_load_preset">Profil anwenden</string>
+    <string name="gamebar_close">✕ Schließen</string>
+    <string name="gamebar_created">Erstellt: %1$s</string>
+    <string name="gamebar_loaded">Profil angewendet: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Keine Profile gespeichert\n\nErstelle ein Profil in den\nGameBar-Einstellungen</string>
+    <string name="gamebar_search_sessions">Sitzungen suchen</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Mittlere Leistung: %1$s   Dauer: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Ø FPS</string>
+    <string name="gamebar_recording_unreadable">Analyse fehlgeschlagen. Die Datei ist nicht lesbar oder enthält keine gültigen FPS-Werte.</string>
+    <string name="gamebar_back_to_recordings">Zurück zu den Aufzeichnungen</string>
+    <string name="gamebar_session_csv_saved">Sitzung als CSV gespeichert</string>
+    <string name="gamebar_failed_to_save_csv">CSV-Datei konnte nicht gespeichert werden</string>
+    <string name="gamebar_share_options">Optionen zum Teilen</string>
+    <string name="gamebar_share_session_log_csv">Aufzeichnung teilen (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Diagramme teilen (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Statistiken teilen (PNG)</string>
+    <string name="gamebar_save_options">Speicheroptionen</string>
+    <string name="gamebar_save_as_csv">Als CSV speichern</string>
+    <string name="gamebar_save_graphics_charts_png">Diagramme speichern (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Bild unter „Downloads“ gespeichert</string>
+    <string name="gamebar_failed_to_save_graphics">Bild konnte nicht gespeichert werden</string>
+    <string name="gamebar_save_graphics_stats_png">Statistiken speichern (PNG)</string>
+    <string name="gamebar_description">Sitzungsbeschreibung</string>
+    <string name="gamebar_charts">Diagramme</string>
+    <string name="gamebar_detailed_stats">Detaillierte Statistiken</string>
+    <string name="gamebar_app_ram_usage_mb">RAM-Nutzung der App (MB)</string>
+    <string name="gamebar_app_ram">App-RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS-Standardabweichung</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (mittlerer und höchster gemessener Takt)</string>
+    <string name="gamebar_no_data">Keine Daten</string>
+    <string name="gamebar_cluster_core_range">Gruppe %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Sitzungsprotokoll nicht lesbar</string>
+    <string name="gamebar_session_log_share_subject">FPS-Sitzungsprotokoll</string>
+    <string name="gamebar_session_log_share_text">FPS-Sitzungsprotokoll: %1$s</string>
+    <string name="gamebar_share_session_log">Sitzungsprotokoll teilen</string>
+    <string name="gamebar_failed_to_share_session_log">Sitzungsprotokoll konnte nicht geteilt werden</string>
+    <string name="gamebar_length_edit_mode_enabled">Ziehe seitwärts, um die Breite anzupassen</string>
+    <string name="gamebar_length_edit_mode_disabled">Breitenanpassung aus</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Anzeigebreite: %1$s dp (wird angepasst)</string>
+    <string name="gamebar_collecting">Daten werden erfasst…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">Niedrigste 1 %%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">Niedrigste 0,1 %%: %1$s</string>
+    <string name="gamebar_est_interval">Bilddauer ca.</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU-Temp.</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU-Takt</string>
+    <string name="gamebar_gpu_temp">GPU-Temp.</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU-Takt "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS-Statistik "</string>
+    <string name="gamebar_gamebar_preset">GameBar-Profil: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Start</string>
+    <string name="gamebar_gestures_tab">Gesten</string>
+    <string name="gamebar_navigate_back">Zurück</string>
+    <string name="gamebar_nav_fps_record">Aufzeichnungen</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (Standard)"</string>
+    <string name="gamebar_reset_to_default">Auf Standard zurücksetzen</string>
+    <string name="gamebar_search_fonts">Schriftarten suchen</string>
+    <string name="gamebar_font_name">Name der Schriftart</string>
+    <string name="gamebar_fps_low_insufficient_samples">Für die niedrigsten 1 %% sind %1$d gültige FPS-Werte nötig, für 0,1 %% sind es %2$d. Diese Aufzeichnung enthält %3$d. Fehlende Messwerte zählen nicht.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Original</string>
+    <string name="new_color">Neue Farbe</string>
+    <string name="reset_picker_color">Original wiederherstellen</string>
+    <string name="color_field">Sättigung und Helligkeit</string>
+    <string name="color_field_hint">Ziehe den Finger über das Feld, um eine Nuance zu wählen. Den Farbton änderst du unten.</string>
+    <string name="color_field_value">Sättigung %1$d %%, Helligkeit %2$d %%</string>
+    <string name="fine_tune_color">Farbe fein abstimmen</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Rot</string>
+    <string name="green_channel">Grün</string>
+    <string name="blue_channel">Blau</string>
+    <string name="alpha_channel">Deckkraft</string>
+    <string name="hex_color">Hex-Farbwert</string>
+    <string name="hex_invalid">Gib einen gültigen Hex-Farbwert wie 6750A4 ein.</string>
+    <string name="hex_invalid_alpha">Gib 6 Hex-Ziffern für RGB oder 8 für ARGB ein, etwa 806750A4.</string>
+    <string name="hue">Farbton</string>
+    <string name="saturation">Sättigung</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="pick_wallpaper">Aus Hintergrundbild wählen</string>
+    <string name="pick_image">Bild importieren</string>
+    <string name="use_color">Farbe verwenden</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Tippe auf das Bild, um eine Farbe zu übernehmen.</string>
+    <string name="wallpaper_image_unavailable">Hintergrundbild nicht verfügbar</string>
+    <string name="image_load_failed">Bild konnte nicht geladen werden</string>
+    <string name="wallpaper_extracted_colors">Farben des Hintergrundbilds</string>
+    <string name="picker_swatch_color">Farbe %1$s</string>
+    <string name="show_color_presets">Vordefinierte Farben anzeigen</string>
+    <string name="hide_color_presets">Vordefinierte Farben ausblenden</string>
+    <string name="color_presets_shades">Abstufungen</string>
+    <string name="adjust_color">Farbe anpassen</string>
+    <string name="image_palette">Farbe aus Bild übernehmen</string>
+    <string name="default_color">Standard verwenden</string>
+</resources>

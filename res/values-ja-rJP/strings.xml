@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">タイルを追加</string>
+    <string name="tile_added">タイルを追加しました</string>
+    <string name="tile_not_added">タイルは追加されませんでした</string>
+    <string name="tile_already_added">タイルはすでに追加されています</string>
+    <string name="tile_on">オン</string>
+    <string name="tile_off">オフ</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">他のアプリの上に FPS、温度、リソース使用状況を表示します</string>
+    <string name="overlay_permission_required">他のアプリの上に GameBar を表示することを許可してください</string>
+    <string name="overlay_permission_granted">他のアプリの上に GameBar を表示できるようになりました</string>
+    <string name="overlay_permission_denied">GameBar には他のアプリの上に表示する権限が必要です</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">パフォーマンス パネルの表示と非表示を切り替えます</string>
+    <string name="game_bar_user_guide">ユーザーガイド</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">プリセット</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">パネルの表示形式: %s</string>
+    <string name="toast_auto_logging_enabled">このアプリのログは自動的に保存されます</string>
+    <string name="toast_manual_logging_stopped">手動で記録したログを保存しました</string>
+    <string name="toast_capture_stopped">データ収集を停止してエクスポートしました</string>
+    <string name="toast_capture_started">データ収集を開始しました</string>
+    <string name="toast_screenshot_taken">スクリーンショットを撮影しました</string>
+    <string name="toast_screenshot_failed">スクリーンショットを撮影できませんでした</string>
+    <string name="toast_screen_recorder_unavailable">画面録画を利用できません</string>
+    <string name="toast_screen_recording_started">画面録画を開始しました</string>
+    <string name="toast_screen_recording_stopped">画面録画を停止しました</string>
+    <string name="toast_screen_recording_failed">画面録画を開始または停止できませんでした</string>
+    <string name="toast_manual_logging_started">%s のログの手動記録を開始しました</string>
+    <string name="toast_manual_logging_started_pkg">%s のログの手動記録を開始しました</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">ログの監視を開始できませんでした: %s</string>
+    <string name="toast_no_manual_logs">手動で記録したログはありません</string>
+    <string name="toast_failed_analyze_log">ログを分析できませんでした</string>
+    <string name="toast_file_location">ファイルの場所: %s</string>
+    <string name="toast_file_saved_at">ファイルを %s に保存しました</string>
+    <string name="toast_log_deleted">ログを削除しました</string>
+    <string name="toast_log_delete_failed">ログを削除できませんでした</string>
+    <string name="toast_error_deleting_file">ファイルの削除中にエラーが発生しました: %s</string>
+    <string name="toast_error_loading_apps">アプリの読み込みエラー: %s</string>
+    <string name="toast_error_loading_logs">ログの読み込みエラー: %s</string>
+    <string name="toast_saved_file">保存しました: %s</string>
+    <string name="toast_failed_save">保存できませんでした: %s</string>
+    <string name="toast_error_generic">エラー: %s</string>
+    <string name="toast_graphics_ready">画像を共有できます</string>
+    <string name="toast_failed_share">共有できませんでした: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">手動で記録したログ</string>
+    <string name="dialog_title_analyzing_log">ログを分析しています…</string>
+    <string name="dialog_title_delete_log">ログファイルを削除しますか？</string>
+    <string name="dialog_title_session_analytics">📊 セッション分析</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">セッション データを処理しています</string>
+    <string name="dialog_message_delete_log">この操作は元に戻せません。\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">閉じる</string>
+    <string name="button_delete">削除</string>
+    <string name="button_cancel">キャンセル</string>
+    <string name="button_actions">⋮ 操作</string>
+    <string name="button_capturing">収集中…</string>
+    <string name="button_start_capture">収集を開始</string>
+    <string name="button_enable_per_app">アプリごとにログを記録</string>
+    <string name="button_no_apps_enabled">アプリが選択されていません</string>
+    <string name="button_per_app_active">アプリごとにログを記録中</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">ログファイルを共有</string>
+    <string name="chooser_share_graphics">グラフを共有</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar のパフォーマンス ログ</string>
+    <string name="intent_extra_text">GameBar のパフォーマンス ログ: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">ログを検索</string>
+    <string name="hint_search_apps">アプリを検索</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">設定とプリセット</string>
+    <string name="preset_category_summary">デザイン、アプリ別の設定、プリセットを管理します</string>
+    <string name="preset_save_current">現在の設定を保存</string>
+    <string name="preset_save_current_summary">設定を再利用できるようにプリセットを作成します</string>
+    <string name="preset_import">プリセットをインポート</string>
+    <string name="preset_import_summary">エクスポートしたプリセットを保存済みの一覧に追加します</string>
+    <string name="preset_reset_default">設定をリセット</string>
+    <string name="preset_reset_default_summary">パネルの表示項目、デザイン、ジェスチャーを初期設定に戻します</string>
+    <string name="preset_saved_presets">保存済みのプリセット</string>
+    <string name="preset_no_presets">保存済みのプリセットはありません</string>
+    <string name="preset_no_presets_desc">現在の設定を保存するとプリセットを作成できます</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">プリセットを保存</string>
+    <string name="dialog_title_rename_preset">プリセット名を変更</string>
+    <string name="dialog_title_delete_preset">プリセットを削除しますか？</string>
+    <string name="dialog_title_preset_options">プリセットのオプション</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">プリセット名を入力してください</string>
+    <string name="dialog_message_delete_preset">この操作は元に戻せません。\n\n%s</string>
+    <string name="dialog_message_load_preset">このプリセットを適用して現在の設定を置き換えますか？</string>
+    <string name="dialog_message_reset_default">パネルの現在の設定が置き換わります。\n\n保存済みのプリセットは残ります。</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">適用</string>
+    <string name="preset_action_export">エクスポート</string>
+    <string name="preset_action_rename">名前を変更</string>
+    <string name="preset_action_delete">削除</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">プリセットを保存しました: %s</string>
+    <string name="toast_preset_loaded">プリセットを適用しました: %s</string>
+    <string name="toast_preset_deleted">プリセットを削除しました</string>
+    <string name="toast_preset_renamed">プリセット名を変更しました</string>
+    <string name="toast_preset_exported">プリセットを %s にエクスポートしました</string>
+    <string name="toast_preset_imported">プリセットをインポートしました</string>
+    <string name="toast_preset_save_failed">プリセットを保存できませんでした</string>
+    <string name="toast_preset_load_failed">プリセットを適用できませんでした</string>
+    <string name="toast_preset_delete_failed">プリセットを削除できませんでした</string>
+    <string name="toast_preset_export_failed">プリセットをエクスポートできませんでした</string>
+    <string name="toast_preset_import_failed">プリセットをインポートできませんでした</string>
+    <string name="toast_preset_name_empty">プリセット名を入力してください</string>
+    <string name="toast_preset_reset_success">初期設定に戻しました</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">プリセット名</string>
+    <string name="preset_created">作成日時: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">プリセットのショートカットを変更しますか？</string>
+    <string name="warning_longpress_change_message">パネルを長押しすると別の操作が実行されるようになります。\n\n引き続き次の方法でプリセットを適用できます。\n• GameBar の [プリセット] タブから選択する\n• パネルで別のジェスチャーを使う\n\nショートカットを変更しますか？</string>
+    <string name="warning_longpress_checkbox">今後表示しない</string>
+    <string name="warning_proceed">変更</string>
+    <string name="warning_cancel">キャンセル</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">アプリ一覧のアイコン</string>
+    <string name="fps_record_title">FPS の記録</string>
+    <string name="fps_record_summary">セッションごとのグラフと統計を表示します</string>
+    <string name="fps_record_empty">記録されたセッションはありません</string>
+    <string name="fps_record_stats_title">セッションの概要</string>
+
+    <string name="gamebar_configure_per_app_gamebar">選択したアプリでの GameBar</string>
+    <string name="gamebar_basic_current_fps_only">基本（現在の FPS のみ）</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">詳細（現在の FPS と下位 1%、0.1% の平均値）</string>
+    <string name="gamebar_new_api_default">Android API（デフォルト）</string>
+    <string name="gamebar_legacy_sysfs">直接読み取り（従来の方法）</string>
+    <string name="gamebar_every_500ms">500 ms ごと</string>
+    <string name="gamebar_every_second">1 秒ごと</string>
+    <string name="gamebar_every_2_seconds">2 秒ごと</string>
+    <string name="gamebar_every_5_seconds">5 秒ごと</string>
+    <string name="gamebar_full">詳細</string>
+    <string name="gamebar_minimal">コンパクト</string>
+    <string name="gamebar_side_by_side">横並び</string>
+    <string name="gamebar_stacked">縦並び</string>
+    <string name="gamebar_no_action">操作なし</string>
+    <string name="gamebar_start_stop_fps_logging">FPS の記録を開始または停止</string>
+    <string name="gamebar_length_adjustment_mode">パネルの幅を調整</string>
+    <string name="gamebar_toggle_full_minimal_format">詳細表示とコンパクト表示を切り替え</string>
+    <string name="gamebar_open_gamebar_settings">GameBar の設定を開く</string>
+    <string name="gamebar_take_screenshot">スクリーンショットを撮る</string>
+    <string name="gamebar_start_stop_screen_record">画面録画を開始または停止</string>
+    <string name="gamebar_load_preset_quick">プリセットを適用</string>
+    <string name="gamebar_0_5_seconds">0.5秒</string>
+    <string name="gamebar_1_second">1秒</string>
+    <string name="gamebar_2_seconds">2秒</string>
+    <string name="gamebar_3_seconds">3秒</string>
+    <string name="gamebar_overlay_features">パネルの表示項目</string>
+    <string name="gamebar_customization">カスタマイズ</string>
+    <string name="gamebar_overlay_features_and_fps_method">表示する項目と FPS の測定方法を設定します</string>
+    <string name="gamebar_customization_summary">色、項目の配置、ジェスチャーの割り当てを調整します</string>
+    <string name="gamebar_main_switch">メインスイッチ</string>
+    <string name="gamebar_enable_gamebar_overlay">パフォーマンス パネル</string>
+    <string name="gamebar_features">測定項目</string>
+    <string name="gamebar_stats_methods">FPS、使用率、温度</string>
+    <string name="gamebar_ui_style">デザイン</string>
+    <string name="gamebar_customizations">色、フォント、ジェスチャー</string>
+    <string name="gamebar_records">記録</string>
+    <string name="gamebar_fps_tracking_logs">記録済みのセッション</string>
+    <string name="gamebar_settings">設定</string>
+    <string name="gamebar_app_configs">アプリとプリセット</string>
+    <string name="gamebar_fps_overlay">FPS カウンタ</string>
+    <string name="gamebar_show_current_fps">アプリが 1 秒間に表示するフレーム数を示します</string>
+    <string name="gamebar_fps_display_mode">カウンタの表示内容</string>
+    <string name="gamebar_select_fps_method">FPS の測定方法</string>
+    <string name="gamebar_estimated_frame_interval">推定フレーム間隔</string>
+    <string name="gamebar_frame_interval_summary">測定した FPS からフレームごとの所要時間をミリ秒単位で推定します</string>
+    <string name="gamebar_device_temperature">デバイスの温度</string>
+    <string name="gamebar_show_device_temperature">バッテリーの温度センサーを使用します</string>
+    <string name="gamebar_cpu_usage">CPU 使用率</string>
+    <string name="gamebar_show_current_cpu_usage">処理能力の何パーセントを使用しているかを示します</string>
+    <string name="gamebar_cpu_clock_speeds">CPU 周波数</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">各コアの動作周波数を MHz 単位で表示します</string>
+    <string name="gamebar_cpu_temperature">CPU 温度</string>
+    <string name="gamebar_show_cpu_temperature">プロセッサの温度センサーの値を °C で表示します</string>
+    <string name="gamebar_ram_usage">RAM 使用量</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">デバイス全体で使用中のメモリ量を MB 単位で表示します</string>
+    <string name="gamebar_ram_frequency">RAM 周波数</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">メモリバスの周波数を MHz または GHz 単位で表示します</string>
+    <string name="gamebar_ram_temperature">RAM 温度</string>
+    <string name="gamebar_show_current_ram_temperature">メモリの温度センサーの値を °C で表示します</string>
+    <string name="gamebar_gpu_usage">GPU 使用率</string>
+    <string name="gamebar_show_gpu_usage_percentage">グラフィック処理能力の使用率をパーセントで表示します</string>
+    <string name="gamebar_gpu_clock_speed">GPU 周波数</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">グラフィック プロセッサの動作周波数を MHz 単位で表示します</string>
+    <string name="gamebar_gpu_temperature">GPU 温度</string>
+    <string name="gamebar_show_current_gpu_temperature">グラフィック プロセッサの温度センサーの値を °C で表示します</string>
+    <string name="gamebar_text_size">文字サイズ</string>
+    <string name="gamebar_background_transparency">背景の不透明度</string>
+    <string name="gamebar_overlay_background_color">背景色</string>
+    <string name="gamebar_overlay_corner_radius">角の丸み</string>
+    <string name="gamebar_overlay_padding">内側の余白</string>
+    <string name="gamebar_item_spacing">項目の間隔</string>
+    <string name="gamebar_overlay_length">パネルの幅</string>
+    <string name="gamebar_update_interval">更新間隔</string>
+    <string name="gamebar_stat_title_color">ラベルの色</string>
+    <string name="gamebar_stat_value_color">数値の色</string>
+    <string name="gamebar_overlay_font_style">パネルのフォント</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">選択する前に各フォントをプレビューできます</string>
+    <string name="gamebar_overlay_format">パネルの表示形式</string>
+    <string name="gamebar_split_config">項目の配置</string>
+    <string name="gamebar_split_mode">向き</string>
+    <string name="gamebar_overlay_gesture_controls">パネルのジェスチャー</string>
+    <string name="gamebar_enable_single_tap">シングルタップ</string>
+    <string name="gamebar_tap_once_to_perform_an_action">パネルを 1 回タップすると選択した操作を実行します</string>
+    <string name="gamebar_single_tap_function">タップ時の操作</string>
+    <string name="gamebar_enable_double_tap">ダブルタップ</string>
+    <string name="gamebar_double_tap_to_perform_an_action">パネルを 2 回タップすると選択した操作を実行します</string>
+    <string name="gamebar_double_tap_function">ダブルタップ時の操作</string>
+    <string name="gamebar_enable_long_press">長押し</string>
+    <string name="gamebar_long_press_to_perform_an_action">下で設定した時間が経過すると操作を実行します</string>
+    <string name="gamebar_long_press_function">長押し時の操作</string>
+    <string name="gamebar_long_press_duration">長押しの時間</string>
+    <string name="gamebar_floating_recording_control">フローティング記録ボタン</string>
+    <string name="gamebar_recording_control_summary">パネルを非表示にしたまま FPS を記録できます。ボタンはドラッグして移動できます</string>
+    <string name="gamebar_theme_and_appearance">アプリのデザイン</string>
+    <string name="gamebar_amoled_black_theme">AMOLED ブラックテーマ</string>
+    <string name="gamebar_amoled_theme_summary">GameBar のページとカードの背景を黒にします</string>
+    <string name="gamebar_per_app_gamebar">アプリ別の GameBar 設定</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">パネルの自動表示</string>
+    <string name="gamebar_auto_enable_summary">メインスイッチがオフでも、選択したアプリでパネルを表示します</string>
+    <string name="gamebar_configure_apps">アプリを選択</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">パネルを自動表示するアプリを設定します</string>
+    <string name="gamebar_launcher_icon">GameBar アイコン</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">アプリ一覧から GameBar を開けるようにします</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">プリセットの適用、名前の変更、エクスポート、削除ができます</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">ゲームやその他のアプリを使用しながら、デバイスのパフォーマンスをリアルタイムで確認できます</string>
+    <string name="gamebar_about_author">開発者: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">問題を報告</string>
+    <string name="gamebar_support">サポート</string>
+    <string name="gamebar_guide">ガイド</string>
+    <string name="gamebar_log_started">%1$s の記録を開始しました</string>
+    <string name="gamebar_log_ended">%1$s の記録を停止しました</string>
+    <string name="gamebar_recording_save_failed">記録を保存できませんでした。データは保持されています。空き容量を増やして、もう一度記録を停止してください。</string>
+    <string name="gamebar_select_overlay_font">パネルのフォントを選択</string>
+    <string name="gamebar_system_default">システムのデフォルト</string>
+    <string name="gamebar_font_changed_to">フォントを %1$s に変更しました</string>
+    <string name="gamebar_could_not_generate_graphics">画像を作成できませんでした</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS の記録: %1$s</string>
+    <string name="gamebar_share_fps_graphics">セッションの画像を共有</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">バッテリー温度 (°C)</string>
+    <string name="gamebar_battery_temp">バッテリー温度</string>
+    <string name="gamebar_estimated_frame_interval_ms">推定フレーム間隔 (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU 使用率 (%)</string>
+    <string name="gamebar_total">合計</string>
+    <string name="gamebar_cpu_freq_mhz">CPU 周波数 (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU 温度 (°C)</string>
+    <string name="gamebar_temp">温度</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU 周波数 (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">使用率 (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU 温度 (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM 使用量 (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM 周波数 (MHz)</string>
+    <string name="gamebar_ram_freq">RAM 周波数</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM 温度 (°C)</string>
+    <string name="gamebar_ram_temp">RAM 温度</string>
+    <string name="gamebar_power_w">電力 (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">残量 (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">バッテリー残量 (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">残量 (%)</string>
+    <string name="gamebar_fps_metrics">FPS の統計</string>
+    <string name="gamebar_avg_fps">平均 FPS</string>
+    <string name="gamebar_min_fps">最低 FPS</string>
+    <string name="gamebar_max_fps">最高 FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">下位 1% のサンプルの平均 FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">下位 0.1% のサンプルの平均 FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">下位 5% のサンプルの平均 FPS</string>
+    <string name="gamebar_fps_variance">FPS の分散</string>
+    <string name="gamebar_fps_std_deviation">FPS の標準偏差</string>
+    <string name="gamebar_smoothness">滑らかさ</string>
+    <string name="gamebar_frame_interval_section">推定フレーム間隔 (ms)</string>
+    <string name="gamebar_avg_sample_interval">平均間隔</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">長い順で上位 1% の間隔の平均</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">長い順で上位 0.1% の間隔の平均</string>
+    <string name="gamebar_sample_interval_variance">間隔の分散</string>
+    <string name="gamebar_sample_interval_std_deviation">間隔の標準偏差</string>
+    <string name="gamebar_cpu_metrics">CPU の統計</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">CPU 全体の使用率 (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU 温度 (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">バッテリー温度 (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU の統計</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU 使用率 (%)</string>
+    <string name="gamebar_samples_at_session_peak">セッションの最高周波数での測定割合</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU 温度 (°C)</string>
+    <string name="gamebar_ram_memory_metrics">メモリの統計</string>
+    <string name="gamebar_power_metrics">電力使用状況</string>
+    <string name="gamebar_total_power_consumption">消費電力量</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">バッテリー残量の低下 (%)</string>
+    <string name="gamebar_average_power_consumption">平均電力</string>
+    <string name="gamebar_battery_drain_rate">1 時間あたりのバッテリー消費</string>
+    <string name="gamebar_res">解像度: %1$s</string>
+    <string name="gamebar_max">最大</string>
+    <string name="gamebar_min">最小</string>
+    <string name="gamebar_average">平均</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">下位 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">下位 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">下位 5%</string>
+    <string name="gamebar_temperature">温度</string>
+    <string name="gamebar_power_watt">電力 (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">最大: %1$s</string>
+    <string name="gamebar_chart_min_value">最小: %1$s</string>
+    <string name="gamebar_chart_avg_value">平均: %1$s</string>
+    <string name="gamebar_frame_time">推定間隔</string>
+    <string name="gamebar_frequency_mhz">周波数 (MHz)</string>
+    <string name="gamebar_frequency">周波数</string>
+    <string name="gamebar_power">電力</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">グループ %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">最大 %1$s / 最小 %2$s / 平均 %3$s</string>
+    <string name="gamebar_per_cluster_metrics">CPU コアグループ別の統計</string>
+    <string name="gamebar_little">グループ 1</string>
+    <string name="gamebar_mid">グループ 2</string>
+    <string name="gamebar_big">グループ 3</string>
+    <string name="gamebar_cluster_number">グループ %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s（平均値と実測最大値）</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">先にゲームを開いてから記録を開始してください</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">前の記録の保存が完了するまでお待ちください</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">アプリを離れたため記録を停止しました</string>
+    <string name="gamebar_quick_load_preset">プリセットを適用</string>
+    <string name="gamebar_close">✕ 閉じる</string>
+    <string name="gamebar_created">作成日時: %1$s</string>
+    <string name="gamebar_loaded">プリセットを適用しました: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">プリセットがありません\n\nGameBar の設定で\n作成してください</string>
+    <string name="gamebar_search_sessions">セッションを検索</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"平均電力: %1$s   時間: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">平均 FPS</string>
+    <string name="gamebar_recording_unreadable">記録を分析できません。ファイルを読み取れないか、有効な FPS データがありません。</string>
+    <string name="gamebar_back_to_recordings">記録一覧に戻る</string>
+    <string name="gamebar_session_csv_saved">セッションを CSV で保存しました</string>
+    <string name="gamebar_failed_to_save_csv">CSV を保存できませんでした</string>
+    <string name="gamebar_share_options">共有オプション</string>
+    <string name="gamebar_share_session_log_csv">記録を共有 (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">グラフを共有 (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">統計を共有 (PNG)</string>
+    <string name="gamebar_save_options">保存オプション</string>
+    <string name="gamebar_save_as_csv">CSV で保存</string>
+    <string name="gamebar_save_graphics_charts_png">グラフを保存 (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">ダウンロード フォルダに画像を保存しました</string>
+    <string name="gamebar_failed_to_save_graphics">画像を保存できませんでした</string>
+    <string name="gamebar_save_graphics_stats_png">統計を保存 (PNG)</string>
+    <string name="gamebar_description">セッションの説明</string>
+    <string name="gamebar_charts">グラフ</string>
+    <string name="gamebar_detailed_stats">詳細な統計</string>
+    <string name="gamebar_app_ram_usage_mb">アプリの RAM 使用量 (MB)</string>
+    <string name="gamebar_app_ram">アプリの RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS の標準偏差</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s（平均周波数と実測最高周波数）</string>
+    <string name="gamebar_no_data">データなし</string>
+    <string name="gamebar_cluster_core_range">グループ %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">セッション ログを読み取れませんでした</string>
+    <string name="gamebar_session_log_share_subject">セッションの FPS ログ</string>
+    <string name="gamebar_session_log_share_text">セッションの FPS ログ: %1$s</string>
+    <string name="gamebar_share_session_log">セッション ログを共有</string>
+    <string name="gamebar_failed_to_share_session_log">セッション ログを共有できませんでした</string>
+    <string name="gamebar_length_edit_mode_enabled">左右にドラッグして幅を調整します</string>
+    <string name="gamebar_length_edit_mode_disabled">幅の調整を終了しました</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">パネルの幅: %1$s dp（調整中）</string>
+    <string name="gamebar_collecting">収集中…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">下位 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">下位 0.1%%: %1$s</string>
+    <string name="gamebar_est_interval">推定間隔</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU 温度</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU 周波数</string>
+    <string name="gamebar_gpu_temp">GPU 温度</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU 周波数 "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS 統計 "</string>
+    <string name="gamebar_gamebar_preset">GameBar のプリセット: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">ホーム</string>
+    <string name="gamebar_gestures_tab">ジェスチャー</string>
+    <string name="gamebar_navigate_back">戻る</string>
+    <string name="gamebar_nav_fps_record">記録</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (デフォルト)"</string>
+    <string name="gamebar_reset_to_default">初期設定にリセット</string>
+    <string name="gamebar_search_fonts">フォントを検索</string>
+    <string name="gamebar_font_name">フォント名</string>
+    <string name="gamebar_fps_low_insufficient_samples">下位 1%% の平均 FPS には %1$d 件、下位 0.1%% には %2$d 件の有効なサンプルが必要です。この記録には %3$d 件あります。測定できなかった分は含みません。</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">元の色</string>
+    <string name="new_color">新しい色</string>
+    <string name="reset_picker_color">元の色に戻す</string>
+    <string name="color_field">彩度と明るさ</string>
+    <string name="color_field_hint">ドラッグして色合いを選びます。色相は下で変更できます。</string>
+    <string name="color_field_value">彩度 %1$d%%、明るさ %2$d%%</string>
+    <string name="fine_tune_color">色を微調整</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">赤</string>
+    <string name="green_channel">緑</string>
+    <string name="blue_channel">青</string>
+    <string name="alpha_channel">不透明度</string>
+    <string name="hex_color">16 進カラーコード</string>
+    <string name="hex_invalid">有効な 16 進カラーコードを入力してください（例: 6750A4）。</string>
+    <string name="hex_invalid_alpha">RGB は 6 桁、ARGB は 8 桁の 16 進数で入力してください（例: 806750A4）。</string>
+    <string name="hue">色相</string>
+    <string name="saturation">彩度</string>
+    <string name="brightness">明るさ</string>
+    <string name="pick_wallpaper">壁紙から選択</string>
+    <string name="pick_image">画像を読み込む</string>
+    <string name="use_color">この色を使用</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">画像をタップして色を選択します。</string>
+    <string name="wallpaper_image_unavailable">壁紙を利用できません</string>
+    <string name="image_load_failed">画像を読み込めませんでした</string>
+    <string name="wallpaper_extracted_colors">壁紙の色</string>
+    <string name="picker_swatch_color">色 %1$s</string>
+    <string name="show_color_presets">プリセットカラーを表示</string>
+    <string name="hide_color_presets">プリセットカラーを非表示</string>
+    <string name="color_presets_shades">濃淡</string>
+    <string name="adjust_color">色を調整</string>
+    <string name="image_palette">画像から色を取得</string>
+    <string name="default_color">デフォルトを使用</string>
+</resources>

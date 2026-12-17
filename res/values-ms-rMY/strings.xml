@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">Tambahkan jubin</string>
+    <string name="tile_added">Jubin ditambahkan</string>
+    <string name="tile_not_added">Jubin tidak ditambahkan</string>
+    <string name="tile_already_added">Jubin sudah ditambahkan</string>
+    <string name="tile_on">Hidup</string>
+    <string name="tile_off">Mati</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">Memaparkan FPS, suhu dan penggunaan sumber di atas apl lain</string>
+    <string name="overlay_permission_required">Benarkan GameBar dipaparkan di atas apl lain</string>
+    <string name="overlay_permission_granted">GameBar kini boleh dipaparkan di atas apl lain</string>
+    <string name="overlay_permission_denied">GameBar memerlukan kebenaran untuk dipaparkan di atas apl lain</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">Tunjukkan atau sembunyikan panel prestasi</string>
+    <string name="game_bar_user_guide">Panduan pengguna</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">Pratetap</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">Format panel: %s</string>
+    <string name="toast_auto_logging_enabled">Log apl ini disimpan secara automatik</string>
+    <string name="toast_manual_logging_stopped">Log manual disimpan</string>
+    <string name="toast_capture_stopped">Pengumpulan data dihentikan dan data dieksport</string>
+    <string name="toast_capture_started">Pengumpulan data bermula</string>
+    <string name="toast_screenshot_taken">Tangkapan skrin diambil</string>
+    <string name="toast_screenshot_failed">Tangkapan skrin gagal diambil</string>
+    <string name="toast_screen_recorder_unavailable">Perakam skrin tidak tersedia</string>
+    <string name="toast_screen_recording_started">Rakaman skrin bermula</string>
+    <string name="toast_screen_recording_stopped">Rakaman skrin dihentikan</string>
+    <string name="toast_screen_recording_failed">Rakaman skrin tidak dapat dimulakan atau dihentikan</string>
+    <string name="toast_manual_logging_started">Pengelogan manual bermula untuk %s</string>
+    <string name="toast_manual_logging_started_pkg">Pengelogan manual bermula untuk %s</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">Gagal memulakan pemantauan log: %s</string>
+    <string name="toast_no_manual_logs">Tiada log manual</string>
+    <string name="toast_failed_analyze_log">Log tidak dapat dianalisis</string>
+    <string name="toast_file_location">Lokasi fail: %s</string>
+    <string name="toast_file_saved_at">Fail disimpan di %s</string>
+    <string name="toast_log_deleted">Log dipadamkan</string>
+    <string name="toast_log_delete_failed">Log tidak dapat dipadamkan</string>
+    <string name="toast_error_deleting_file">Ralat semasa memadamkan fail: %s</string>
+    <string name="toast_error_loading_apps">Ralat semasa memuatkan apl: %s</string>
+    <string name="toast_error_loading_logs">Ralat semasa memuatkan log: %s</string>
+    <string name="toast_saved_file">Disimpan: %s</string>
+    <string name="toast_failed_save">Gagal disimpan: %s</string>
+    <string name="toast_error_generic">Ralat: %s</string>
+    <string name="toast_graphics_ready">Imej sedia untuk dikongsi</string>
+    <string name="toast_failed_share">Gagal dikongsi: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">Log manual</string>
+    <string name="dialog_title_analyzing_log">Menganalisis log…</string>
+    <string name="dialog_title_delete_log">Padamkan fail log?</string>
+    <string name="dialog_title_session_analytics">📊 Analisis sesi</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">Memproses data sesi</string>
+    <string name="dialog_message_delete_log">Tindakan ini tidak boleh dibuat asal.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">Tutup</string>
+    <string name="button_delete">Padam</string>
+    <string name="button_cancel">Batal</string>
+    <string name="button_actions">⋮ Tindakan</string>
+    <string name="button_capturing">Mengumpulkan data…</string>
+    <string name="button_start_capture">Mula kumpul data</string>
+    <string name="button_enable_per_app">Hidupkan pengelogan mengikut apl</string>
+    <string name="button_no_apps_enabled">Tiada apl yang dipilih</string>
+    <string name="button_per_app_active">Pengelogan mengikut apl aktif</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">Kongsi fail log</string>
+    <string name="chooser_share_graphics">Kongsi carta</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">Log prestasi GameBar</string>
+    <string name="intent_extra_text">Log prestasi GameBar: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">Cari log</string>
+    <string name="hint_search_apps">Cari apl</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">Tetapan dan pratetap</string>
+    <string name="preset_category_summary">Urus rupa, tetapan apl dan pratetap</string>
+    <string name="preset_save_current">Simpan tetapan semasa</string>
+    <string name="preset_save_current_summary">Membuat pratetap supaya tetapan ini boleh digunakan semula</string>
+    <string name="preset_import">Import pratetap</string>
+    <string name="preset_import_summary">Menambahkan pratetap yang dieksport pada senarai pratetap tersimpan</string>
+    <string name="preset_reset_default">Tetapkan semula tetapan</string>
+    <string name="preset_reset_default_summary">Memulihkan metrik, rupa dan gerak isyarat lalai panel</string>
+    <string name="preset_saved_presets">Pratetap tersimpan</string>
+    <string name="preset_no_presets">Belum ada pratetap tersimpan</string>
+    <string name="preset_no_presets_desc">Simpan tetapan semasa untuk membuat pratetap</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">Simpan pratetap</string>
+    <string name="dialog_title_rename_preset">Namakan semula pratetap</string>
+    <string name="dialog_title_delete_preset">Padamkan pratetap?</string>
+    <string name="dialog_title_preset_options">Pilihan pratetap</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">Masukkan nama pratetap</string>
+    <string name="dialog_message_delete_preset">Tindakan ini tidak boleh dibuat asal.\n\n%s</string>
+    <string name="dialog_message_load_preset">Gantikan tetapan semasa dengan pratetap ini?</string>
+    <string name="dialog_message_reset_default">Tetapan panel semasa akan digantikan.\n\nPratetap tersimpan akan dikekalkan.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">Guna</string>
+    <string name="preset_action_export">Eksport</string>
+    <string name="preset_action_rename">Namakan semula</string>
+    <string name="preset_action_delete">Padam</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">Pratetap disimpan: %s</string>
+    <string name="toast_preset_loaded">Pratetap digunakan: %s</string>
+    <string name="toast_preset_deleted">Pratetap dipadamkan</string>
+    <string name="toast_preset_renamed">Pratetap dinamakan semula</string>
+    <string name="toast_preset_exported">Pratetap dieksport ke %s</string>
+    <string name="toast_preset_imported">Pratetap diimport</string>
+    <string name="toast_preset_save_failed">Pratetap gagal disimpan</string>
+    <string name="toast_preset_load_failed">Pratetap tidak dapat digunakan</string>
+    <string name="toast_preset_delete_failed">Pratetap gagal dipadamkan</string>
+    <string name="toast_preset_export_failed">Pratetap gagal dieksport</string>
+    <string name="toast_preset_import_failed">Pratetap gagal diimport</string>
+    <string name="toast_preset_name_empty">Masukkan nama pratetap</string>
+    <string name="toast_preset_reset_success">Tetapan lalai dipulihkan</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">Nama pratetap</string>
+    <string name="preset_created">Dibuat: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">Tukar pintasan pratetap?</string>
+    <string name="warning_longpress_change_message">Apabila anda menyentuh dan menahan panel, tindakan lain akan dijalankan.\n\nAnda masih boleh menggunakan pratetap dengan dua cara:\n• Daripada tab Pratetap dalam GameBar\n• Dengan gerak isyarat lain pada panel\n\nTukar pintasan?</string>
+    <string name="warning_longpress_checkbox">Jangan tunjukkan lagi</string>
+    <string name="warning_proceed">Tukar</string>
+    <string name="warning_cancel">Batal</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">Ikon dalam laci apl</string>
+    <string name="fps_record_title">Rakaman FPS</string>
+    <string name="fps_record_summary">Memaparkan carta dan statistik bagi setiap sesi</string>
+    <string name="fps_record_empty">Tiada sesi dirakam</string>
+    <string name="fps_record_stats_title">Ringkasan sesi</string>
+
+    <string name="gamebar_configure_per_app_gamebar">GameBar untuk apl terpilih</string>
+    <string name="gamebar_basic_current_fps_only">Asas (FPS semasa sahaja)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">Lanjutan (FPS semasa serta 1% dan 0.1% terendah)</string>
+    <string name="gamebar_new_api_default">API Android (lalai)</string>
+    <string name="gamebar_legacy_sysfs">Bacaan langsung (kaedah lama)</string>
+    <string name="gamebar_every_500ms">Setiap 500 ms</string>
+    <string name="gamebar_every_second">Setiap saat</string>
+    <string name="gamebar_every_2_seconds">Setiap 2 saat</string>
+    <string name="gamebar_every_5_seconds">Setiap 5 saat</string>
+    <string name="gamebar_full">Penuh</string>
+    <string name="gamebar_minimal">Ringkas</string>
+    <string name="gamebar_side_by_side">Sebelah-menyebelah</string>
+    <string name="gamebar_stacked">Menegak</string>
+    <string name="gamebar_no_action">Tiada tindakan</string>
+    <string name="gamebar_start_stop_fps_logging">Mulakan atau hentikan rakaman FPS</string>
+    <string name="gamebar_length_adjustment_mode">Laraskan lebar panel</string>
+    <string name="gamebar_toggle_full_minimal_format">Tukar antara format penuh dengan ringkas</string>
+    <string name="gamebar_open_gamebar_settings">Buka tetapan GameBar</string>
+    <string name="gamebar_take_screenshot">Ambil tangkapan skrin</string>
+    <string name="gamebar_start_stop_screen_record">Mulakan atau hentikan rakaman skrin</string>
+    <string name="gamebar_load_preset_quick">Gunakan pratetap</string>
+    <string name="gamebar_0_5_seconds">0.5 s</string>
+    <string name="gamebar_1_second">1 s</string>
+    <string name="gamebar_2_seconds">2 s</string>
+    <string name="gamebar_3_seconds">3 s</string>
+    <string name="gamebar_overlay_features">Metrik panel</string>
+    <string name="gamebar_customization">Penyesuaian</string>
+    <string name="gamebar_overlay_features_and_fps_method">Menentukan metrik yang dipaparkan dan cara FPS diukur</string>
+    <string name="gamebar_customization_summary">Laraskan warna, reka letak metrik dan pintasan gerak isyarat</string>
+    <string name="gamebar_main_switch">Suis utama</string>
+    <string name="gamebar_enable_gamebar_overlay">Panel prestasi</string>
+    <string name="gamebar_features">Metrik</string>
+    <string name="gamebar_stats_methods">FPS, penggunaan dan suhu</string>
+    <string name="gamebar_ui_style">Rupa</string>
+    <string name="gamebar_customizations">Warna, fon dan gerak isyarat</string>
+    <string name="gamebar_records">Rakaman</string>
+    <string name="gamebar_fps_tracking_logs">Sesi yang dirakam</string>
+    <string name="gamebar_settings">Tetapan</string>
+    <string name="gamebar_app_configs">Apl dan pratetap</string>
+    <string name="gamebar_fps_overlay">Pembilang FPS</string>
+    <string name="gamebar_show_current_fps">Menunjukkan bilangan bingkai yang dipaparkan oleh apl setiap saat</string>
+    <string name="gamebar_fps_display_mode">Butiran pembilang</string>
+    <string name="gamebar_select_fps_method">Kaedah pengukuran FPS</string>
+    <string name="gamebar_estimated_frame_interval">Anggaran selang bingkai</string>
+    <string name="gamebar_frame_interval_summary">Mengira milisaat setiap bingkai daripada setiap sampel FPS</string>
+    <string name="gamebar_device_temperature">Suhu peranti</string>
+    <string name="gamebar_show_device_temperature">Menggunakan penderia suhu bateri</string>
+    <string name="gamebar_cpu_usage">Penggunaan CPU</string>
+    <string name="gamebar_show_current_cpu_usage">Menunjukkan peratus kapasiti pemprosesan yang digunakan</string>
+    <string name="gamebar_cpu_clock_speeds">Frekuensi CPU</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">Memaparkan frekuensi setiap teras dalam MHz</string>
+    <string name="gamebar_cpu_temperature">Suhu CPU</string>
+    <string name="gamebar_show_cpu_temperature">Memaparkan bacaan penderia pemproses dalam °C</string>
+    <string name="gamebar_ram_usage">Penggunaan RAM</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">Memaparkan jumlah memori yang digunakan pada peranti dalam MB</string>
+    <string name="gamebar_ram_frequency">Frekuensi RAM</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">Memaparkan frekuensi bas memori dalam MHz atau GHz</string>
+    <string name="gamebar_ram_temperature">Suhu RAM</string>
+    <string name="gamebar_show_current_ram_temperature">Memaparkan bacaan penderia memori dalam °C</string>
+    <string name="gamebar_gpu_usage">Penggunaan GPU</string>
+    <string name="gamebar_show_gpu_usage_percentage">Menunjukkan peratus kapasiti grafik yang digunakan</string>
+    <string name="gamebar_gpu_clock_speed">Frekuensi GPU</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">Memaparkan frekuensi pemproses grafik dalam MHz</string>
+    <string name="gamebar_gpu_temperature">Suhu GPU</string>
+    <string name="gamebar_show_current_gpu_temperature">Memaparkan bacaan penderia pemproses grafik dalam °C</string>
+    <string name="gamebar_text_size">Saiz teks</string>
+    <string name="gamebar_background_transparency">Kelegapan latar belakang</string>
+    <string name="gamebar_overlay_background_color">Warna latar belakang</string>
+    <string name="gamebar_overlay_corner_radius">Lengkungan bucu</string>
+    <string name="gamebar_overlay_padding">Jarak dari tepi</string>
+    <string name="gamebar_item_spacing">Jarak antara metrik</string>
+    <string name="gamebar_overlay_length">Lebar panel</string>
+    <string name="gamebar_update_interval">Selang kemas kini</string>
+    <string name="gamebar_stat_title_color">Warna label</string>
+    <string name="gamebar_stat_value_color">Warna nilai</string>
+    <string name="gamebar_overlay_font_style">Fon panel</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">Memaparkan pratonton setiap fon sebelum anda memilih</string>
+    <string name="gamebar_overlay_format">Format panel</string>
+    <string name="gamebar_split_config">Reka letak metrik</string>
+    <string name="gamebar_split_mode">Orientasi</string>
+    <string name="gamebar_overlay_gesture_controls">Gerak isyarat panel</string>
+    <string name="gamebar_enable_single_tap">Ketik sekali</string>
+    <string name="gamebar_tap_once_to_perform_an_action">Menjalankan pintasan apabila panel diketuk sekali</string>
+    <string name="gamebar_single_tap_function">Tindakan satu ketikan</string>
+    <string name="gamebar_enable_double_tap">Ketik dua kali</string>
+    <string name="gamebar_double_tap_to_perform_an_action">Menjalankan pintasan apabila panel diketuk dua kali</string>
+    <string name="gamebar_double_tap_function">Tindakan dua ketikan</string>
+    <string name="gamebar_enable_long_press">Sentuh dan tahan</string>
+    <string name="gamebar_long_press_to_perform_an_action">Menjalankan pintasan selepas tempoh yang ditetapkan di bawah</string>
+    <string name="gamebar_long_press_function">Tindakan sentuh dan tahan</string>
+    <string name="gamebar_long_press_duration">Tempoh sentuh dan tahan</string>
+    <string name="gamebar_floating_recording_control">Butang rakaman terapung</string>
+    <string name="gamebar_recording_control_summary">Merakam FPS semasa panel disembunyikan. Seret butang untuk mengalihkannya</string>
+    <string name="gamebar_theme_and_appearance">Rupa apl</string>
+    <string name="gamebar_amoled_black_theme">Tema hitam AMOLED</string>
+    <string name="gamebar_amoled_theme_summary">Menggunakan latar hitam untuk halaman dan kad GameBar</string>
+    <string name="gamebar_per_app_gamebar">GameBar mengikut apl</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">Panel automatik</string>
+    <string name="gamebar_auto_enable_summary">Memaparkan panel dalam apl terpilih walaupun suis utama dimatikan</string>
+    <string name="gamebar_configure_apps">Pilih apl</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">Menentukan apl yang memaparkan panel secara automatik</string>
+    <string name="gamebar_launcher_icon">Ikon GameBar</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">Membolehkan anda membuka GameBar daripada laci apl</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">Gunakan, namakan semula, eksport atau padamkan pratetap</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">Pantau prestasi peranti dalam masa nyata semasa bermain permainan atau menggunakan apl lain</string>
+    <string name="gamebar_about_author">Dibangunkan oleh kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">Laporkan masalah</string>
+    <string name="gamebar_support">Sokongan</string>
+    <string name="gamebar_guide">Panduan</string>
+    <string name="gamebar_log_started">Rakaman bermula untuk %1$s</string>
+    <string name="gamebar_log_ended">Rakaman dihentikan untuk %1$s</string>
+    <string name="gamebar_recording_save_failed">Rakaman tidak dapat disimpan. Data masih ada. Kosongkan ruang storan dan cuba hentikan rakaman sekali lagi.</string>
+    <string name="gamebar_select_overlay_font">Pilih fon panel</string>
+    <string name="gamebar_system_default">Lalai sistem</string>
+    <string name="gamebar_font_changed_to">Fon ditukar kepada %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">Imej gagal dibuat</string>
+    <string name="gamebar_fps_graphics_share_subject">Rakaman FPS: %1$s</string>
+    <string name="gamebar_share_fps_graphics">Kongsi imej sesi</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">Suhu bateri (°C)</string>
+    <string name="gamebar_battery_temp">Suhu bateri</string>
+    <string name="gamebar_estimated_frame_interval_ms">Anggaran selang bingkai (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">Penggunaan CPU (%)</string>
+    <string name="gamebar_total">Jumlah</string>
+    <string name="gamebar_cpu_freq_mhz">Frekuensi CPU (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">Suhu CPU (°C)</string>
+    <string name="gamebar_temp">Suhu</string>
+    <string name="gamebar_gpu_frequency_mhz">Frekuensi GPU (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">Penggunaan (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">Suhu GPU (°C)</string>
+    <string name="gamebar_ram_usage_mb">Penggunaan RAM (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">Frekuensi RAM (MHz)</string>
+    <string name="gamebar_ram_freq">Frek. RAM</string>
+    <string name="gamebar_ram_temp_degrees_c">Suhu RAM (°C)</string>
+    <string name="gamebar_ram_temp">Suhu RAM</string>
+    <string name="gamebar_power_w">Kuasa (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">Cas (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">Paras bateri (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">Cas (%)</string>
+    <string name="gamebar_fps_metrics">Metrik FPS</string>
+    <string name="gamebar_avg_fps">Purata FPS</string>
+    <string name="gamebar_min_fps">FPS minimum</string>
+    <string name="gamebar_max_fps">FPS maksimum</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">Purata 1% sampel FPS terendah</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">Purata 0.1% sampel FPS terendah</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">Purata 5% sampel FPS terendah</string>
+    <string name="gamebar_fps_variance">Varians FPS</string>
+    <string name="gamebar_fps_std_deviation">Sisihan piawai FPS</string>
+    <string name="gamebar_smoothness">Kelancaran</string>
+    <string name="gamebar_frame_interval_section">Anggaran selang bingkai (ms)</string>
+    <string name="gamebar_avg_sample_interval">Purata selang</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">Purata 1% selang terpanjang</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">Purata 0.1% selang terpanjang</string>
+    <string name="gamebar_sample_interval_variance">Varians selang</string>
+    <string name="gamebar_sample_interval_std_deviation">Sisihan piawai selang</string>
+    <string name="gamebar_cpu_metrics">Metrik CPU</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">Jumlah penggunaan CPU (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">Suhu CPU (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">Suhu bateri (°C)</string>
+    <string name="gamebar_gpu_metrics">Metrik GPU</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">Penggunaan GPU (%)</string>
+    <string name="gamebar_samples_at_session_peak">Sampel pada frekuensi puncak sesi</string>
+    <string name="gamebar_gpu_temperature_degrees_c">Suhu GPU (°C)</string>
+    <string name="gamebar_ram_memory_metrics">Metrik memori</string>
+    <string name="gamebar_power_metrics">Penggunaan tenaga</string>
+    <string name="gamebar_total_power_consumption">Tenaga yang digunakan</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">Penurunan paras bateri (%)</string>
+    <string name="gamebar_average_power_consumption">Kuasa purata</string>
+    <string name="gamebar_battery_drain_rate">Penggunaan bateri sejam</string>
+    <string name="gamebar_res">Resolusi: %1$s</string>
+    <string name="gamebar_max">Maks.</string>
+    <string name="gamebar_min">Min.</string>
+    <string name="gamebar_average">Purata</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">1% terendah</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">0.1% terendah</string>
+    <string name="gamebar_5_percent_low" formatted="false">5% terendah</string>
+    <string name="gamebar_temperature">Suhu</string>
+    <string name="gamebar_power_watt">Kuasa (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">Maks.: %1$s</string>
+    <string name="gamebar_chart_min_value">Min.: %1$s</string>
+    <string name="gamebar_chart_avg_value">Purata: %1$s</string>
+    <string name="gamebar_frame_time">Anggaran selang</string>
+    <string name="gamebar_frequency_mhz">Frekuensi (MHz)</string>
+    <string name="gamebar_frequency">Frekuensi</string>
+    <string name="gamebar_power">Kuasa</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">Kumpulan %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">Maks. %1$s / Min. %2$s / Purata %3$s</string>
+    <string name="gamebar_per_cluster_metrics">Metrik mengikut kumpulan teras CPU</string>
+    <string name="gamebar_little">Kumpulan 1</string>
+    <string name="gamebar_mid">Kumpulan 2</string>
+    <string name="gamebar_big">Kumpulan 3</string>
+    <string name="gamebar_cluster_number">Kumpulan %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (purata dan puncak yang dicatat)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">Buka permainan dahulu sebelum merakam</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">Tunggu sehingga rakaman sebelumnya disimpan</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">Rakaman dihentikan apabila anda keluar daripada apl</string>
+    <string name="gamebar_quick_load_preset">Gunakan pratetap</string>
+    <string name="gamebar_close">✕ Tutup</string>
+    <string name="gamebar_created">Dibuat: %1$s</string>
+    <string name="gamebar_loaded">Pratetap digunakan: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">Tiada pratetap tersimpan\n\nBuat pratetap dalam\ntetapan GameBar</string>
+    <string name="gamebar_search_sessions">Cari sesi</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"Kuasa purata: %1$s   Tempoh: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">Purata FPS</string>
+    <string name="gamebar_recording_unreadable">Rakaman tidak dapat dianalisis. Fail tidak boleh dibaca atau tiada data FPS yang sah.</string>
+    <string name="gamebar_back_to_recordings">Kembali ke rakaman</string>
+    <string name="gamebar_session_csv_saved">CSV sesi disimpan</string>
+    <string name="gamebar_failed_to_save_csv">CSV gagal disimpan</string>
+    <string name="gamebar_share_options">Pilihan perkongsian</string>
+    <string name="gamebar_share_session_log_csv">Kongsi rakaman (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">Kongsi carta (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">Kongsi statistik (PNG)</string>
+    <string name="gamebar_save_options">Pilihan simpanan</string>
+    <string name="gamebar_save_as_csv">Simpan sebagai CSV</string>
+    <string name="gamebar_save_graphics_charts_png">Simpan carta (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">Imej disimpan dalam Muat Turun</string>
+    <string name="gamebar_failed_to_save_graphics">Imej gagal disimpan</string>
+    <string name="gamebar_save_graphics_stats_png">Simpan statistik (PNG)</string>
+    <string name="gamebar_description">Perihalan sesi</string>
+    <string name="gamebar_charts">Carta</string>
+    <string name="gamebar_detailed_stats">Statistik terperinci</string>
+    <string name="gamebar_app_ram_usage_mb">Penggunaan RAM apl (MB)</string>
+    <string name="gamebar_app_ram">RAM apl</string>
+    <string name="gamebar_fps_standard_deviation">Sisihan piawai FPS</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (frekuensi purata dan puncak yang dicatat)</string>
+    <string name="gamebar_no_data">Tiada data</string>
+    <string name="gamebar_cluster_core_range">Kumpulan %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">Log sesi tidak dapat dibaca</string>
+    <string name="gamebar_session_log_share_subject">Log FPS sesi</string>
+    <string name="gamebar_session_log_share_text">Log FPS sesi: %1$s</string>
+    <string name="gamebar_share_session_log">Kongsi log sesi</string>
+    <string name="gamebar_failed_to_share_session_log">Log sesi gagal dikongsi</string>
+    <string name="gamebar_length_edit_mode_enabled">Seret ke sisi untuk melaraskan lebar</string>
+    <string name="gamebar_length_edit_mode_disabled">Pelarasan lebar dimatikan</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">Lebar panel: %1$s dp (sedang dilaraskan)</string>
+    <string name="gamebar_collecting">Mengumpulkan data…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">1%% terendah: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">0.1%% terendah: %1$s</string>
+    <string name="gamebar_est_interval">Angg. selang</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">Suhu CPU</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">Frek. GPU</string>
+    <string name="gamebar_gpu_temp">Suhu GPU</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"Frek. CPU "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"Statistik FPS "</string>
+    <string name="gamebar_gamebar_preset">Pratetap GameBar: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">Utama</string>
+    <string name="gamebar_gestures_tab">Gerak isyarat</string>
+    <string name="gamebar_navigate_back">Kembali</string>
+    <string name="gamebar_nav_fps_record">Rakaman</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (lalai)"</string>
+    <string name="gamebar_reset_to_default">Tetapkan semula kepada lalai</string>
+    <string name="gamebar_search_fonts">Cari fon</string>
+    <string name="gamebar_font_name">Nama fon</string>
+    <string name="gamebar_fps_low_insufficient_samples">Pengiraan FPS terendah memerlukan %1$d sampel sah untuk 1%% dan %2$d untuk 0.1%%. Rakaman ini mengandungi %3$d sampel sah. Bacaan yang tidak tersedia tidak dikira.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">Asal</string>
+    <string name="new_color">Warna baharu</string>
+    <string name="reset_picker_color">Pulihkan warna asal</string>
+    <string name="color_field">Ketepuan dan kecerahan</string>
+    <string name="color_field_hint">Seret untuk memilih tona. Ubah rona di bawah.</string>
+    <string name="color_field_value">Ketepuan %1$d%%, kecerahan %2$d%%</string>
+    <string name="fine_tune_color">Perhalus warna</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">Merah</string>
+    <string name="green_channel">Hijau</string>
+    <string name="blue_channel">Biru</string>
+    <string name="alpha_channel">Kelegapan</string>
+    <string name="hex_color">Warna perenambelasan</string>
+    <string name="hex_invalid">Masukkan warna perenambelasan yang sah, seperti 6750A4.</string>
+    <string name="hex_invalid_alpha">Masukkan 6 digit perenambelasan untuk RGB atau 8 untuk ARGB, seperti 806750A4.</string>
+    <string name="hue">Rona</string>
+    <string name="saturation">Ketepuan</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="pick_wallpaper">Pilih daripada kertas dinding</string>
+    <string name="pick_image">Import imej</string>
+    <string name="use_color">Gunakan warna</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">Ketik imej untuk memilih warna.</string>
+    <string name="wallpaper_image_unavailable">Kertas dinding tidak tersedia</string>
+    <string name="image_load_failed">Imej gagal dimuatkan</string>
+    <string name="wallpaper_extracted_colors">Warna kertas dinding</string>
+    <string name="picker_swatch_color">Warna %1$s</string>
+    <string name="show_color_presets">Tunjukkan warna pratetap</string>
+    <string name="hide_color_presets">Sembunyikan warna pratetap</string>
+    <string name="color_presets_shades">Tona</string>
+    <string name="adjust_color">Laraskan warna</string>
+    <string name="image_palette">Ambil warna daripada imej</string>
+    <string name="default_color">Gunakan tetapan lalai</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API（デフォルト）</item>
+        <item>直接読み取り（従来の方法）</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>基本（現在の FPS のみ）</item>
+        <item>詳細（現在の FPS と下位 1%、0.1% の平均値）</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>500 ms ごと</item>
+        <item>1 秒ごと</item>
+        <item>2 秒ごと</item>
+        <item>5 秒ごと</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>左上</item>
+        <item>上中央</item>
+        <item>右上</item>
+        <item>左下</item>
+        <item>下中央</item>
+        <item>右下</item>
+        <item>自由に移動</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>詳細</item>
+        <item>コンパクト</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>横並び</item>
+        <item>縦並び</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>操作なし</item>
+        <item>詳細表示とコンパクト表示を切り替え</item>
+        <item>FPS の記録を開始または停止</item>
+        <item>GameBar の設定を開く</item>
+        <item>スクリーンショットを撮る</item>
+        <item>画面録画を開始または停止</item>
+        <item>プリセットを適用</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5秒</item>
+        <item>1秒</item>
+        <item>2秒</item>
+        <item>3秒</item>
+    </string-array>
+</resources>

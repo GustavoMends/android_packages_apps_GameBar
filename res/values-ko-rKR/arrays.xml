@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="game_bar_fps_method_entries">
+        <item>Android API(기본값)</item>
+        <item>직접 읽기(이전 방식)</item>
+    </string-array>
+
+    <string-array name="fps_display_mode_entries">
+        <item>기본(현재 FPS만)</item>
+        <item>고급(현재 FPS, 하위 1% 및 0.1% 평균)</item>
+    </string-array>
+
+    <string-array name="fps_overlay_update_interval_entries">
+        <item>500 ms마다</item>
+        <item>1초마다</item>
+        <item>2초마다</item>
+        <item>5초마다</item>
+    </string-array>
+
+    <string-array name="fps_overlay_position_entries">
+        <item>왼쪽 상단</item>
+        <item>상단 중앙</item>
+        <item>오른쪽 상단</item>
+        <item>왼쪽 하단</item>
+        <item>하단 중앙</item>
+        <item>오른쪽 하단</item>
+        <item>자유롭게 이동</item>
+    </string-array>
+
+    <string-array name="game_bar_format_entries">
+        <item>전체</item>
+        <item>간단히</item>
+    </string-array>
+
+    <string-array name="game_bar_split_mode_entries">
+        <item>가로</item>
+        <item>세로</item>
+    </string-array>
+
+    <string-array name="gesture_function_entries">
+        <item>작업 없음</item>
+        <item>전체 보기와 간단히 보기 전환</item>
+        <item>FPS 기록 시작 또는 중지</item>
+        <item>GameBar 설정 열기</item>
+        <item>스크린샷 찍기</item>
+        <item>화면 녹화 시작 또는 중지</item>
+        <item>프리셋 적용</item>
+    </string-array>
+
+    <string-array name="game_bar_longpress_entries">
+        <item>0.5초</item>
+        <item>1초</item>
+        <item>2초</item>
+        <item>3초</item>
+    </string-array>
+</resources>

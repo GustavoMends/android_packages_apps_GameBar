@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">新增設定方塊</string>
+    <string name="tile_added">已新增設定方塊</string>
+    <string name="tile_not_added">未新增設定方塊</string>
+    <string name="tile_already_added">已新增過該設定方塊</string>
+    <string name="tile_on">開啟</string>
+    <string name="tile_off">關閉</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">在其他應用程式上方顯示影格率、溫度和資源用量</string>
+    <string name="overlay_permission_required">請允許 GameBar 顯示在其他應用程式上層</string>
+    <string name="overlay_permission_granted">GameBar 現在可以顯示在其他應用程式上層</string>
+    <string name="overlay_permission_denied">GameBar 需要顯示在其他應用程式上層的權限</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">顯示或隱藏效能浮動視窗</string>
+    <string name="game_bar_user_guide">使用指南</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">設定檔</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">浮動視窗格式：%s</string>
+    <string name="toast_auto_logging_enabled">系統會自動儲存這個應用程式的記錄檔</string>
+    <string name="toast_manual_logging_stopped">已儲存手動記錄檔</string>
+    <string name="toast_capture_stopped">已停止收集資料並完成匯出</string>
+    <string name="toast_capture_started">已開始收集資料</string>
+    <string name="toast_screenshot_taken">已擷取螢幕截圖</string>
+    <string name="toast_screenshot_failed">無法擷取螢幕截圖</string>
+    <string name="toast_screen_recorder_unavailable">無法使用螢幕錄影功能</string>
+    <string name="toast_screen_recording_started">已開始螢幕錄影</string>
+    <string name="toast_screen_recording_stopped">已停止螢幕錄影</string>
+    <string name="toast_screen_recording_failed">無法開始或停止螢幕錄影</string>
+    <string name="toast_manual_logging_started">已開始手動記錄 %s 的資料</string>
+    <string name="toast_manual_logging_started_pkg">已開始手動記錄 %s 的資料</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">無法啟動記錄檔監控功能：%s</string>
+    <string name="toast_no_manual_logs">沒有手動記錄檔</string>
+    <string name="toast_failed_analyze_log">無法分析記錄檔</string>
+    <string name="toast_file_location">檔案位置：%s</string>
+    <string name="toast_file_saved_at">檔案已儲存至 %s</string>
+    <string name="toast_log_deleted">已刪除記錄檔</string>
+    <string name="toast_log_delete_failed">無法刪除記錄檔</string>
+    <string name="toast_error_deleting_file">刪除檔案時發生錯誤：%s</string>
+    <string name="toast_error_loading_apps">載入應用程式時發生錯誤：%s</string>
+    <string name="toast_error_loading_logs">載入記錄檔時發生錯誤：%s</string>
+    <string name="toast_saved_file">已儲存：%s</string>
+    <string name="toast_failed_save">無法儲存：%s</string>
+    <string name="toast_error_generic">錯誤：%s</string>
+    <string name="toast_graphics_ready">圖片已可分享</string>
+    <string name="toast_failed_share">無法分享：%s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">手動記錄檔</string>
+    <string name="dialog_title_analyzing_log">正在分析記錄檔…</string>
+    <string name="dialog_title_delete_log">要刪除記錄檔嗎？</string>
+    <string name="dialog_title_session_analytics">📊 本次記錄分析</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">正在處理本次記錄的資料</string>
+    <string name="dialog_message_delete_log">這項操作無法復原。\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">關閉</string>
+    <string name="button_delete">刪除</string>
+    <string name="button_cancel">取消</string>
+    <string name="button_actions">⋮ 動作</string>
+    <string name="button_capturing">正在收集資料…</string>
+    <string name="button_start_capture">開始收集資料</string>
+    <string name="button_enable_per_app">開啟個別應用程式記錄功能</string>
+    <string name="button_no_apps_enabled">未選取任何應用程式</string>
+    <string name="button_per_app_active">個別應用程式記錄功能已開啟</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">分享記錄檔</string>
+    <string name="chooser_share_graphics">分享圖表</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar 效能記錄檔</string>
+    <string name="intent_extra_text">GameBar 效能記錄檔：%s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">搜尋記錄檔</string>
+    <string name="hint_search_apps">搜尋應用程式</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">設定和設定檔</string>
+    <string name="preset_category_summary">管理外觀、個別應用程式設定和設定檔</string>
+    <string name="preset_save_current">儲存目前設定</string>
+    <string name="preset_save_current_summary">建立設定檔，方便日後重複使用這些設定</string>
+    <string name="preset_import">匯入設定檔</string>
+    <string name="preset_import_summary">將先前匯出的設定檔加入清單</string>
+    <string name="preset_reset_default">重設設定</string>
+    <string name="preset_reset_default_summary">還原浮動視窗的預設指標、外觀和手勢</string>
+    <string name="preset_saved_presets">已儲存的設定檔</string>
+    <string name="preset_no_presets">尚未儲存設定檔</string>
+    <string name="preset_no_presets_desc">儲存目前設定即可建立設定檔</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">儲存設定檔</string>
+    <string name="dialog_title_rename_preset">重新命名設定檔</string>
+    <string name="dialog_title_delete_preset">要刪除設定檔嗎？</string>
+    <string name="dialog_title_preset_options">設定檔選項</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">輸入設定檔名稱</string>
+    <string name="dialog_message_delete_preset">這項操作無法復原。\n\n%s</string>
+    <string name="dialog_message_load_preset">要套用這個設定檔並取代目前設定嗎？</string>
+    <string name="dialog_message_reset_default">系統會取代浮動視窗的目前設定。\n\n已儲存的設定檔會保留。</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">套用</string>
+    <string name="preset_action_export">匯出</string>
+    <string name="preset_action_rename">重新命名</string>
+    <string name="preset_action_delete">刪除</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">已儲存設定檔：%s</string>
+    <string name="toast_preset_loaded">已套用設定檔：%s</string>
+    <string name="toast_preset_deleted">已刪除設定檔</string>
+    <string name="toast_preset_renamed">已重新命名設定檔</string>
+    <string name="toast_preset_exported">設定檔已匯出至 %s</string>
+    <string name="toast_preset_imported">已匯入設定檔</string>
+    <string name="toast_preset_save_failed">無法儲存設定檔</string>
+    <string name="toast_preset_load_failed">無法套用設定檔</string>
+    <string name="toast_preset_delete_failed">無法刪除設定檔</string>
+    <string name="toast_preset_export_failed">無法匯出設定檔</string>
+    <string name="toast_preset_import_failed">無法匯入設定檔</string>
+    <string name="toast_preset_name_empty">輸入設定檔名稱</string>
+    <string name="toast_preset_reset_success">已還原預設值</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">設定檔名稱</string>
+    <string name="preset_created">建立時間：%s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">要變更設定檔的快捷手勢嗎？</string>
+    <string name="warning_longpress_change_message">按住浮動視窗將執行其他動作。\n\n你仍可透過以下兩種方式套用設定檔：\n• 前往 GameBar 的「設定檔」分頁\n• 在浮動視窗使用其他手勢\n\n要變更快捷手勢嗎？</string>
+    <string name="warning_longpress_checkbox">不要再顯示</string>
+    <string name="warning_proceed">變更</string>
+    <string name="warning_cancel">取消</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">應用程式匣圖示</string>
+    <string name="fps_record_title">影格率記錄</string>
+    <string name="fps_record_summary">顯示每次記錄的圖表和統計資料</string>
+    <string name="fps_record_empty">尚無記錄</string>
+    <string name="fps_record_stats_title">記錄摘要</string>
+
+    <string name="gamebar_configure_per_app_gamebar">在所選應用程式使用 GameBar</string>
+    <string name="gamebar_basic_current_fps_only">基本（僅顯示目前影格率）</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">進階（目前影格率及最低 1% 和 0.1% 樣本的平均影格率）</string>
+    <string name="gamebar_new_api_default">Android API（預設）</string>
+    <string name="gamebar_legacy_sysfs">直接讀取（舊版）</string>
+    <string name="gamebar_every_500ms">每 500 ms</string>
+    <string name="gamebar_every_second">每秒</string>
+    <string name="gamebar_every_2_seconds">每 2 秒</string>
+    <string name="gamebar_every_5_seconds">每 5 秒</string>
+    <string name="gamebar_full">完整</string>
+    <string name="gamebar_minimal">精簡</string>
+    <string name="gamebar_side_by_side">並排</string>
+    <string name="gamebar_stacked">垂直</string>
+    <string name="gamebar_no_action">不執行任何動作</string>
+    <string name="gamebar_start_stop_fps_logging">開始或停止記錄影格率</string>
+    <string name="gamebar_length_adjustment_mode">調整浮動視窗寬度</string>
+    <string name="gamebar_toggle_full_minimal_format">切換完整和精簡格式</string>
+    <string name="gamebar_open_gamebar_settings">開啟 GameBar 設定</string>
+    <string name="gamebar_take_screenshot">拍攝螢幕截圖</string>
+    <string name="gamebar_start_stop_screen_record">開始或停止螢幕錄影</string>
+    <string name="gamebar_load_preset_quick">套用設定檔</string>
+    <string name="gamebar_0_5_seconds">0.5秒</string>
+    <string name="gamebar_1_second">1秒</string>
+    <string name="gamebar_2_seconds">2秒</string>
+    <string name="gamebar_3_seconds">3秒</string>
+    <string name="gamebar_overlay_features">浮動視窗指標</string>
+    <string name="gamebar_customization">自訂</string>
+    <string name="gamebar_overlay_features_and_fps_method">選擇要顯示的指標和影格率測量方式</string>
+    <string name="gamebar_customization_summary">調整顏色、指標配置和快捷手勢</string>
+    <string name="gamebar_main_switch">主開關</string>
+    <string name="gamebar_enable_gamebar_overlay">效能浮動視窗</string>
+    <string name="gamebar_features">指標</string>
+    <string name="gamebar_stats_methods">影格率、使用率和溫度</string>
+    <string name="gamebar_ui_style">外觀</string>
+    <string name="gamebar_customizations">顏色、字型和手勢</string>
+    <string name="gamebar_records">記錄</string>
+    <string name="gamebar_fps_tracking_logs">已儲存的記錄</string>
+    <string name="gamebar_settings">設定</string>
+    <string name="gamebar_app_configs">應用程式和設定檔</string>
+    <string name="gamebar_fps_overlay">FPS 計數器</string>
+    <string name="gamebar_show_current_fps">顯示應用程式每秒呈現的影格數</string>
+    <string name="gamebar_fps_display_mode">計數器顯示內容</string>
+    <string name="gamebar_select_fps_method">影格率測量方式</string>
+    <string name="gamebar_estimated_frame_interval">預估影格間隔</string>
+    <string name="gamebar_frame_interval_summary">根據每次取樣的影格率估算每個影格所需的毫秒數</string>
+    <string name="gamebar_device_temperature">裝置溫度</string>
+    <string name="gamebar_show_device_temperature">使用電池溫度感應器的讀數</string>
+    <string name="gamebar_cpu_usage">CPU 使用率</string>
+    <string name="gamebar_show_current_cpu_usage">顯示已使用的處理能力百分比</string>
+    <string name="gamebar_cpu_clock_speeds">CPU 時脈</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">顯示各核心的時脈（MHz）</string>
+    <string name="gamebar_cpu_temperature">CPU 溫度</string>
+    <string name="gamebar_show_cpu_temperature">顯示處理器溫度感應器的讀數（°C）</string>
+    <string name="gamebar_ram_usage">RAM 用量</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">顯示整部裝置已用的記憶體（MB）</string>
+    <string name="gamebar_ram_frequency">RAM 時脈</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">顯示記憶體匯流排頻率（MHz 或 GHz）</string>
+    <string name="gamebar_ram_temperature">RAM 溫度</string>
+    <string name="gamebar_show_current_ram_temperature">顯示記憶體溫度感應器的讀數（°C）</string>
+    <string name="gamebar_gpu_usage">GPU 使用率</string>
+    <string name="gamebar_show_gpu_usage_percentage">顯示已使用的圖形處理能力百分比</string>
+    <string name="gamebar_gpu_clock_speed">GPU 時脈</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">顯示圖形處理器時脈（MHz）</string>
+    <string name="gamebar_gpu_temperature">GPU 溫度</string>
+    <string name="gamebar_show_current_gpu_temperature">顯示圖形處理器溫度感應器的讀數（°C）</string>
+    <string name="gamebar_text_size">文字大小</string>
+    <string name="gamebar_background_transparency">背景不透明度</string>
+    <string name="gamebar_overlay_background_color">背景顏色</string>
+    <string name="gamebar_overlay_corner_radius">圓角大小</string>
+    <string name="gamebar_overlay_padding">內距</string>
+    <string name="gamebar_item_spacing">指標間距</string>
+    <string name="gamebar_overlay_length">浮動視窗寬度</string>
+    <string name="gamebar_update_interval">更新間隔</string>
+    <string name="gamebar_stat_title_color">標籤顏色</string>
+    <string name="gamebar_stat_value_color">數值顏色</string>
+    <string name="gamebar_overlay_font_style">浮動視窗字型</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">選取前可預覽各種字型的效果</string>
+    <string name="gamebar_overlay_format">浮動視窗格式</string>
+    <string name="gamebar_split_config">指標配置</string>
+    <string name="gamebar_split_mode">排列方向</string>
+    <string name="gamebar_overlay_gesture_controls">浮動視窗手勢</string>
+    <string name="gamebar_enable_single_tap">輕觸</string>
+    <string name="gamebar_tap_once_to_perform_an_action">輕觸浮動視窗一下即可執行所選動作</string>
+    <string name="gamebar_single_tap_function">輕觸動作</string>
+    <string name="gamebar_enable_double_tap">輕觸兩下</string>
+    <string name="gamebar_double_tap_to_perform_an_action">輕觸浮動視窗兩下即可執行所選動作</string>
+    <string name="gamebar_double_tap_function">輕觸兩下的動作</string>
+    <string name="gamebar_enable_long_press">按住</string>
+    <string name="gamebar_long_press_to_perform_an_action">按住達到下方設定的時間後執行所選動作</string>
+    <string name="gamebar_long_press_function">按住時的動作</string>
+    <string name="gamebar_long_press_duration">按住時間</string>
+    <string name="gamebar_floating_recording_control">浮動記錄按鈕</string>
+    <string name="gamebar_recording_control_summary">隱藏浮動視窗時仍可記錄影格率。拖曳按鈕即可移動</string>
+    <string name="gamebar_theme_and_appearance">應用程式外觀</string>
+    <string name="gamebar_amoled_black_theme">AMOLED 純黑主題</string>
+    <string name="gamebar_amoled_theme_summary">將 GameBar 頁面和資訊卡的背景設為純黑色</string>
+    <string name="gamebar_per_app_gamebar">個別應用程式的 GameBar 設定</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">自動顯示浮動視窗</string>
+    <string name="gamebar_auto_enable_summary">即使主開關已關閉，也會在所選應用程式顯示浮動視窗</string>
+    <string name="gamebar_configure_apps">選擇應用程式</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">指定哪些應用程式會自動顯示浮動視窗</string>
+    <string name="gamebar_launcher_icon">GameBar 圖示</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">可從應用程式匣開啟 GameBar</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">可套用、重新命名、匯出或刪除設定檔</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">在玩遊戲或使用其他應用程式時，即時查看裝置效能</string>
+    <string name="gamebar_about_author">由 kenway214 開發</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">回報問題</string>
+    <string name="gamebar_support">支援</string>
+    <string name="gamebar_guide">指南</string>
+    <string name="gamebar_log_started">已開始記錄 %1$s 的資料</string>
+    <string name="gamebar_log_ended">已停止記錄 %1$s 的資料</string>
+    <string name="gamebar_recording_save_failed">無法儲存記錄。資料已保留，請釋出儲存空間後再試著停止記錄。</string>
+    <string name="gamebar_select_overlay_font">選擇浮動視窗字型</string>
+    <string name="gamebar_system_default">系統預設</string>
+    <string name="gamebar_font_changed_to">字型已變更為 %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">無法建立圖片</string>
+    <string name="gamebar_fps_graphics_share_subject">影格率記錄：%1$s</string>
+    <string name="gamebar_share_fps_graphics">分享本次記錄的圖片</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">電池溫度 (°C)</string>
+    <string name="gamebar_battery_temp">電池溫度</string>
+    <string name="gamebar_estimated_frame_interval_ms">預估影格間隔 (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU 使用率 (%)</string>
+    <string name="gamebar_total">總共</string>
+    <string name="gamebar_cpu_freq_mhz">CPU 時脈 (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU 溫度 (°C)</string>
+    <string name="gamebar_temp">溫度</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU 時脈 (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">使用率 (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU 溫度 (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM 用量 (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM 時脈 (MHz)</string>
+    <string name="gamebar_ram_freq">RAM 時脈</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM 溫度 (°C)</string>
+    <string name="gamebar_ram_temp">RAM 溫度</string>
+    <string name="gamebar_power_w">功率 (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">電量 (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">電池電量 (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">電量 (%)</string>
+    <string name="gamebar_fps_metrics">影格率指標</string>
+    <string name="gamebar_avg_fps">平均影格率</string>
+    <string name="gamebar_min_fps">最低影格率</string>
+    <string name="gamebar_max_fps">最高影格率</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">最低 1% 樣本的平均影格率</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">最低 0.1% 樣本的平均影格率</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">最低 5% 樣本的平均影格率</string>
+    <string name="gamebar_fps_variance">影格率變異數</string>
+    <string name="gamebar_fps_std_deviation">影格率標準差</string>
+    <string name="gamebar_smoothness">流暢度</string>
+    <string name="gamebar_frame_interval_section">預估影格間隔 (ms)</string>
+    <string name="gamebar_avg_sample_interval">平均間隔</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">最長 1% 間隔的平均值</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">最長 0.1% 間隔的平均值</string>
+    <string name="gamebar_sample_interval_variance">間隔變異數</string>
+    <string name="gamebar_sample_interval_std_deviation">間隔標準差</string>
+    <string name="gamebar_cpu_metrics">CPU 指標</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">CPU 總使用率 (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU 溫度 (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">電池溫度 (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU 指標</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU 使用率 (%)</string>
+    <string name="gamebar_samples_at_session_peak">達到本次最高時脈的樣本比例</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU 溫度 (°C)</string>
+    <string name="gamebar_ram_memory_metrics">記憶體指標</string>
+    <string name="gamebar_power_metrics">耗電量</string>
+    <string name="gamebar_total_power_consumption">消耗的能量</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">電量降幅 (%)</string>
+    <string name="gamebar_average_power_consumption">平均功率</string>
+    <string name="gamebar_battery_drain_rate">每小時耗電量</string>
+    <string name="gamebar_res">解析度：%1$s</string>
+    <string name="gamebar_max">最高</string>
+    <string name="gamebar_min">最低</string>
+    <string name="gamebar_average">平均</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">最低 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">最低 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">最低 5%</string>
+    <string name="gamebar_temperature">溫度</string>
+    <string name="gamebar_power_watt">功率 (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">最高：%1$s</string>
+    <string name="gamebar_chart_min_value">最低：%1$s</string>
+    <string name="gamebar_chart_avg_value">平均：%1$s</string>
+    <string name="gamebar_frame_time">預估間隔</string>
+    <string name="gamebar_frequency_mhz">頻率 (MHz)</string>
+    <string name="gamebar_frequency">頻率</string>
+    <string name="gamebar_power">功率</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">第 %1$s 組 (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">最高 %1$s / 最低 %2$s / 平均 %3$s</string>
+    <string name="gamebar_per_cluster_metrics">各 CPU 核心群組的指標</string>
+    <string name="gamebar_little">第 1 組</string>
+    <string name="gamebar_mid">第 2 組</string>
+    <string name="gamebar_big">第 3 組</string>
+    <string name="gamebar_cluster_number">第 %1$s 組</string>
+    <string name="gamebar_avg_observed_peak">%1$s（平均值和實測峰值）</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">請先開啟遊戲，再開始記錄</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">請等待上一筆記錄儲存完畢</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">已離開應用程式，記錄已停止</string>
+    <string name="gamebar_quick_load_preset">套用設定檔</string>
+    <string name="gamebar_close">✕ 關閉</string>
+    <string name="gamebar_created">建立時間：%1$s</string>
+    <string name="gamebar_loaded">已套用設定檔：%1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">尚無設定檔\n\n請前往 GameBar 設定\n建立設定檔</string>
+    <string name="gamebar_search_sessions">搜尋記錄</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"平均功率：%1$s   時間長度：%2$s"</string>
+    <string name="gamebar_avg_fps_badge">平均影格率</string>
+    <string name="gamebar_recording_unreadable">無法分析記錄。檔案無法讀取或沒有有效的影格率資料。</string>
+    <string name="gamebar_back_to_recordings">返回記錄清單</string>
+    <string name="gamebar_session_csv_saved">本次記錄已儲存為 CSV 檔案</string>
+    <string name="gamebar_failed_to_save_csv">無法儲存 CSV 檔案</string>
+    <string name="gamebar_share_options">分享選項</string>
+    <string name="gamebar_share_session_log_csv">分享記錄 (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">分享圖表 (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">分享統計資料 (PNG)</string>
+    <string name="gamebar_save_options">儲存選項</string>
+    <string name="gamebar_save_as_csv">另存為 CSV 檔案</string>
+    <string name="gamebar_save_graphics_charts_png">儲存圖表 (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">圖片已儲存至「下載」資料夾</string>
+    <string name="gamebar_failed_to_save_graphics">無法儲存圖片</string>
+    <string name="gamebar_save_graphics_stats_png">儲存統計資料 (PNG)</string>
+    <string name="gamebar_description">記錄說明</string>
+    <string name="gamebar_charts">圖表</string>
+    <string name="gamebar_detailed_stats">詳細統計資料</string>
+    <string name="gamebar_app_ram_usage_mb">應用程式使用的 RAM (MB)</string>
+    <string name="gamebar_app_ram">應用程式 RAM</string>
+    <string name="gamebar_fps_standard_deviation">影格率標準差</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s（平均時脈和實測最高時脈）</string>
+    <string name="gamebar_no_data">沒有資料</string>
+    <string name="gamebar_cluster_core_range">第 %1$s 組 %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">無法讀取本次記錄檔</string>
+    <string name="gamebar_session_log_share_subject">影格率記錄檔</string>
+    <string name="gamebar_session_log_share_text">影格率記錄檔：%1$s</string>
+    <string name="gamebar_share_session_log">分享本次記錄檔</string>
+    <string name="gamebar_failed_to_share_session_log">無法分享本次記錄檔</string>
+    <string name="gamebar_length_edit_mode_enabled">左右拖曳即可調整寬度</string>
+    <string name="gamebar_length_edit_mode_disabled">已結束寬度調整模式</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">浮動視窗寬度：%1$s dp（調整中）</string>
+    <string name="gamebar_collecting">正在收集資料…</string>
+    <string name="gamebar_current_fps">FPS：%1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">最低 1%%：%1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">最低 0.1%%：%1$s</string>
+    <string name="gamebar_est_interval">預估間隔</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU 溫度</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU 時脈</string>
+    <string name="gamebar_gpu_temp">GPU 溫度</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU 時脈 "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"影格率統計 "</string>
+    <string name="gamebar_gamebar_preset">GameBar 設定檔：%1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">首頁</string>
+    <string name="gamebar_gestures_tab">手勢</string>
+    <string name="gamebar_navigate_back">返回</string>
+    <string name="gamebar_nav_fps_record">記錄</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (預設)"</string>
+    <string name="gamebar_reset_to_default">還原為預設狀態</string>
+    <string name="gamebar_search_fonts">搜尋字型</string>
+    <string name="gamebar_font_name">字型名稱</string>
+    <string name="gamebar_fps_low_insufficient_samples">計算最低 1%% 和 0.1%% 樣本的平均影格率分別需要 %1$d 和 %2$d 個有效樣本。本次記錄有 %3$d 個，無法取得的讀數不列入計算。</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">原始顏色</string>
+    <string name="new_color">新顏色</string>
+    <string name="reset_picker_color">還原原始顏色</string>
+    <string name="color_field">飽和度和亮度</string>
+    <string name="color_field_hint">拖曳以選擇深淺，並在下方調整色相。</string>
+    <string name="color_field_value">飽和度 %1$d%%，亮度 %2$d%%</string>
+    <string name="fine_tune_color">微調顏色</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">紅色</string>
+    <string name="green_channel">綠色</string>
+    <string name="blue_channel">藍色</string>
+    <string name="alpha_channel">不透明度</string>
+    <string name="hex_color">十六進位色碼</string>
+    <string name="hex_invalid">請輸入有效的十六進位色碼，例如 6750A4。</string>
+    <string name="hex_invalid_alpha">請輸入 6 位數的 RGB 或 8 位數的 ARGB 十六進位色碼，例如 806750A4。</string>
+    <string name="hue">色相</string>
+    <string name="saturation">飽和度</string>
+    <string name="brightness">亮度</string>
+    <string name="pick_wallpaper">從桌布挑選顏色</string>
+    <string name="pick_image">匯入圖片</string>
+    <string name="use_color">使用這個顏色</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">輕觸圖片即可選取顏色。</string>
+    <string name="wallpaper_image_unavailable">無法使用桌布</string>
+    <string name="image_load_failed">無法載入圖片</string>
+    <string name="wallpaper_extracted_colors">桌布顏色</string>
+    <string name="picker_swatch_color">顏色 %1$s</string>
+    <string name="show_color_presets">顯示預設顏色</string>
+    <string name="hide_color_presets">隱藏預設顏色</string>
+    <string name="color_presets_shades">色階</string>
+    <string name="adjust_color">調整顏色</string>
+    <string name="image_palette">從圖片選取顏色</string>
+    <string name="default_color">使用預設值</string>
+</resources>

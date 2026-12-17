@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2025 kenway214
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- GameBar -->
+    <string name="app_title">GameBar</string>
+    <string name="tile_add">타일 추가</string>
+    <string name="tile_added">타일 추가됨</string>
+    <string name="tile_not_added">타일이 추가되지 않음</string>
+    <string name="tile_already_added">타일이 이미 추가되어 있음</string>
+    <string name="tile_on">사용</string>
+    <string name="tile_off">사용 안 함</string>
+
+    <!-- GameBar Overlay -->
+    <string name="game_bar_title">GameBar</string>
+    <string name="game_bar_summary">다른 앱 위에 FPS, 온도, 리소스 사용량을 표시합니다</string>
+    <string name="overlay_permission_required">GameBar가 다른 앱 위에 표시되도록 허용하세요.</string>
+    <string name="overlay_permission_granted">이제 GameBar를 다른 앱 위에 표시할 수 있습니다.</string>
+    <string name="overlay_permission_denied">GameBar를 다른 앱 위에 표시하려면 권한이 필요합니다.</string>
+    <string name="game_bar_tile_label">GameBar</string>
+    <string name="game_bar_tile_description">성능 패널 표시 또는 숨기기</string>
+    <string name="game_bar_user_guide">사용자 가이드</string>
+
+    <!-- ColorPicker -->
+    <string name="gamebar_presets">프리셋</string>
+
+    <!-- Toast Messages - Overlay -->
+    <string name="toast_overlay_format">패널 형식: %s</string>
+    <string name="toast_auto_logging_enabled">이 앱의 로그는 자동으로 저장됩니다.</string>
+    <string name="toast_manual_logging_stopped">수동 로그가 저장되었습니다.</string>
+    <string name="toast_capture_stopped">수집을 중지하고 데이터를 내보냈습니다.</string>
+    <string name="toast_capture_started">데이터 수집을 시작했습니다.</string>
+    <string name="toast_screenshot_taken">스크린샷을 찍었습니다.</string>
+    <string name="toast_screenshot_failed">스크린샷을 찍을 수 없습니다.</string>
+    <string name="toast_screen_recorder_unavailable">화면 녹화 기능을 사용할 수 없습니다.</string>
+    <string name="toast_screen_recording_started">화면 녹화를 시작했습니다.</string>
+    <string name="toast_screen_recording_stopped">화면 녹화를 중지했습니다.</string>
+    <string name="toast_screen_recording_failed">화면 녹화를 시작하거나 중지할 수 없습니다.</string>
+    <string name="toast_manual_logging_started">%s 수동 로그 기록을 시작했습니다.</string>
+    <string name="toast_manual_logging_started_pkg">%s 수동 로그 기록을 시작했습니다.</string>
+
+    <!-- Toast Messages - Logs -->
+    <string name="toast_error_initializing">로그 모니터 시작 오류: %s</string>
+    <string name="toast_no_manual_logs">수동 로그가 없습니다.</string>
+    <string name="toast_failed_analyze_log">로그를 분석할 수 없습니다.</string>
+    <string name="toast_file_location">파일 위치: %s</string>
+    <string name="toast_file_saved_at">파일 저장 위치: %s</string>
+    <string name="toast_log_deleted">로그가 삭제되었습니다.</string>
+    <string name="toast_log_delete_failed">로그를 삭제할 수 없습니다.</string>
+    <string name="toast_error_deleting_file">파일 삭제 오류: %s</string>
+    <string name="toast_error_loading_apps">앱 로드 오류: %s</string>
+    <string name="toast_error_loading_logs">로그 로드 오류: %s</string>
+    <string name="toast_saved_file">저장됨: %s</string>
+    <string name="toast_failed_save">저장 실패: %s</string>
+    <string name="toast_error_generic">오류: %s</string>
+    <string name="toast_graphics_ready">이미지를 공유할 준비가 되었습니다.</string>
+    <string name="toast_failed_share">공유 실패: %s</string>
+
+    <!-- Dialog Titles -->
+    <string name="dialog_title_manual_logs">수동 로그</string>
+    <string name="dialog_title_analyzing_log">로그 분석 중…</string>
+    <string name="dialog_title_delete_log">로그 파일을 삭제할까요?</string>
+    <string name="dialog_title_session_analytics">📊 세션 분석</string>
+
+    <!-- Dialog Messages -->
+    <string name="dialog_message_analyzing">세션 데이터 처리 중</string>
+    <string name="dialog_message_delete_log">이 작업은 실행취소할 수 없습니다.\n\n%s</string>
+
+    <!-- Button Labels -->
+    <string name="button_close">닫기</string>
+    <string name="button_delete">삭제</string>
+    <string name="button_cancel">취소</string>
+    <string name="button_actions">⋮ 작업</string>
+    <string name="button_capturing">수집 중…</string>
+    <string name="button_start_capture">수집 시작</string>
+    <string name="button_enable_per_app">앱별 로그 기록 사용</string>
+    <string name="button_no_apps_enabled">선택된 앱 없음</string>
+    <string name="button_per_app_active">앱별 로그 기록 사용 중</string>
+
+    <!-- Intent Chooser Titles -->
+    <string name="chooser_share_log">로그 파일 공유</string>
+    <string name="chooser_share_graphics">그래프 공유</string>
+
+    <!-- Intent Extras -->
+    <string name="intent_extra_subject">GameBar 성능 로그</string>
+    <string name="intent_extra_text">GameBar 성능 로그: %s</string>
+
+    <!-- Search Hints -->
+    <string name="hint_search_logs">로그 검색</string>
+    <string name="hint_search_apps">앱 검색</string>
+
+    <!-- Preset Management -->
+    <string name="preset_category_title">설정 및 프리셋</string>
+    <string name="preset_category_summary">디자인, 앱별 설정, 프리셋을 관리합니다</string>
+    <string name="preset_save_current">현재 설정 저장</string>
+    <string name="preset_save_current_summary">현재 설정을 다시 사용할 수 있도록 프리셋을 만듭니다</string>
+    <string name="preset_import">프리셋 가져오기</string>
+    <string name="preset_import_summary">내보낸 프리셋을 저장된 목록에 추가합니다</string>
+    <string name="preset_reset_default">설정 초기화</string>
+    <string name="preset_reset_default_summary">패널의 표시 항목, 디자인, 동작을 기본값으로 되돌립니다</string>
+    <string name="preset_saved_presets">저장된 프리셋</string>
+    <string name="preset_no_presets">저장된 프리셋이 없습니다.</string>
+    <string name="preset_no_presets_desc">현재 설정을 저장하여 프리셋을 만드세요.</string>
+
+    <!-- Preset Dialog Titles -->
+    <string name="dialog_title_save_preset">프리셋 저장</string>
+    <string name="dialog_title_rename_preset">프리셋 이름 변경</string>
+    <string name="dialog_title_delete_preset">프리셋을 삭제할까요?</string>
+    <string name="dialog_title_preset_options">프리셋 옵션</string>
+
+    <!-- Preset Dialog Messages -->
+    <string name="dialog_message_preset_name">프리셋 이름을 입력하세요.</string>
+    <string name="dialog_message_delete_preset">이 작업은 실행취소할 수 없습니다.\n\n%s</string>
+    <string name="dialog_message_load_preset">이 프리셋을 적용해 현재 설정을 바꿀까요?</string>
+    <string name="dialog_message_reset_default">현재 패널 설정이 변경됩니다.\n\n저장된 프리셋은 유지됩니다.</string>
+
+    <!-- Preset Actions -->
+    <string name="preset_action_load">적용</string>
+    <string name="preset_action_export">내보내기</string>
+    <string name="preset_action_rename">이름 바꾸기</string>
+    <string name="preset_action_delete">삭제</string>
+
+    <!-- Preset Toast Messages -->
+    <string name="toast_preset_saved">저장한 프리셋: %s</string>
+    <string name="toast_preset_loaded">적용한 프리셋: %s</string>
+    <string name="toast_preset_deleted">프리셋이 삭제되었습니다.</string>
+    <string name="toast_preset_renamed">프리셋 이름이 변경되었습니다.</string>
+    <string name="toast_preset_exported">프리셋 내보내기 위치: %s</string>
+    <string name="toast_preset_imported">프리셋을 가져왔습니다.</string>
+    <string name="toast_preset_save_failed">프리셋을 저장할 수 없습니다.</string>
+    <string name="toast_preset_load_failed">프리셋을 적용할 수 없습니다.</string>
+    <string name="toast_preset_delete_failed">프리셋을 삭제할 수 없습니다.</string>
+    <string name="toast_preset_export_failed">프리셋을 내보낼 수 없습니다.</string>
+    <string name="toast_preset_import_failed">프리셋을 가져올 수 없습니다.</string>
+    <string name="toast_preset_name_empty">프리셋 이름을 입력하세요.</string>
+    <string name="toast_preset_reset_success">설정을 기본값으로 초기화했습니다.</string>
+
+    <!-- Preset Hints -->
+    <string name="hint_preset_name">프리셋 이름</string>
+    <string name="preset_created">생성일: %s</string>
+
+    <!-- Long Press Warning -->
+    <string name="warning_longpress_change_title">프리셋 바로가기를 변경할까요?</string>
+    <string name="warning_longpress_change_message">패널을 길게 터치하면 다른 작업이 실행됩니다.\n\n다음 두 가지 방법으로 계속 프리셋을 적용할 수 있습니다.\n• GameBar의 프리셋 탭에서 선택\n• 패널에서 다른 동작 사용\n\n바로가기를 변경할까요?</string>
+    <string name="warning_longpress_checkbox">다시 표시하지 않음</string>
+    <string name="warning_proceed">변경</string>
+    <string name="warning_cancel">취소</string>
+
+    <!-- Show/Hide Launcher Icon -->
+    <string name="show_launcher_icon">앱 서랍 아이콘</string>
+    <string name="fps_record_title">FPS 기록</string>
+    <string name="fps_record_summary">세션별 그래프와 통계를 표시합니다</string>
+    <string name="fps_record_empty">기록된 세션 없음</string>
+    <string name="fps_record_stats_title">세션 요약</string>
+
+    <string name="gamebar_configure_per_app_gamebar">선택한 앱에서 GameBar 사용</string>
+    <string name="gamebar_basic_current_fps_only">기본(현재 FPS만)</string>
+    <string name="gamebar_advanced_current_1_percent_0_1_percent_low" formatted="false">고급(현재 FPS, 하위 1% 및 0.1% 평균)</string>
+    <string name="gamebar_new_api_default">Android API(기본값)</string>
+    <string name="gamebar_legacy_sysfs">직접 읽기(이전 방식)</string>
+    <string name="gamebar_every_500ms">500 ms마다</string>
+    <string name="gamebar_every_second">1초마다</string>
+    <string name="gamebar_every_2_seconds">2초마다</string>
+    <string name="gamebar_every_5_seconds">5초마다</string>
+    <string name="gamebar_full">전체</string>
+    <string name="gamebar_minimal">간단히</string>
+    <string name="gamebar_side_by_side">가로</string>
+    <string name="gamebar_stacked">세로</string>
+    <string name="gamebar_no_action">작업 없음</string>
+    <string name="gamebar_start_stop_fps_logging">FPS 기록 시작 또는 중지</string>
+    <string name="gamebar_length_adjustment_mode">패널 너비 조절</string>
+    <string name="gamebar_toggle_full_minimal_format">전체 보기와 간단히 보기 전환</string>
+    <string name="gamebar_open_gamebar_settings">GameBar 설정 열기</string>
+    <string name="gamebar_take_screenshot">스크린샷 찍기</string>
+    <string name="gamebar_start_stop_screen_record">화면 녹화 시작 또는 중지</string>
+    <string name="gamebar_load_preset_quick">프리셋 적용</string>
+    <string name="gamebar_0_5_seconds">0.5초</string>
+    <string name="gamebar_1_second">1초</string>
+    <string name="gamebar_2_seconds">2초</string>
+    <string name="gamebar_3_seconds">3초</string>
+    <string name="gamebar_overlay_features">패널 표시 항목</string>
+    <string name="gamebar_customization">맞춤설정</string>
+    <string name="gamebar_overlay_features_and_fps_method">표시할 항목과 FPS 측정 방법을 설정합니다</string>
+    <string name="gamebar_customization_summary">색상, 항목 배치, 동작 바로가기를 조정합니다</string>
+    <string name="gamebar_main_switch">기본 스위치</string>
+    <string name="gamebar_enable_gamebar_overlay">성능 패널</string>
+    <string name="gamebar_features">측정 항목</string>
+    <string name="gamebar_stats_methods">FPS, 사용량, 온도</string>
+    <string name="gamebar_ui_style">디자인</string>
+    <string name="gamebar_customizations">색상, 글꼴, 동작</string>
+    <string name="gamebar_records">기록</string>
+    <string name="gamebar_fps_tracking_logs">기록된 세션</string>
+    <string name="gamebar_settings">설정</string>
+    <string name="gamebar_app_configs">앱 및 프리셋</string>
+    <string name="gamebar_fps_overlay">FPS 카운터</string>
+    <string name="gamebar_show_current_fps">앱이 초당 표시하는 프레임 수를 보여 줍니다</string>
+    <string name="gamebar_fps_display_mode">카운터 세부정보</string>
+    <string name="gamebar_select_fps_method">FPS 측정 방법</string>
+    <string name="gamebar_estimated_frame_interval">예상 프레임 간격</string>
+    <string name="gamebar_frame_interval_summary">각 FPS 샘플에서 프레임당 소요 시간을 밀리초 단위로 계산합니다</string>
+    <string name="gamebar_device_temperature">기기 온도</string>
+    <string name="gamebar_show_device_temperature">배터리 온도 센서를 사용합니다</string>
+    <string name="gamebar_cpu_usage">CPU 사용률</string>
+    <string name="gamebar_show_current_cpu_usage">전체 처리 용량 중 사용 중인 비율을 표시합니다</string>
+    <string name="gamebar_cpu_clock_speeds">CPU 주파수</string>
+    <string name="gamebar_show_current_cpu_clock_speeds_for_each_core">각 코어의 주파수를 MHz 단위로 표시합니다</string>
+    <string name="gamebar_cpu_temperature">CPU 온도</string>
+    <string name="gamebar_show_cpu_temperature">프로세서 온도 센서의 측정값을 °C로 표시합니다</string>
+    <string name="gamebar_ram_usage">RAM 사용량</string>
+    <string name="gamebar_show_current_ram_usage_in_mb">기기 전체의 메모리 사용량을 MB 단위로 표시합니다</string>
+    <string name="gamebar_ram_frequency">RAM 주파수</string>
+    <string name="gamebar_show_current_ram_frequency_bus_in_ghz">메모리 버스 주파수를 MHz 또는 GHz 단위로 표시합니다</string>
+    <string name="gamebar_ram_temperature">RAM 온도</string>
+    <string name="gamebar_show_current_ram_temperature">메모리 온도 센서의 측정값을 °C로 표시합니다</string>
+    <string name="gamebar_gpu_usage">GPU 사용률</string>
+    <string name="gamebar_show_gpu_usage_percentage">그래픽 처리 용량 중 사용 중인 비율을 표시합니다</string>
+    <string name="gamebar_gpu_clock_speed">GPU 주파수</string>
+    <string name="gamebar_show_current_gpu_clock_frequency">그래픽 프로세서의 주파수를 MHz 단위로 표시합니다</string>
+    <string name="gamebar_gpu_temperature">GPU 온도</string>
+    <string name="gamebar_show_current_gpu_temperature">그래픽 프로세서 온도 센서의 측정값을 °C로 표시합니다</string>
+    <string name="gamebar_text_size">텍스트 크기</string>
+    <string name="gamebar_background_transparency">배경 불투명도</string>
+    <string name="gamebar_overlay_background_color">배경색</string>
+    <string name="gamebar_overlay_corner_radius">모서리 둥글기</string>
+    <string name="gamebar_overlay_padding">가장자리 여백</string>
+    <string name="gamebar_item_spacing">항목 간격</string>
+    <string name="gamebar_overlay_length">패널 너비</string>
+    <string name="gamebar_update_interval">업데이트 간격</string>
+    <string name="gamebar_stat_title_color">라벨 색상</string>
+    <string name="gamebar_stat_value_color">값 색상</string>
+    <string name="gamebar_overlay_font_style">패널 글꼴</string>
+    <string name="gamebar_choose_custom_font_for_overlay_text">선택하기 전에 각 글꼴을 미리 볼 수 있습니다</string>
+    <string name="gamebar_overlay_format">패널 형식</string>
+    <string name="gamebar_split_config">항목 배치</string>
+    <string name="gamebar_split_mode">방향</string>
+    <string name="gamebar_overlay_gesture_controls">패널 동작</string>
+    <string name="gamebar_enable_single_tap">한 번 탭하기</string>
+    <string name="gamebar_tap_once_to_perform_an_action">패널을 한 번 탭하면 선택한 바로가기가 실행됩니다</string>
+    <string name="gamebar_single_tap_function">한 번 탭할 때 실행할 작업</string>
+    <string name="gamebar_enable_double_tap">두 번 탭하기</string>
+    <string name="gamebar_double_tap_to_perform_an_action">패널을 두 번 탭하면 선택한 바로가기가 실행됩니다</string>
+    <string name="gamebar_double_tap_function">두 번 탭할 때 실행할 작업</string>
+    <string name="gamebar_enable_long_press">길게 터치하기</string>
+    <string name="gamebar_long_press_to_perform_an_action">아래에 설정한 시간이 지나면 바로가기가 실행됩니다</string>
+    <string name="gamebar_long_press_function">길게 터치할 때 실행할 작업</string>
+    <string name="gamebar_long_press_duration">길게 터치하는 시간</string>
+    <string name="gamebar_floating_recording_control">플로팅 기록 버튼</string>
+    <string name="gamebar_recording_control_summary">패널이 숨겨져 있어도 FPS를 기록합니다. 버튼을 드래그하여 이동하세요</string>
+    <string name="gamebar_theme_and_appearance">앱 디자인</string>
+    <string name="gamebar_amoled_black_theme">AMOLED 블랙 테마</string>
+    <string name="gamebar_amoled_theme_summary">GameBar 페이지와 카드에 검은색 배경을 사용합니다</string>
+    <string name="gamebar_per_app_gamebar">앱별 GameBar 설정</string>
+    <string name="gamebar_auto_enable_gamebar_for_selected_apps">패널 자동 표시</string>
+    <string name="gamebar_auto_enable_summary">기본 스위치가 꺼져 있어도 선택한 앱에 패널을 표시합니다</string>
+    <string name="gamebar_configure_apps">앱 선택</string>
+    <string name="gamebar_choose_which_apps_will_auto_enable_gamebar">패널을 자동으로 표시할 앱을 지정합니다</string>
+    <string name="gamebar_launcher_icon">GameBar 아이콘</string>
+    <string name="gamebar_show_or_hide_gamebar_icon_in_launcher">앱 서랍에서 GameBar를 열 수 있습니다</string>
+    <string name="gamebar_view_and_manage_your_saved_presets">프리셋을 적용하거나 이름을 변경하고 내보내거나 삭제할 수 있습니다</string>
+    <!-- %1$s is the installed application version. -->
+    <string name="gamebar_about_version">GameBar v%1$s</string>
+    <string name="gamebar_about_description">게임이나 다른 앱을 사용하는 동안 실시간으로 기기 성능을 확인하세요</string>
+    <string name="gamebar_about_author">개발자: kenway214</string>
+    <string name="gamebar_github">GitHub</string>
+    <string name="gamebar_issues">문제 신고</string>
+    <string name="gamebar_support">지원</string>
+    <string name="gamebar_guide">가이드</string>
+    <string name="gamebar_log_started">%1$s 기록을 시작했습니다.</string>
+    <string name="gamebar_log_ended">%1$s 기록을 중지했습니다.</string>
+    <string name="gamebar_recording_save_failed">기록을 저장할 수 없습니다. 데이터는 유지됩니다. 저장공간을 확보한 후 다시 기록을 중지해 보세요.</string>
+    <string name="gamebar_select_overlay_font">패널 글꼴 선택</string>
+    <string name="gamebar_system_default">시스템 기본값</string>
+    <string name="gamebar_font_changed_to">글꼴 변경됨: %1$s</string>
+    <string name="gamebar_could_not_generate_graphics">이미지를 만들 수 없습니다.</string>
+    <string name="gamebar_fps_graphics_share_subject">FPS 기록: %1$s</string>
+    <string name="gamebar_share_fps_graphics">세션 이미지 공유</string>
+    <string name="gamebar_fps">FPS</string>
+    <string name="gamebar_battery_temp_degrees_c">배터리 온도 (°C)</string>
+    <string name="gamebar_battery_temp">배터리 온도</string>
+    <string name="gamebar_estimated_frame_interval_ms">예상 프레임 간격 (ms)</string>
+    <string name="gamebar_cpu_usage_percent" formatted="false">CPU 사용률 (%)</string>
+    <string name="gamebar_total">전체</string>
+    <string name="gamebar_cpu_freq_mhz">CPU 주파수 (MHz)</string>
+    <string name="gamebar_cpu_temp_degrees_c">CPU 온도 (°C)</string>
+    <string name="gamebar_temp">온도</string>
+    <string name="gamebar_gpu_frequency_mhz">GPU 주파수 (MHz)</string>
+    <string name="gamebar_usage_percent" formatted="false">사용률 (%)</string>
+    <string name="gamebar_gpu_temp_degrees_c">GPU 온도 (°C)</string>
+    <string name="gamebar_ram_usage_mb">RAM 사용량 (MB)</string>
+    <string name="gamebar_ram_frequency_mhz">RAM 주파수 (MHz)</string>
+    <string name="gamebar_ram_freq">RAM 주파수</string>
+    <string name="gamebar_ram_temp_degrees_c">RAM 온도 (°C)</string>
+    <string name="gamebar_ram_temp">RAM 온도</string>
+    <string name="gamebar_power_w">전력 (W)</string>
+    <string name="gamebar_capacity_percent_axis" formatted="false">충전량 (%)</string>
+    <string name="gamebar_battery_level_percent" formatted="false">배터리 잔량 (%)</string>
+    <string name="gamebar_capacity_percent_legend" formatted="false">충전량 (%)</string>
+    <string name="gamebar_fps_metrics">FPS 통계</string>
+    <string name="gamebar_avg_fps">평균 FPS</string>
+    <string name="gamebar_min_fps">최저 FPS</string>
+    <string name="gamebar_max_fps">최고 FPS</string>
+    <string name="gamebar_sample_1_percent_low_fps" formatted="false">하위 1% 샘플의 평균 FPS</string>
+    <string name="gamebar_sample_0_1_percent_low_fps" formatted="false">하위 0.1% 샘플의 평균 FPS</string>
+    <string name="gamebar_5_percent_low_fps" formatted="false">하위 5% 샘플의 평균 FPS</string>
+    <string name="gamebar_fps_variance">FPS 분산</string>
+    <string name="gamebar_fps_std_deviation">FPS 표준 편차</string>
+    <string name="gamebar_smoothness">부드러움</string>
+    <string name="gamebar_frame_interval_section">예상 프레임 간격 (ms)</string>
+    <string name="gamebar_avg_sample_interval">평균 간격</string>
+    <string name="gamebar_1_percent_high_sample_interval" formatted="false">가장 긴 1%의 평균 간격</string>
+    <string name="gamebar_0_1_percent_high_sample_interval" formatted="false">가장 긴 0.1%의 평균 간격</string>
+    <string name="gamebar_sample_interval_variance">간격 분산</string>
+    <string name="gamebar_sample_interval_std_deviation">간격 표준 편차</string>
+    <string name="gamebar_cpu_metrics">CPU 통계</string>
+    <string name="gamebar_total_cpu_usage_percent" formatted="false">총 CPU 사용률 (%)</string>
+    <string name="gamebar_cpu_temperature_degrees_c">CPU 온도 (°C)</string>
+    <string name="gamebar_device_temp_battery_degrees_c">배터리 온도 (°C)</string>
+    <string name="gamebar_gpu_metrics">GPU 통계</string>
+    <string name="gamebar_gpu_usage_percent" formatted="false">GPU 사용률 (%)</string>
+    <string name="gamebar_samples_at_session_peak">세션 최고 주파수에서 측정된 샘플 비율</string>
+    <string name="gamebar_gpu_temperature_degrees_c">GPU 온도 (°C)</string>
+    <string name="gamebar_ram_memory_metrics">메모리 통계</string>
+    <string name="gamebar_power_metrics">에너지 사용량</string>
+    <string name="gamebar_total_power_consumption">소비 에너지</string>
+    <string name="gamebar_total_battery_percent_dropped" formatted="false">배터리 잔량 감소 (%)</string>
+    <string name="gamebar_average_power_consumption">평균 전력</string>
+    <string name="gamebar_battery_drain_rate">시간당 배터리 소모량</string>
+    <string name="gamebar_res">해상도: %1$s</string>
+    <string name="gamebar_max">최고</string>
+    <string name="gamebar_min">최저</string>
+    <string name="gamebar_average">평균</string>
+    <!-- Sample-based FPS statistic, not a measurement of individual frame times. -->
+    <string name="gamebar_sample_1_percent_low" formatted="false">하위 1%</string>
+    <string name="gamebar_sample_0_1_percent_low" formatted="false">하위 0.1%</string>
+    <string name="gamebar_5_percent_low" formatted="false">하위 5%</string>
+    <string name="gamebar_temperature">온도</string>
+    <string name="gamebar_power_watt">전력 (W)</string>
+    <!-- %1$s is a formatted value including its unit. The other chart footer values use the same format. -->
+    <string name="gamebar_chart_max_value">최고: %1$s</string>
+    <string name="gamebar_chart_min_value">최저: %1$s</string>
+    <string name="gamebar_chart_avg_value">평균: %1$s</string>
+    <string name="gamebar_frame_time">예상 간격</string>
+    <string name="gamebar_frequency_mhz">주파수 (MHz)</string>
+    <string name="gamebar_frequency">주파수</string>
+    <string name="gamebar_power">전력</string>
+    <!-- %1$s is the cluster number; %2$s is a space-separated list of CPU core numbers. -->
+    <string name="gamebar_cluster_cores">그룹 %1$s (%2$s)</string>
+    <!-- %1$s, %2$s and %3$s are formatted maximum, minimum and average values. -->
+    <string name="gamebar_max_min_avg">최고 %1$s / 최저 %2$s / 평균 %3$s</string>
+    <string name="gamebar_per_cluster_metrics">CPU 코어 그룹별 통계</string>
+    <string name="gamebar_little">그룹 1</string>
+    <string name="gamebar_mid">그룹 2</string>
+    <string name="gamebar_big">그룹 3</string>
+    <string name="gamebar_cluster_number">그룹 %1$s</string>
+    <string name="gamebar_avg_observed_peak">%1$s (평균 및 측정된 최댓값)</string>
+    <string name="gamebar_open_your_game_first_then_start_recording">먼저 게임을 연 다음 기록을 시작하세요.</string>
+    <string name="gamebar_previous_recording_is_still_being_saved">이전 기록이 저장될 때까지 기다려 주세요.</string>
+    <string name="gamebar_recording_stopped_app_minimized_switched">앱을 벗어나 기록이 중지되었습니다.</string>
+    <string name="gamebar_quick_load_preset">프리셋 적용</string>
+    <string name="gamebar_close">✕ 닫기</string>
+    <string name="gamebar_created">생성일: %1$s</string>
+    <string name="gamebar_loaded">적용한 프리셋: %1$s</string>
+    <string name="gamebar_preset_quick_loader_empty">저장된 프리셋 없음\n\nGameBar 설정에서\n프리셋을 만드세요</string>
+    <string name="gamebar_search_sessions">세션 검색</string>
+    <!-- %1$s is formatted power; %2$s is the session duration. -->
+    <string name="gamebar_power_time">"평균 전력: %1$s   시간: %2$s"</string>
+    <string name="gamebar_avg_fps_badge">평균 FPS</string>
+    <string name="gamebar_recording_unreadable">기록을 분석할 수 없습니다. 파일을 읽을 수 없거나 유효한 FPS 데이터가 없습니다.</string>
+    <string name="gamebar_back_to_recordings">기록으로 돌아가기</string>
+    <string name="gamebar_session_csv_saved">세션이 CSV로 저장되었습니다.</string>
+    <string name="gamebar_failed_to_save_csv">CSV를 저장할 수 없습니다.</string>
+    <string name="gamebar_share_options">공유 옵션</string>
+    <string name="gamebar_share_session_log_csv">기록 공유 (CSV)</string>
+    <string name="gamebar_share_graphics_charts_png">그래프 공유 (PNG)</string>
+    <string name="gamebar_share_graphics_stats_png">통계 공유 (PNG)</string>
+    <string name="gamebar_save_options">저장 옵션</string>
+    <string name="gamebar_save_as_csv">CSV로 저장</string>
+    <string name="gamebar_save_graphics_charts_png">그래프 저장 (PNG)</string>
+    <string name="gamebar_graphics_saved_to_downloads">이미지가 다운로드 폴더에 저장되었습니다.</string>
+    <string name="gamebar_failed_to_save_graphics">이미지를 저장할 수 없습니다.</string>
+    <string name="gamebar_save_graphics_stats_png">통계 저장 (PNG)</string>
+    <string name="gamebar_description">세션 설명</string>
+    <string name="gamebar_charts">그래프</string>
+    <string name="gamebar_detailed_stats">상세 통계</string>
+    <string name="gamebar_app_ram_usage_mb">앱 RAM 사용량 (MB)</string>
+    <string name="gamebar_app_ram">앱 RAM</string>
+    <string name="gamebar_fps_standard_deviation">FPS 표준 편차</string>
+    <!-- %1$s is a cluster name, such as Little, Mid or Big. -->
+    <string name="gamebar_named_cluster">%1$s</string>
+    <string name="gamebar_avg_observed_peak_freq">%1$s (평균 주파수 및 측정된 최고 주파수)</string>
+    <string name="gamebar_no_data">데이터 없음</string>
+    <string name="gamebar_cluster_core_range">그룹 %1$s %2$s</string>
+    <string name="gamebar_session_log_is_not_readable">세션 로그를 읽을 수 없습니다.</string>
+    <string name="gamebar_session_log_share_subject">세션 FPS 로그</string>
+    <string name="gamebar_session_log_share_text">세션 FPS 로그: %1$s</string>
+    <string name="gamebar_share_session_log">세션 로그 공유</string>
+    <string name="gamebar_failed_to_share_session_log">세션 로그를 공유할 수 없습니다.</string>
+    <string name="gamebar_length_edit_mode_enabled">옆으로 드래그하여 너비를 조절하세요.</string>
+    <string name="gamebar_length_edit_mode_disabled">너비 조절 종료</string>
+    <string name="gamebar_overlay_width_dp_edit_mode_active">패널 너비: %1$s dp(조절 중)</string>
+    <string name="gamebar_collecting">수집 중…</string>
+    <string name="gamebar_current_fps">FPS: %1$s</string>
+    <string name="gamebar_sample_1_percent_percent_low">하위 1%%: %1$s</string>
+    <string name="gamebar_sample_0_1_percent_percent_low">하위 0.1%%: %1$s</string>
+    <string name="gamebar_est_interval">예상 간격</string>
+    <string name="gamebar_cpu">CPU</string>
+    <string name="gamebar_cpu_temp">CPU 온도</string>
+    <string name="gamebar_ram">RAM</string>
+    <string name="gamebar_gpu">GPU</string>
+    <string name="gamebar_gpu_freq">GPU 주파수</string>
+    <string name="gamebar_gpu_temp">GPU 온도</string>
+    <!-- Overlay label. Preserve the trailing space before the value. -->
+    <string name="gamebar_cpu_freq">"CPU 주파수 "</string>
+    <!-- Overlay label. Preserve the trailing space before the values. -->
+    <string name="gamebar_fps_stats">"FPS 통계 "</string>
+    <string name="gamebar_gamebar_preset">GameBar 프리셋: %1$s</string>
+    <string name="gamebar_aabbcc_123">AaBbCc 123</string>
+    <string name="gamebar_home">홈</string>
+    <string name="gamebar_gestures_tab">동작</string>
+    <string name="gamebar_navigate_back">뒤로</string>
+    <string name="gamebar_nav_fps_record">기록</string>
+    <!-- Suffix for a slider value that matches its default. Preserve the leading space. -->
+    <string name="gamebar_default">" (기본값)"</string>
+    <string name="gamebar_reset_to_default">초기화</string>
+    <string name="gamebar_search_fonts">글꼴 검색</string>
+    <string name="gamebar_font_name">글꼴 이름</string>
+    <string name="gamebar_fps_low_insufficient_samples">하위 1%% 및 0.1%%의 평균 FPS를 구하려면 각각 %1$d개와 %2$d개의 유효한 샘플이 필요합니다. 이 기록에는 %3$d개가 있습니다. 측정할 수 없었던 값은 제외됩니다.</string>
+    <!-- Advanced Material 3 Expressive Color Picker -->
+    <string name="original_color">원래 색상</string>
+    <string name="new_color">새 색상</string>
+    <string name="reset_picker_color">원래 색상으로 복원</string>
+    <string name="color_field">채도 및 밝기</string>
+    <string name="color_field_hint">드래그하여 색상을 살펴보세요. 아래에서 색조를 변경하세요.</string>
+    <string name="color_field_value">채도 %1$d%%, 밝기 %2$d%%</string>
+    <string name="fine_tune_color">색상 미세 조정</string>
+    <string name="color_mode_hsv">HSV</string>
+    <string name="color_mode_rgb">RGB</string>
+    <string name="red_channel">빨간색</string>
+    <string name="green_channel">녹색</string>
+    <string name="blue_channel">파란색</string>
+    <string name="alpha_channel">불투명도</string>
+    <string name="hex_color">16진수 색상 코드</string>
+    <string name="hex_invalid">올바른 16진수 색상 코드를 입력하세요(예: 6750A4).</string>
+    <string name="hex_invalid_alpha">RGB는 6자리, ARGB는 8자리 16진수로 입력하세요(예: 806750A4).</string>
+    <string name="hue">색조</string>
+    <string name="saturation">채도</string>
+    <string name="brightness">밝기</string>
+    <string name="pick_wallpaper">배경화면에서 선택</string>
+    <string name="pick_image">이미지 가져오기</string>
+    <string name="use_color">색상 사용</string>
+    <string name="degree_value">%d°</string>
+    <string name="tone_value">%d</string>
+    <string name="percent_value">%d%%</string>
+    <string name="image_pick_hint">이미지를 탭하여 색상을 선택하세요.</string>
+    <string name="wallpaper_image_unavailable">배경화면을 사용할 수 없습니다.</string>
+    <string name="image_load_failed">이미지를 불러올 수 없습니다.</string>
+    <string name="wallpaper_extracted_colors">배경화면 색상</string>
+    <string name="picker_swatch_color">색상 %1$s</string>
+    <string name="show_color_presets">기본 제공 색상 표시</string>
+    <string name="hide_color_presets">기본 제공 색상 숨기기</string>
+    <string name="color_presets_shades">음영</string>
+    <string name="adjust_color">색상 조정</string>
+    <string name="image_palette">이미지에서 색상 추출</string>
+    <string name="default_color">기본값 사용</string>
+</resources>
